@@ -1,0 +1,1951 @@
+```html
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaCraft — Premium İngilizce Öğrenme Stüdyosu</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#090B10',
+              900: '#0F131C',
+              800: '#161C29',
+              700: '#1F2738',
+            },
+            champagne: {
+              50: '#FDFBF7',
+              100: '#F7F2E8',
+              200: '#EAE0CC',
+              500: '#C59B43',
+              600: '#A77F2C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .click-reveal {
+      position: relative;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dotted-cue {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: rgba(99, 102, 241, 0.45);
+      text-underline-offset: 4px;
+    }
+    .dark .dotted-cue {
+      text-decoration-color: rgba(129, 140, 248, 0.5);
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-3d-wrap {
+      perspective: 1200px;
+    }
+    .card-3d-inner {
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-3d-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F8F6] text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+  <!-- Sticky Premium Header -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/85 dark:bg-obsidian-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" id="brandBtn" class="flex items-center gap-2.5 text-left group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-slate-900 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-lg tracking-tight text-slate-900 dark:text-white block">LinguaCraft</span>
+          <span class="text-[10px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 font-semibold hidden sm:block">English Studio</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 dark:bg-obsidian-900 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800" aria-label="Ana Menü">
+        <button type="button" data-tab="library" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-4 h-4"></i><span>Kütüphane</span>
+        </button>
+        <button type="button" data-tab="flashcards" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i><span>Kelime Ezberle</span>
+        </button>
+        <button type="button" data-tab="builder" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="puzzle" class="w-4 h-4"></i><span>Cümle Kur</span>
+        </button>
+        <button type="button" data-tab="translate" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="languages" class="w-4 h-4"></i><span>Tercüme Yap</span>
+        </button>
+        <button type="button" data-tab="progress" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="award" class="w-4 h-4"></i><span>Seviyem</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: Level Pill + Theme Toggle + Mobile Menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="headerLevelBtn" class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white dark:bg-indigo-600/20 dark:border dark:border-indigo-500/40 dark:text-indigo-200 hover:opacity-95 transition-opacity shadow-sm" title="Öğrenme Seviyeni Görüntüle">
+          <span id="headerCefrBadge" class="text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-champagne-500 text-slate-950 tracking-wide">A1</span>
+          <div class="hidden sm:flex flex-col items-start leading-none">
+            <span id="headerLevelName" class="text-[11px] font-semibold">Başlangıç</span>
+            <div class="w-16 h-1.5 bg-white/20 rounded-full mt-1 overflow-hidden">
+              <div id="headerXpBar" class="h-full bg-champagne-500 rounded-full transition-all duration-500" style="width: 10%"></div>
+            </div>
+          </div>
+          <span id="headerXpText" class="text-xs font-semibold tabular-nums">0 XP</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-obsidian-800 transition-colors" aria-label="Tema Değiştir">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+
+        <button type="button" id="mobileMenuBtn" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 flex items-center justify-center text-slate-700 dark:text-slate-200" aria-label="Menüyü Aç">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 px-4 py-2.5">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+        <button type="button" data-tab="library" class="nav-tab-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 justify-center">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>Kütüphane
+        </button>
+        <button type="button" data-tab="flashcards" class="nav-tab-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 justify-center">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>Kelime Ezberle
+        </button>
+        <button type="button" data-tab="builder" class="nav-tab-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 justify-center">
+          <i data-lucide="puzzle" class="w-3.5 h-3.5"></i>Cümle Kur
+        </button>
+        <button type="button" data-tab="translate" class="nav-tab-mobile px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 justify-center">
+          <i data-lucide="languages" class="w-3.5 h-3.5"></i>Tercüme Yap
+        </button>
+        <button type="button" data-tab="progress" class="nav-tab-mobile col-span-2 sm:col-span-1 px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 justify-center">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i>Seviyem
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Compact Hero / Status Strip -->
+    <section id="heroStrip" class="mb-7 rounded-2xl bg-gradient-to-br from-slate-900 via-obsidian-800 to-indigo-950 text-white p-5 sm:p-7 shadow-lg border border-slate-800/80 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute left-1/3 -bottom-20 w-72 h-72 rounded-full bg-champagne-500/10 blur-3xl pointer-events-none"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-[11px] font-semibold tracking-wide text-champagne-200 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            GÜNLÜK DİL · HABERLER · YDS · MÜZİK
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+            Gerçek Hayattan İngilizce: Kelime, Kalıp & Akıcı Pratik
+          </h1>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Herhangi bir İngilizce kelimenin, cümle kalıbının veya örneğin <strong class="text-white font-semibold">üzerine tıklayarak anında Türkçesini gör</strong>. Kartlarla ezberle, cümle kur, tercüme yap ve CEFR seviyeni yükselt.
+          </p>
+        </div>
+
+        <!-- Mini Live Stats -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-white/10 border border-white/10 rounded-xl px-3.5 py-3 text-center">
+            <div id="heroLearnedCount" class="text-xl sm:text-2xl font-extrabold text-white tabular-nums">0/64</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Kelime</div>
+          </div>
+          <div class="bg-white/10 border border-white/10 rounded-xl px-3.5 py-3 text-center">
+            <div id="heroPatternsCount" class="text-xl sm:text-2xl font-extrabold text-champagne-200 tabular-nums">0/32</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Kalıp</div>
+          </div>
+          <div class="bg-white/10 border border-white/10 rounded-xl px-3.5 py-3 text-center">
+            <div id="heroAccuracy" class="text-xl sm:text-2xl font-extrabold text-emerald-300 tabular-nums">—</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Doğruluk</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: LIBRARY (KELİMELER & CÜMLE KALIPLARI) ==================== -->
+    <section id="view-library" class="view-section space-y-6">
+      <!-- Sub-toggle & Filters Bar -->
+      <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Mode Switch: Words vs Patterns -->
+          <div class="inline-flex bg-slate-100 dark:bg-obsidian-800 p-1 rounded-xl self-start">
+            <button type="button" id="libModeWords" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-obsidian-950 text-slate-900 dark:text-white shadow-sm">
+              Kelimeler <span class="text-xs opacity-60 ml-1" id="wordsTotalBadge">64</span>
+            </button>
+            <button type="button" id="libModePatterns" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400">
+              Cümle Kalıpları <span class="text-xs opacity-60 ml-1" id="patternsTotalBadge">32</span>
+            </button>
+          </div>
+
+          <!-- Search + Reveal All Toggle -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 sm:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="libSearchInput" type="text" placeholder="Kelime, kalıp veya anlam ara..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            </div>
+            <button type="button" id="toggleAllTrBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition-colors flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span id="toggleAllTrLabel">Tüm Türkçeleri Göster</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category & Level Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="libCategoryFilters">
+            <button type="button" data-cat="all" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Tümü</button>
+            <button type="button" data-cat="daily" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Günlük Dil</button>
+            <button type="button" data-cat="news" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">İngilizce Haberler</button>
+            <button type="button" data-cat="yds" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">YDS & Akademik</button>
+            <button type="button" data-cat="music" class="cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Müzik & Şarkılar</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs text-slate-400 font-medium mr-1">Seviye:</span>
+            <select id="libLevelFilter" class="text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-800 px-2.5 py-1.5 text-slate-700 dark:text-slate-200 focus:outline-none">
+              <option value="all">Tümü</option>
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="C1">C1</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Click tip banner -->
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-indigo-500"></i>
+          İpucu: Kelime, cümle kalıbı veya örnek cümlelerin üzerine tıklayarak Türkçesini açıp kapatabilirsin.
+        </span>
+        <span id="libResultCount" class="font-semibold text-slate-700 dark:text-slate-300"></span>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: FLASHCARDS (KELİME EZBERLE) ==================== -->
+    <section id="view-flashcards" class="view-section hidden space-y-6">
+      <div class="max-w-2xl mx-auto space-y-5">
+        <!-- Controls Bar -->
+        <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex flex-wrap items-center gap-1.5" id="fcCategoryFilters">
+            <button type="button" data-fcat="all" class="fc-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Tümü</button>
+            <button type="button" data-fcat="daily" class="fc-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Günlük</button>
+            <button type="button" data-fcat="news" class="fc-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Haberler</button>
+            <button type="button" data-fcat="yds" class="fc-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">YDS</button>
+            <button type="button" data-fcat="music" class="fc-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Müzik</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+              <input type="checkbox" id="fcUnlearnedOnly" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              Sadece Öğrenilmemiş
+            </label>
+            <button type="button" id="fcShuffleBtn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-obsidian-800 text-slate-600 dark:text-slate-300" title="Karıştır">
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
+          <span id="fcCounter">Kart 1 / 64</span>
+          <span id="fcSessionScore" class="text-emerald-600 dark:text-emerald-400">Bu oturumda öğrenilen: 0</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-obsidian-800 rounded-full overflow-hidden">
+          <div id="fcProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 2%"></div>
+        </div>
+
+        <!-- 3D Flashcard -->
+        <div class="card-3d-wrap">
+          <div id="flashcardInner" class="card-3d-inner relative w-full min-h-[340px] cursor-pointer">
+            <!-- Front -->
+            <div class="card-face absolute inset-0 bg-white dark:bg-obsidian-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span id="fcCatBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+                  <span id="fcLevelBadge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300"></span>
+                  <span id="fcPosBadge" class="text-xs text-slate-400 font-medium"></span>
+                </div>
+                <button type="button" id="fcSpeakFront" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-obsidian-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors" title="Sesli Dinle">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="text-center my-6">
+                <h2 id="fcWord" class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-2"></h2>
+                <p id="fcPhonetic" class="text-sm text-indigo-600 dark:text-indigo-400 font-medium mb-5"></p>
+                <p id="fcExampleEn" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed italic"></p>
+              </div>
+
+              <div class="flex items-center justify-center gap-1.5 text-xs font-medium text-slate-400">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                Türkçesini görmek için karta tıkla
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="card-face card-face-back absolute inset-0 bg-gradient-to-br from-slate-900 via-obsidian-900 to-indigo-950 text-white rounded-3xl border border-indigo-500/30 shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-widest text-champagne-200">Türkçe Anlamı</span>
+                <button type="button" id="fcSpeakBack" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" title="Örneği Dinle">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="text-center my-4 space-y-3">
+                <div id="fcWordBack" class="text-sm font-medium text-indigo-300"></div>
+                <h3 id="fcMeaningTr" class="font-serif text-2xl sm:text-3xl font-bold text-white"></h3>
+                <div class="bg-white/10 border border-white/10 rounded-2xl p-4 max-w-lg mx-auto text-left space-y-1.5">
+                  <p id="fcExampleEnBack" class="text-xs sm:text-sm text-indigo-100 font-medium"></p>
+                  <p id="fcExampleTrBack" class="text-xs sm:text-sm text-slate-300"></p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center gap-1.5 text-xs text-slate-400">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                Ön yüze dönmek için tıkla
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-3 gap-3">
+          <button type="button" id="fcPrevBtn" class="py-3 px-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-obsidian-800 transition-colors flex items-center justify-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Önceki
+          </button>
+          <button type="button" id="fcReviewBtn" class="py-3 px-4 rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 text-sm font-semibold hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-colors flex items-center justify-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Tekrar Et
+          </button>
+          <button type="button" id="fcKnowBtn" class="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-1.5">
+            <i data-lucide="check" class="w-4 h-4"></i> Biliyorum (+10 XP)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SENTENCE BUILDER (CÜMLE KUR) ==================== -->
+    <section id="view-builder" class="view-section hidden space-y-6">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <!-- Filter & Stats -->
+        <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex flex-wrap items-center gap-1.5" id="sbCategoryFilters">
+            <button type="button" data-sbcat="all" class="sb-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Tümü</button>
+            <button type="button" data-sbcat="daily" class="sb-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Günlük</button>
+            <button type="button" data-sbcat="news" class="sb-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Haberler</button>
+            <button type="button" data-sbcat="yds" class="sb-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">YDS</button>
+            <button type="button" data-sbcat="music" class="sb-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Müzik</button>
+          </div>
+          <span id="sbProgressText" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Alıştırma 1 / 24</span>
+        </div>
+
+        <!-- Builder Card -->
+        <div class="bg-white dark:bg-obsidian-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="sbCatBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+              <span id="sbLevelBadge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300"></span>
+            </div>
+            <button type="button" id="sbPatternPill" class="px-3 py-1 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30 hover:bg-indigo-100 transition-colors" title="Kalıbın Türkçesini görmek için tıkla">
+              <span id="sbPatternText"></span>
+            </button>
+          </div>
+
+          <!-- Turkish Prompt -->
+          <div class="bg-slate-50 dark:bg-obsidian-800/70 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1.5">Bu Cümleyi İngilizce Kur</div>
+            <p id="sbPromptTr" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-snug"></p>
+          </div>
+
+          <!-- Answer Drop Zone -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Oluşturduğun Cümle (kaldırmak için kelimeye tıkla)</span>
+              <button type="button" id="sbClearBtn" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition-colors">Temizle</button>
+            </div>
+            <div id="sbAnswerZone" class="min-h-[72px] rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-obsidian-950/50 p-3 flex flex-wrap gap-2 items-center transition-colors"></div>
+          </div>
+
+          <!-- Word Bank -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Kelime Havuzu</span>
+              <button type="button" id="sbHintBtn" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Sonraki Kelime İpucu
+              </button>
+            </div>
+            <div id="sbWordBank" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Feedback Area -->
+          <div id="sbFeedback" class="hidden rounded-2xl p-4 text-sm"></div>
+
+          <!-- Bottom Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" id="sbSkipBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-obsidian-800">
+              Sonraki Cümle →
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="sbListenBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-obsidian-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-obsidian-700 flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-4 h-4"></i> Dinle
+              </button>
+              <button type="button" id="sbCheckBtn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                Kontrol Et
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TRANSLATION STUDIO (TERCÜME YAP) ==================== -->
+    <section id="view-translate" class="view-section hidden space-y-6">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <!-- Direction & Category Controls -->
+        <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="inline-flex bg-slate-100 dark:bg-obsidian-800 p-1 rounded-xl">
+            <button type="button" id="trDirEnTr" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-obsidian-950 text-slate-900 dark:text-white shadow-sm">
+              İngilizce → Türkçe
+            </button>
+            <button type="button" id="trDirTrEn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400">
+              Türkçe → İngilizce
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="trCategoryFilters">
+            <button type="button" data-trcat="all" class="tr-cat-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Tümü</button>
+            <button type="button" data-trcat="daily" class="tr-cat-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Günlük</button>
+            <button type="button" data-trcat="news" class="tr-cat-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Haberler</button>
+            <button type="button" data-trcat="yds" class="tr-cat-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">YDS</button>
+            <button type="button" data-trcat="music" class="tr-cat-pill px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Müzik</button>
+          </div>
+        </div>
+
+        <!-- Translation Card -->
+        <div class="bg-white dark:bg-obsidian-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="trCatBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+              <span id="trLevelBadge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300"></span>
+              <span id="trCounter" class="text-xs text-slate-400 font-medium"></span>
+            </div>
+            <button type="button" id="trSpeakBtn" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-obsidian-800 hover:bg-indigo-50 dark:hover:bg-indigo-500/20 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors" title="İngilizce Cümleyi Dinle">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Source Sentence -->
+          <div class="bg-slate-50 dark:bg-obsidian-800/70 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-700/60 space-y-3">
+            <div id="trSourceLabel" class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">İngilizce Kaynak Cümle</div>
+            <p id="trSourceSentence" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-relaxed"></p>
+            <!-- Clickable Glossary Chips -->
+            <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
+              <div class="text-[11px] text-slate-400 mb-2 flex items-center gap-1">
+                <i data-lucide="mouse-pointer-click" class="w-3 h-3 text-indigo-500"></i>
+                İpucu sözlüğü (anlamı görmek için kelimeye tıkla):
+              </div>
+              <div id="trGlossaryChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- User Input -->
+          <div>
+            <label for="trInput" id="trInputLabel" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Türkçe Tercümen</label>
+            <textarea id="trInput" rows="3" placeholder="Tercümeni buraya yaz..." class="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-obsidian-950 p-4 text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none"></textarea>
+          </div>
+
+          <!-- Evaluation Feedback -->
+          <div id="trFeedback" class="hidden rounded-2xl p-5 space-y-2.5 text-sm"></div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" id="trRevealModelBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-obsidian-800">
+              Model Tercümeyi Gör
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="trNextBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-obsidian-800">
+                Sonraki →
+              </button>
+              <button type="button" id="trCheckBtn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                Tercümeyi Değerlendir
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: PROGRESS & LEVEL (SEVİYEM) ==================== -->
+    <section id="view-progress" class="view-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Main CEFR Level Card -->
+        <div class="lg:col-span-2 bg-white dark:bg-obsidian-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Aktif Öğrenme Seviyen</span>
+              <div class="flex items-baseline gap-3 mt-1">
+                <h2 id="progCefrTitle" class="font-serif text-4xl font-bold text-slate-900 dark:text-white">A1 · Başlangıç</h2>
+              </div>
+              <p id="progCefrDesc" class="text-sm text-slate-500 dark:text-slate-400 mt-1.5"></p>
+            </div>
+            <div class="text-left sm:text-right">
+              <div id="progTotalXp" class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">0 XP</div>
+              <div id="progNextXpText" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Level Ladder -->
+          <div class="space-y-2.5">
+            <div class="w-full h-3 bg-slate-100 dark:bg-obsidian-800 rounded-full overflow-hidden">
+              <div id="progLevelBar" class="h-full bg-gradient-to-r from-indigo-600 via-violet-500 to-champagne-500 rounded-full transition-all duration-500" style="width: 5%"></div>
+            </div>
+            <div class="grid grid-cols-6 gap-1 text-center" id="cefrLadder"></div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-obsidian-800/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Öğrenilen Kelime</div>
+              <div id="statWords" class="text-xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">0 / 64</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-obsidian-800/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">İncelenen Kalıp</div>
+              <div id="statPatterns" class="text-xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">0 / 32</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-obsidian-800/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Kurulan Cümle</div>
+              <div id="statBuilt" class="text-xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">0</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-obsidian-800/70">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Tercüme Pratiği</div>
+              <div id="statTranslated" class="text-xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Mastery Breakdown -->
+        <div class="bg-white dark:bg-obsidian-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-5">
+          <div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Alanlara Göre Hakimiyet</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Her kategorideki kelime ve pratik ilerlemen</p>
+            <div id="categoryMasteryList" class="space-y-4"></div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Veriler tarayıcında saklanır</span>
+            <button type="button" id="openResetModalBtn" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">
+              İlerlemeyi Sıfırla
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>LinguaCraft · Tek Sayfalık GitHub Pages Uyumlu İngilizce Öğrenme Stüdyosu</span>
+      <span>64 Seçkin Kelime · 32 Cümle Kalıbı · 24 Cümle Kurma · 24 Tercüme Alıştırması</span>
+    </div>
+  </footer>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 dark:text-white">İlerlemeyi Sıfırla</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tüm XP ve öğrenilen kayıtlar silinecek.</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Öğrenme seviyeni, ezberlediğin kelimeleri ve alıştırma istatistiklerini sıfırlamak istediğine emin misin?
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="cancelResetBtn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-obsidian-800">Vazgeç</button>
+        <button type="button" id="confirmResetBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Evet, Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toastInner" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl flex items-center gap-2"></div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. CURATED DATA: 64 WORDS, 32 PATTERNS, 24 BUILDER, 24 TRANSLATION
+     ========================================================= */
+
+  const CATEGORY_META = {
+    daily: { label: 'Günlük Dil', color: 'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300', bar: 'bg-sky-500' },
+    news:  { label: 'Haberler',   color: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300', bar: 'bg-amber-500' },
+    yds:   { label: 'YDS & Akademik', color: 'bg-violet-100 text-violet-800 dark:bg-violet-500/15 dark:text-violet-300', bar: 'bg-violet-500' },
+    music: { label: 'Müzik & Şarkılar', color: 'bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300', bar: 'bg-rose-500' },
+  };
+
+  const CEFR_LEVELS = [
+    { code: 'A1', name: 'Başlangıç', minXp: 0,    desc: 'Temel günlük ifadeler ve sık kullanılan kelimelerle sağlam bir temel atıyorsun.' },
+    { code: 'A2', name: 'Temel',     minXp: 120,  desc: 'Günlük konuşma kalıplarını tanıyor ve basit cümleler kurabiliyorsun.' },
+    { code: 'B1', name: 'Orta',      minXp: 300,  desc: 'Günlük diyalogları, şarkı sözlerini ve temel haber metinlerini rahatça takip ediyorsun.' },
+    { code: 'B2', name: 'Orta-Üstü', minXp: 580,  desc: 'Akıcı konuşma kalıplarına, haber diline ve YDS yapılarına hakim olmaya başladın.' },
+    { code: 'C1', name: 'İleri',     minXp: 950,  desc: 'Akademik kelimeleri, nüanslı ifadeleri ve karmaşık cümle yapılarını ustalıkla kullanıyorsun.' },
+    { code: 'C2', name: 'Uzman',     minXp: 1450, desc: 'Tüm alanlarda doğal, etkileyici ve yüksek doğrulukta İngilizce hakimiyetine ulaştın.' },
+  ];
+
+  const VOCAB = [
+    // DAILY (16)
+    { id: 'w1',  word: 'figure out', phonetic: '/ˈfɪɡjər aʊt/', pos: 'phrasal verb', cat: 'daily', level: 'B1', tr: 'çözmek, anlamak, akıl erdirmek', exEn: 'We need to figure out how to get there on time.', exTr: 'Oraya zamanında nasıl gideceğimizi çözmemiz gerekiyor.' },
+    { id: 'w2',  word: 'catch up', phonetic: '/kætʃ ʌp/', pos: 'phrasal verb', cat: 'daily', level: 'B1', tr: 'hasret gidermek; arayı kapatmak', exEn: 'Let’s grab coffee this weekend and catch up.', exTr: 'Bu hafta sonu kahve içelim ve hasret giderelim.' },
+    { id: 'w3',  word: 'straightforward', phonetic: '/ˌstreɪtˈfɔːrwərd/', pos: 'adj', cat: 'daily', level: 'B2', tr: 'açık, net, karmaşık olmayan', exEn: 'The instructions were surprisingly straightforward.', exTr: 'Talimatlar şaşırtıcı derecede netti.' },
+    { id: 'w4',  word: 'convenient', phonetic: '/kənˈviːniənt/', pos: 'adj', cat: 'daily', level: 'A2', tr: 'uygun, elverişli, pratik', exEn: 'Would tomorrow afternoon be convenient for you?', exTr: 'Yarın öğleden sonra senin için uygun olur mu?' },
+    { id: 'w5',  word: 'run into', phonetic: '/rʌn ˈɪntuː/', pos: 'phrasal verb', cat: 'daily', level: 'B1', tr: 'tesadüfen karşılaşmak; sorunla karşılaşmak', exEn: 'I ran into an old college friend at the airport.', exTr: 'Havalimanında eski bir üniversite arkadaşımla tesadüfen karşılaştım.' },
+    { id: 'w6',  word: 'make up one’s mind', phonetic: '/meɪk ʌp wʌnz maɪnd/', pos: 'idiom', cat: 'daily', level: 'B1', tr: 'karar vermek', exEn: 'I still haven’t made up my mind about the job offer.', exTr: 'İş teklifi konusunda hâlâ kararımı vermedim.' },
+    { id: 'w7',  word: 'awkward', phonetic: '/ˈɔːkwərd/', pos: 'adj', cat: 'daily', level: 'B1', tr: 'tuhaf, garip, mahcup edici', exEn: 'There was an awkward silence after his remark.', exTr: 'Onun sözünden sonra tuhaf bir sessizlik oldu.' },
+    { id: 'w8',  word: 'take for granted', phonetic: '/teɪk fɔːr ˈɡræntɪd/', pos: 'idiom', cat: 'daily', level: 'B2', tr: 'kıymetini bilmemek, cepte görmek', exEn: 'We often take our health for granted until we get sick.', exTr: 'Hasta olana kadar sağlığımızın kıymetini çoğu zaman bilmeyiz.' },
+    { id: 'w9',  word: 'on the same page', phonetic: '/ɒn ðə seɪm peɪdʒ/', pos: 'idiom', cat: 'daily', level: 'B2', tr: 'aynı fikirde olmak, hemfikir olmak', exEn: 'Let’s have a quick call to make sure we’re on the same page.', exTr: 'Aynı fikirde olduğumuzdan emin olmak için kısa bir görüşme yapalım.' },
+    { id: 'w10', word: 'in the meantime', phonetic: '/ɪn ðə ˈmiːntaɪm/', pos: 'phrase', cat: 'daily', level: 'B1', tr: 'bu arada, bu esnada', exEn: 'Dinner will be ready in twenty minutes; in the meantime, relax.', exTr: 'Akşam yemeği yirmi dakikaya hazır olur; bu arada dinlen.' },
+    { id: 'w11', word: 'bear in mind', phonetic: '/beər ɪn maɪnd/', pos: 'phrase', cat: 'daily', level: 'B2', tr: 'akılda tutmak, göz önünde bulundurmak', exEn: 'Bear in mind that traffic gets heavy after five.', exTr: 'Beşten sonra trafiğin yoğunlaştığını aklında tut.' },
+    { id: 'w12', word: 'wrap up', phonetic: '/ræp ʌp/', pos: 'phrasal verb', cat: 'daily', level: 'B1', tr: 'toparlamak, sonlandırmak', exEn: 'Let’s wrap up the meeting before noon.', exTr: 'Toplantıyı öğleden önce toparlayalım.' },
+    { id: 'w13', word: 'get along with', phonetic: '/ɡet əˈlɒŋ wɪð/', pos: 'phrasal verb', cat: 'daily', level: 'A2', tr: 'iyi geçinmek, anlaşmak', exEn: 'She gets along well with everyone on the team.', exTr: 'Takımdaki herkesle iyi geçinir.' },
+    { id: 'w14', word: 'worth it', phonetic: '/wɜːrθ ɪt/', pos: 'phrase', cat: 'daily', level: 'A2', tr: 'değer, buna değer', exEn: 'The hike was exhausting, but the view was totally worth it.', exTr: 'Yürüyüş yorucuydu ama manzara kesinlikle buna değdi.' },
+    { id: 'w15', word: 'come across', phonetic: '/kʌm əˈkrɒs/', pos: 'phrasal verb', cat: 'daily', level: 'B1', tr: 'rastlamak; izlenim bırakmak', exEn: 'I came across an interesting podcast yesterday.', exTr: 'Dün ilginç bir podcast’e rastladım.' },
+    { id: 'w16', word: 'hang in there', phonetic: '/hæŋ ɪn ðeər/', pos: 'idiom', cat: 'daily', level: 'B1', tr: 'dayan, pes etme, dişini sık', exEn: 'I know exams are tough, just hang in there.', exTr: 'Sınavların zor olduğunu biliyorum, sadece biraz daha dayan.' },
+
+    // NEWS (16)
+    { id: 'w17', word: 'surge', phonetic: '/sɜːrdʒ/', pos: 'verb / noun', cat: 'news', level: 'B2', tr: 'ani yükseliş, hızla artmak', exEn: 'Energy prices surged following the supply disruption.', exTr: 'Tedarik kesintisinin ardından enerji fiyatları hızla arttı.' },
+    { id: 'w18', word: 'amid', phonetic: '/əˈmɪd/', pos: 'prep', cat: 'news', level: 'B2', tr: 'ortasında, eşliğinde, gölgesinde', exEn: 'Talks resumed amid growing economic uncertainty.', exTr: 'Artan ekonomik belirsizliğin ortasında görüşmeler yeniden başladı.' },
+    { id: 'w19', word: 'unprecedented', phonetic: '/ʌnˈpresɪdentɪd/', pos: 'adj', cat: 'news', level: 'C1', tr: 'eşi benzeri görülmemiş', exEn: 'The region experienced unprecedented rainfall this winter.', exTr: 'Bölge bu kış eşi benzeri görülmemiş bir yağış yaşadı.' },
+    { id: 'w20', word: 'breakthrough', phonetic: '/ˈbreɪkθruː/', pos: 'noun', cat: 'news', level: 'B2', tr: 'çığır açan gelişme, atılım', exEn: 'Scientists announced a major breakthrough in battery storage.', exTr: 'Bilim insanları batarya depolamada büyük bir atılım duyurdu.' },
+    { id: 'w21', word: 'summit', phonetic: '/ˈsʌmɪt/', pos: 'noun', cat: 'news', level: 'B2', tr: 'zirve toplantısı; doruk', exEn: 'World leaders gathered for the annual climate summit.', exTr: 'Dünya liderleri yıllık iklim zirvesi için bir araya geldi.' },
+    { id: 'w22', word: 'sanction', phonetic: '/ˈsæŋkʃən/', pos: 'noun / verb', cat: 'news', level: 'C1', tr: 'yaptırım; onaylamak', exEn: 'New trade sanctions took effect early Monday morning.', exTr: 'Yeni ticaret yaptırımları pazartesi sabahı erken saatlerde yürürlüğe girdi.' },
+    { id: 'w23', word: 'aftermath', phonetic: '/ˈæftərmæθ/', pos: 'noun', cat: 'news', level: 'C1', tr: 'sonrası, yıkım/olay sonrası dönem', exEn: 'Aid agencies mobilized quickly in the aftermath of the storm.', exTr: 'Yardım kuruluşları fırtınanın hemen ardından hızla harekete geçti.' },
+    { id: 'w24', word: 'consensus', phonetic: '/kənˈsensəs/', pos: 'noun', cat: 'news', level: 'C1', tr: 'uzlaşı, fikir birliği', exEn: 'Lawmakers struggled to reach a consensus on the budget.', exTr: 'Milletvekilleri bütçe konusunda fikir birliğine varmakta zorlandı.' },
+    { id: 'w25', word: 'allegation', phonetic: '/ˌæləˈɡeɪʃən/', pos: 'noun', cat: 'news', level: 'C1', tr: 'iddia, suçlama', exEn: 'The company strongly denied the allegations of fraud.', exTr: 'Şirket dolandırıcılık iddialarını kesin bir dille reddetti.' },
+    { id: 'w26', word: 'pledge', phonetic: '/pledʒ/', pos: 'verb / noun', cat: 'news', level: 'B2', tr: 'taahhüt etmek, söz vermek', exEn: 'The government pledged to cut carbon emissions by half.', exTr: 'Hükümet karbon salımını yarıya indirmeyi taahhüt etti.' },
+    { id: 'w27', word: 'escalate', phonetic: '/ˈeskəleɪt/', pos: 'verb', cat: 'news', level: 'B2', tr: 'tırmanmak, şiddetlenmek', exEn: 'Diplomats urged both sides not to escalate tensions.', exTr: 'Diplomatlar her iki tarafa da gerilimi tırmandırmama çağrısı yaptı.' },
+    { id: 'w28', word: 'plunge', phonetic: '/plʌndʒ/', pos: 'verb', cat: 'news', level: 'B2', tr: 'sert düşüş yaşamak, çakılmak', exEn: 'Tech shares plunged after the weaker-than-expected forecast.', exTr: 'Beklenenden zayıf tahminin ardından teknoloji hisseleri sert düştü.' },
+    { id: 'w29', word: 'resilience', phonetic: '/rɪˈzɪliəns/', pos: 'noun', cat: 'news', level: 'C1', tr: 'dayanıklılık, toparlanma gücü', exEn: 'Small businesses showed remarkable resilience during the slowdown.', exTr: 'Küçük işletmeler yavaşlama döneminde dikkate değer bir dayanıklılık gösterdi.' },
+    { id: 'w30', word: 'crackdown', phonetic: '/ˈkrækdaʊn/', pos: 'noun', cat: 'news', level: 'B2', tr: 'sıkı denetim, sert önlem', exEn: 'Regulators launched a crackdown on misleading online ads.', exTr: 'Düzenleyiciler yanıltıcı çevrimiçi reklamlara karşı sıkı denetim başlattı.' },
+    { id: 'w31', word: 'inflation', phonetic: '/ɪnˈfleɪʃən/', pos: 'noun', cat: 'news', level: 'B1', tr: 'enflasyon, fiyat artışı', exEn: 'Central banks are closely monitoring core inflation.', exTr: 'Merkez bankaları çekirdek enflasyonu yakından izliyor.' },
+    { id: 'w32', word: 'outlook', phonetic: '/ˈaʊtlʊk/', pos: 'noun', cat: 'news', level: 'B2', tr: 'görünüm, beklenti, öngörü', exEn: 'The global growth outlook remains cautiously optimistic.', exTr: 'Küresel büyüme görünümü temkinli bir şekilde iyimser kalmaya devam ediyor.' },
+
+    // YDS & ACADEMIC (16)
+    { id: 'w33', word: 'inevitable', phonetic: '/ɪnˈevɪtəbl/', pos: 'adj', cat: 'yds', level: 'B2', tr: 'kaçınılmaz', exEn: 'Technological disruption in traditional industries is inevitable.', exTr: 'Geleneksel sektörlerde teknolojik dönüşüm kaçınılmazdır.' },
+    { id: 'w34', word: 'mitigate', phonetic: '/ˈmɪtɪɡeɪt/', pos: 'verb', cat: 'yds', level: 'C1', tr: 'hafifletmek, etkisini azaltmak', exEn: 'Early warning systems help mitigate the impact of floods.', exTr: 'Erken uyarı sistemleri sellerin etkisini azaltmaya yardımcı olur.' },
+    { id: 'w35', word: 'ubiquitous', phonetic: '/juːˈbɪkwɪtəs/', pos: 'adj', cat: 'yds', level: 'C1', tr: 'her yerde bulunan, çok yaygın', exEn: 'Smartphones have become ubiquitous in modern daily life.', exTr: 'Akıllı telefonlar modern günlük yaşamda her yerde bulunur hale geldi.' },
+    { id: 'w36', word: 'deteriorate', phonetic: '/dɪˈtɪəriəreɪt/', pos: 'verb', cat: 'yds', level: 'C1', tr: 'kötüleşmek, bozulmak', exEn: 'Air quality tends to deteriorate during prolonged dry spells.', exTr: 'Hava kalitesi uzun süren kurak dönemlerde kötüleşme eğilimindedir.' },
+    { id: 'w37', word: 'substantial', phonetic: '/səbˈstænʃəl/', pos: 'adj', cat: 'yds', level: 'B2', tr: 'önemli ölçüde, kayda değer', exEn: 'The study revealed a substantial gap between the two groups.', exTr: 'Çalışma iki grup arasında kayda değer bir fark ortaya koydu.' },
+    { id: 'w38', word: 'plausible', phonetic: '/ˈplɔːzəbl/', pos: 'adj', cat: 'yds', level: 'C1', tr: 'makul, akla yatkın', exEn: 'Her hypothesis offers the most plausible explanation so far.', exTr: 'Onun hipotezi şimdiye kadarki en akla yatkın açıklamayı sunuyor.' },
+    { id: 'w39', word: 'discrepancy', phonetic: '/dɪˈskrepənsi/', pos: 'noun', cat: 'yds', level: 'C1', tr: 'tutarsızlık, uyuşmazlık', exEn: 'Auditors noticed a discrepancy between the two financial reports.', exTr: 'Denetçiler iki mali rapor arasında bir tutarsızlık fark etti.' },
+    { id: 'w40', word: 'fluctuate', phonetic: '/ˈflʌktʃueɪt/', pos: 'verb', cat: 'yds', level: 'B2', tr: 'dalgalanmak, iniş çıkış göstermek', exEn: 'Seasonal temperatures fluctuate sharply in this region.', exTr: 'Bu bölgede mevsimsel sıcaklıklar keskin şekilde dalgalanır.' },
+    { id: 'w41', word: 'undermine', phonetic: '/ˌʌndərˈmaɪn/', pos: 'verb', cat: 'yds', level: 'C1', tr: 'baltalamak, zayıflatmak', exEn: 'Misinformation can seriously undermine public trust.', exTr: 'Yanlış bilgi kamu güvenini ciddi şekilde zayıflatabilir.' },
+    { id: 'w42', word: 'foster', phonetic: '/ˈfɒstər/', pos: 'verb', cat: 'yds', level: 'C1', tr: 'teşvik etmek, geliştirmek, beslemek', exEn: 'Open dialogue fosters innovation across departments.', exTr: 'Açık diyalog departmanlar arasında yenilikçiliği teşvik eder.' },
+    { id: 'w43', word: 'exacerbate', phonetic: '/ɪɡˈzæsərbeɪt/', pos: 'verb', cat: 'yds', level: 'C1', tr: 'daha da kötüleştirmek, ağırlaştırmak', exEn: 'Sleep deprivation can exacerbate stress and anxiety.', exTr: 'Uyku yoksunluğu stres ve kaygıyı daha da ağırlaştırabilir.' },
+    { id: 'w44', word: 'predominant', phonetic: '/prɪˈdɒmɪnənt/', pos: 'adj', cat: 'yds', level: 'C1', tr: 'baskın, hakim, ağırlıklı', exEn: 'Agriculture remains the predominant source of income there.', exTr: 'Tarım orada baskın gelir kaynağı olmaya devam ediyor.' },
+    { id: 'w45', word: 'empirical', phonetic: '/ɪmˈpɪrɪkəl/', pos: 'adj', cat: 'yds', level: 'C1', tr: 'deneysel, gözleme dayalı', exEn: 'The theory is supported by strong empirical evidence.', exTr: 'Teori güçlü deneysel kanıtlarla desteklenmektedir.' },
+    { id: 'w46', word: 'scrutinize', phonetic: '/ˈskruːtənaɪz/', pos: 'verb', cat: 'yds', level: 'C1', tr: 'titizlikle incelemek', exEn: 'Reviewers scrutinize every citation before publication.', exTr: 'Hakemler yayından önce her atfı titizlikle inceler.' },
+    { id: 'w47', word: 'coherent', phonetic: '/koʊˈhɪərənt/', pos: 'adj', cat: 'yds', level: 'B2', tr: 'tutarlı, mantıklı, bütünlüklü', exEn: 'She presented a clear and coherent argument.', exTr: 'Açık ve tutarlı bir argüman sundu.' },
+    { id: 'w48', word: 'versatile', phonetic: '/ˈvɜːrsətaɪl/', pos: 'adj', cat: 'yds', level: 'B2', tr: 'çok yönlü', exEn: 'Python is a versatile language used in science and web apps.', exTr: 'Python bilimde ve web uygulamalarında kullanılan çok yönlü bir dildir.' },
+
+    // MUSIC & LYRICS (16)
+    { id: 'w49', word: 'fade away', phonetic: '/feɪd əˈweɪ/', pos: 'phrasal verb', cat: 'music', level: 'B1', tr: 'yavaş yavaş solmak, silinip gitmek', exEn: 'Old memories never truly fade away.', exTr: 'Eski anılar asla tam olarak silinip gitmez.' },
+    { id: 'w50', word: 'let go', phonetic: '/let ɡoʊ/', pos: 'phrasal verb', cat: 'music', level: 'A2', tr: 'bırakmak, serbest bırakmak, kabullenmek', exEn: 'Sometimes the hardest part is learning to let go.', exTr: 'Bazen en zor kısım bırakmayı öğrenmektir.' },
+    { id: 'w51', word: 'shatter', phonetic: '/ˈʃætər/', pos: 'verb', cat: 'music', level: 'B2', tr: 'paramparça olmak / etmek', exEn: 'One careless word can shatter a fragile dream.', exTr: 'Dikkatsiz tek bir söz kırılgan bir hayali paramparça edebilir.' },
+    { id: 'w52', word: 'bittersweet', phonetic: '/ˌbɪtərˈswiːt/', pos: 'adj', cat: 'music', level: 'B2', tr: 'hem acı hem tatlı, buruk', exEn: 'Saying goodbye at the station felt bittersweet.', exTr: 'İstasyonda vedalaşmak buruk bir histi.' },
+    { id: 'w53', word: 'cross my mind', phonetic: '/krɒs maɪ maɪnd/', pos: 'idiom', cat: 'music', level: 'B1', tr: 'aklımdan geçmek', exEn: 'You still cross my mind whenever it rains.', exTr: 'Ne zaman yağmur yağsa hâlâ aklımdan geçiyorsun.' },
+    { id: 'w54', word: 'fall apart', phonetic: '/fɔːl əˈpɑːrt/', pos: 'phrasal verb', cat: 'music', level: 'B1', tr: 'dağılmak, parçalanmak', exEn: 'I promised myself I wouldn’t fall apart tonight.', exTr: 'Bu gece dağılmayacağıma dair kendime söz verdim.' },
+    { id: 'w55', word: 'longing', phonetic: '/ˈlɒŋɪŋ/', pos: 'noun', cat: 'music', level: 'B2', tr: 'özlem, derin hasret', exEn: 'Her voice carried a quiet longing for home.', exTr: 'Sesi eve karşı sessiz bir özlem taşıyordu.' },
+    { id: 'w56', word: 'reckless', phonetic: '/ˈrekləs/', pos: 'adj', cat: 'music', level: 'B2', tr: 'pervasız, gözü kara, düşüncesiz', exEn: 'We were young, fearless, and a little reckless.', exTr: 'Gençtik, korkusuzduk ve biraz da pervasızdık.' },
+    { id: 'w57', word: 'echo', phonetic: '/ˈekoʊ/', pos: 'noun / verb', cat: 'music', level: 'B1', tr: 'yankı, yankılanmak', exEn: 'Your laughter still echoes through these empty rooms.', exTr: 'Kahkahan bu boş odalarda hâlâ yankılanıyor.' },
+    { id: 'w58', word: 'breathless', phonetic: '/ˈbreθləs/', pos: 'adj', cat: 'music', level: 'B1', tr: 'nefessiz, soluk soluğa', exEn: 'The city skyline at midnight left us breathless.', exTr: 'Gece yarısı şehir silüeti bizi nefessiz bıraktı.' },
+    { id: 'w59', word: 'hold on', phonetic: '/hoʊld ɒn/', pos: 'phrasal verb', cat: 'music', level: 'A2', tr: 'sıkı tutunmak, beklemek, vazgeçmemek', exEn: 'Hold on to the light even when the night feels long.', exTr: 'Gece uzun gelse bile ışığa sıkı tutun.' },
+    { id: 'w60', word: 'whisper', phonetic: '/ˈwɪspər/', pos: 'verb / noun', cat: 'music', level: 'A2', tr: 'fısıldamak, fısıltı', exEn: 'The wind whispers secrets through the pine trees.', exTr: 'Rüzgar çam ağaçlarının arasından sırlar fısıldar.' },
+    { id: 'w61', word: 'chasing shadows', phonetic: '/ˈtʃeɪsɪŋ ˈʃædoʊz/', pos: 'idiom', cat: 'music', level: 'B2', tr: 'boş hayallerin peşinden koşmak', exEn: 'Stop chasing shadows and live in the moment.', exTr: 'Boş hayallerin peşinden koşmayı bırak ve anı yaşa.' },
+    { id: 'w62', word: 'runaway', phonetic: '/ˈrʌnəweɪ/', pos: 'noun / adj', cat: 'music', level: 'B1', tr: 'kaçak, kontrolden çıkmış', exEn: 'My heart feels like a runaway train tonight.', exTr: 'Kalbim bu gece kontrolden çıkmış bir tren gibi.' },
+    { id: 'w63', word: 'linger', phonetic: '/ˈlɪŋɡər/', pos: 'verb', cat: 'music', level: 'C1', tr: 'gitmeyip oyalanmak, havada kalmak', exEn: 'The scent of coffee lingered in the morning air.', exTr: 'Kahve kokusu sabah havasında asılı kaldı.' },
+    { id: 'w64', word: 'silver lining', phonetic: '/ˌsɪlvər ˈlaɪnɪŋ/', pos: 'idiom', cat: 'music', level: 'B2', tr: 'her şerdeki hayır, umut ışığı', exEn: 'Every dark cloud eventually reveals a silver lining.', exTr: 'Her kara bulut sonunda bir umut ışığı gösterir.' },
+  ];
+
+  const PATTERNS = [
+    // DAILY (8)
+    { id: 'p1', cat: 'daily', level: 'B1', pattern: 'It’s not just about [X], it’s about [Y].', patternTr: 'Mesele sadece [X] değil, [Y].', usage: 'Konuşmada asıl önemli noktayı vurgulamak için çok kullanılır.', examples: [
+      { en: 'It’s not just about winning, it’s about learning.', tr: 'Mesele sadece kazanmak değil, öğrenmek.' },
+      { en: 'It’s not just about the price, it’s about the quality.', tr: 'Mesele sadece fiyat değil, kalite.' }
+    ]},
+    { id: 'p2', cat: 'daily', level: 'B1', pattern: 'I was wondering if you could [Verb]...', patternTr: 'Acaba [Fiil] yapabilir misin diye merak ediyordum...', usage: 'Kibar ve doğal bir ricada bulunmanın en şık yoludur.', examples: [
+      { en: 'I was wondering if you could send me the notes.', tr: 'Acaba notları bana gönderebilir misin diye merak ediyordum.' },
+      { en: 'I was wondering if you could recommend a quiet café.', tr: 'Acaba sakin bir kafe önerebilir misin diye merak ediyordum.' }
+    ]},
+    { id: 'p3', cat: 'daily', level: 'B1', pattern: 'Now that [Clause], [Result].', patternTr: 'Madem ki [Durum], şimdi [Sonuç].', usage: 'Yeni gerçekleşmiş bir durumun sonucunu anlatır.', examples: [
+      { en: 'Now that the exam is over, we can finally relax.', tr: 'Sınav bittiğine göre artık nihayet rahatlayabiliriz.' },
+      { en: 'Now that you live nearby, we should meet more often.', tr: 'Yakında oturduğuna göre daha sık görüşmeliyiz.' }
+    ]},
+    { id: 'p4', cat: 'daily', level: 'B2', pattern: 'As far as I’m concerned, [Opinion].', patternTr: 'Bana kalırsa / Benim açımdan, [Görüş].', usage: 'Kendi fikrini net ve doğal bir şekilde belirtir.', examples: [
+      { en: 'As far as I’m concerned, this is the best option.', tr: 'Bana kalırsa en iyi seçenek bu.' },
+      { en: 'As far as I’m concerned, honesty matters most.', tr: 'Benim açımdan en önemli şey dürüstlük.' }
+    ]},
+    { id: 'p5', cat: 'daily', level: 'B1', pattern: 'It’s high time we [Past Verb].', patternTr: 'Artık [Fiil] yapmamızın vakti çoktan geldi.', usage: 'Gecikmiş bir eylem için kullanılır; fiil Past Simple alır.', examples: [
+      { en: 'It’s high time we took a short break.', tr: 'Kısa bir mola vermemizin vakti çoktan geldi.' },
+      { en: 'It’s high time we upgraded our workflow.', tr: 'İş akışımızı yenilememizin vakti çoktan geldi.' }
+    ]},
+    { id: 'p6', cat: 'daily', level: 'A2', pattern: 'There’s no point in [Verb-ing].', patternTr: '[Fiil] yapmanın hiçbir anlamı / faydası yok.', usage: 'Boşa çaba harcamamayı önerirken kullanılır.', examples: [
+      { en: 'There’s no point in worrying about things you can’t control.', tr: 'Kontrol edemediğin şeyler için endişelenmenin anlamı yok.' },
+      { en: 'There’s no point in rushing if we’re already early.', tr: 'Zaten erkensek acele etmenin bir anlamı yok.' }
+    ]},
+    { id: 'p7', cat: 'daily', level: 'B2', pattern: 'Chances are that [Clause].', patternTr: 'Büyük ihtimalle [Durum].', usage: 'Yüksek olasılık bildirirken günlük dilde çok yaygındır.', examples: [
+      { en: 'Chances are that the flight will be delayed due to fog.', tr: 'Büyük ihtimalle uçuş sis yüzünden rötar yapacak.' },
+      { en: 'Chances are that she already knows the answer.', tr: 'Büyük ihtimalle cevabı zaten biliyordur.' }
+    ]},
+    { id: 'p8', cat: 'daily', level: 'B1', pattern: 'What I mean is [Explanation].', patternTr: 'Demek istediğim şu ki [Açıklama].', usage: 'Söylediğini netleştirmek veya yanlış anlaşılmayı düzeltmek için.', examples: [
+      { en: 'What I mean is we need a simpler plan.', tr: 'Demek istediğim şu ki daha basit bir plana ihtiyacımız var.' },
+      { en: 'What I mean is consistency beats intensity.', tr: 'Demek istediğim şu ki istikrar yoğunluktan daha önemlidir.' }
+    ]},
+
+    // NEWS (8)
+    { id: 'p9', cat: 'news', level: 'B2', pattern: 'According to officials, [Statement].', patternTr: 'Yetkililere göre, [Açıklama].', usage: 'Haber dilinde kaynak gösterme kalıbı.', examples: [
+      { en: 'According to officials, power will be restored by midnight.', tr: 'Yetkililere göre elektrik gece yarısına kadar yeniden verilecek.' },
+      { en: 'According to officials, exports rose by eight percent.', tr: 'Yetkililere göre ihracat yüzde sekiz arttı.' }
+    ]},
+    { id: 'p10', cat: 'news', level: 'B2', pattern: 'The move comes amid [Situation].', patternTr: 'Bu adım, [Durum] ortasında / eşliğinde geldi.', usage: 'Siyasi ve ekonomik haberlerde bağlam kurar.', examples: [
+      { en: 'The move comes amid rising consumer demand.', tr: 'Bu adım artan tüketici talebinin ortasında geldi.' },
+      { en: 'The rate cut comes amid signs of slower growth.', tr: 'Faiz indirimi yavaşlayan büyüme işaretleri eşliğinde geldi.' }
+    ]},
+    { id: 'p11', cat: 'news', level: 'B2', pattern: 'It remains to be seen whether [Clause].', patternTr: '[Durum] olup olmayacağı henüz belli değil / zamanla görülecek.', usage: 'Belirsiz sonuçları tarafsızca aktaran klasik haber kalıbı.', examples: [
+      { en: 'It remains to be seen whether the new policy will succeed.', tr: 'Yeni politikanın başarılı olup olmayacağı zamanla görülecek.' },
+      { en: 'It remains to be seen whether talks will resume next week.', tr: 'Görüşmelerin gelecek hafta yeniden başlayıp başlamayacağı henüz belli değil.' }
+    ]},
+    { id: 'p12', cat: 'news', level: 'C1', pattern: 'Analysts warn that [Consequence].', patternTr: 'Analistler [Sonuç] konusunda uyarıyor.', usage: 'Uzman görüşlerini ve riskleri aktarmak için kullanılır.', examples: [
+      { en: 'Analysts warn that supply delays could last months.', tr: 'Analistler tedarik gecikmelerinin aylarca sürebileceği konusunda uyarıyor.' },
+      { en: 'Analysts warn that higher costs may slow hiring.', tr: 'Analistler yüksek maliyetlerin işe alımları yavaşlatabileceği uyarısında bulunuyor.' }
+    ]},
+    { id: 'p13', cat: 'news', level: 'B2', pattern: 'In the wake of [Event], [Action].', patternTr: '[Olay] sonrasında / ardından, [Eylem].', usage: 'Büyük bir olayın hemen sonrasındaki gelişmeleri bağlar.', examples: [
+      { en: 'In the wake of the outage, airlines revised their schedules.', tr: 'Kesintinin ardından havayolları uçuş programlarını güncelledi.' },
+      { en: 'In the wake of the report, shares climbed sharply.', tr: 'Raporun hemen ardından hisseler keskin bir yükseliş gösterdi.' }
+    ]},
+    { id: 'p14', cat: 'news', level: 'B2', pattern: 'Experts are divided over [Topic].', patternTr: 'Uzmanlar [Konu] hakkında ikiye bölünmüş durumda.', usage: 'Tartışmalı konularda farklı görüşlerin varlığını vurgular.', examples: [
+      { en: 'Experts are divided over the long-term impact of remote work.', tr: 'Uzmanlar uzaktan çalışmanın uzun vadeli etkisi konusunda ikiye bölünmüş durumda.' },
+      { en: 'Experts are divided over the timing of the reform.', tr: 'Uzmanlar reformun zamanlaması konusunda görüş ayrılığı yaşıyor.' }
+    ]},
+    { id: 'p15', cat: 'news', level: 'B2', pattern: '[Subject] is set to [Verb].', patternTr: '[Özne] yakında [Fiil] yapmaya hazırlanıyor / bekleniyor.', usage: 'Planlanmış veya neredeyse kesinleşmiş yakın gelecek haberleri.', examples: [
+      { en: 'The new rail line is set to open this autumn.', tr: 'Yeni demiryolu hattı bu sonbaharda açılmaya hazırlanıyor.' },
+      { en: 'The summit is set to begin on Thursday.', tr: 'Zirvenin perşembe günü başlaması bekleniyor.' }
+    ]},
+    { id: 'p16', cat: 'news', level: 'C1', pattern: 'A growing number of [People/Firms] are [Verb-ing].', patternTr: 'Giderek artan sayıda [Kişi/Şirket] [Fiil] yapıyor.', usage: 'Yükselen trendleri ve toplumsal değişimleri aktarır.', examples: [
+      { en: 'A growing number of cities are investing in solar buses.', tr: 'Giderek artan sayıda şehir güneş enerjili otobüslere yatırım yapıyor.' },
+      { en: 'A growing number of readers prefer concise news briefings.', tr: 'Giderek artan sayıda okur özlü haber bültenlerini tercih ediyor.' }
+    ]},
+
+    // YDS & ACADEMIC (8)
+    { id: 'p17', cat: 'yds', level: 'C1', pattern: 'Not only [Aux + S + V], but also [Clause].', patternTr: 'Sadece [X] değil, aynı zamanda [Y].', usage: 'YDS’nin en sık sorduğu devrik (inversion) bağlaç yapısı.', examples: [
+      { en: 'Not only does exercise boost mood, but it also improves sleep.', tr: 'Egzersiz sadece ruh halini iyileştirmekle kalmaz, aynı zamanda uykuyu da geliştirir.' },
+      { en: 'Not only was the method faster, but it was also cheaper.', tr: 'Yöntem sadece daha hızlı değil, aynı zamanda daha ucuzdu.' }
+    ]},
+    { id: 'p18', cat: 'yds', level: 'C1', pattern: 'Notwithstanding / Despite [Noun], [Clause].', patternTr: '[İsim] olmasına rağmen, [Cümle].', usage: 'Zıtlık bağlacı; arkasından cümle değil isim/isim öbeği gelir.', examples: [
+      { en: 'Despite the initial setbacks, the research achieved its goal.', tr: 'Başlangıçtaki aksaklıklara rağmen araştırma hedefine ulaştı.' },
+      { en: 'Notwithstanding limited funding, the lab produced vital data.', tr: 'Sınırlı fona rağmen laboratuvar hayati veriler üretti.' }
+    ]},
+    { id: 'p19', cat: 'yds', level: 'B2', pattern: 'The more [Clause A], the more [Clause B].', patternTr: 'Ne kadar [A], o kadar [B].', usage: 'İki değişken arasındaki doğru orantıyı ifade eder.', examples: [
+      { en: 'The more you read in English, the more natural your phrasing becomes.', tr: 'İngilizce ne kadar çok okursan, ifadelerin o kadar doğal hale gelir.' },
+      { en: 'The more data we gather, the more accurate the model gets.', tr: 'Ne kadar çok veri toplarsak, model o kadar isabetli olur.' }
+    ]},
+    { id: 'p20', cat: 'yds', level: 'C1', pattern: 'Provided that [Condition], [Result].', patternTr: '[Koşul] şartıyla / koşuluyla, [Sonuç].', usage: 'YDS koşul sorularında "only if" anlamında sıkça çıkar.', examples: [
+      { en: 'The grant will be renewed provided that milestones are met.', tr: 'Hedeflere ulaşılması koşuluyla hibe yenilenecektir.' },
+      { en: 'You can adapt the framework provided that you cite the source.', tr: 'Kaynağı göstermen şartıyla çerçeveyi uyarlayabilirsin.' }
+    ]},
+    { id: 'p21', cat: 'yds', level: 'C1', pattern: 'Owing to / Due to [Noun], [Clause].', patternTr: '[İsim] nedeniyle / yüzünden, [Cümle].', usage: 'Akademik metinlerde sebep-sonuç ilişkisi kurar.', examples: [
+      { en: 'Owing to rapid urbanization, green spaces have shrunk.', tr: 'Hızlı kentleşme nedeniyle yeşil alanlar daraldı.' },
+      { en: 'Due to a small sample size, the findings remain preliminary.', tr: 'Küçük örneklem boyutu nedeniyle bulgular ön nitelikte kalmaktadır.' }
+    ]},
+    { id: 'p22', cat: 'yds', level: 'C1', pattern: 'Whereas [Clause A], [Clause B].', patternTr: '[A] iken / oysa, [B].', usage: 'İki olguyu doğrudan karşılaştıran zıtlık bağlacı.', examples: [
+      { en: 'Whereas solar power is intermittent, geothermal energy is steady.', tr: 'Güneş enerjisi kesintili iken, jeotermal enerji istikrarlıdır.' },
+      { en: 'Whereas some learners prefer audio, others rely on visual notes.', tr: 'Bazı öğrenenler sesi tercih ederken, diğerleri görsel notlara dayanır.' }
+    ]},
+    { id: 'p23', cat: 'yds', level: 'C1', pattern: 'Had [S + V3], [S + would have + V3].', patternTr: 'Eğer [Geçmiş Koşul] olsaydı, [Sonuç] olurdu.', usage: 'Type 3 Conditional’ın "If" atılarak yapılan devrik akademik hali.', examples: [
+      { en: 'Had they acted sooner, the crisis would have been avoided.', tr: 'Daha erken hareket etselerdi, kriz önlenebilirdi.' },
+      { en: 'Had I known about the deadline, I would have submitted earlier.', tr: 'Son teslim tarihini bilseydim daha erken gönderirdim.' }
+    ]},
+    { id: 'p24', cat: 'yds', level: 'B2', pattern: 'It is widely acknowledged that [Clause].', patternTr: '[Durum] yaygın olarak kabul edilmektedir.', usage: 'Akademik makale ve YDS paragraflarında genel kabulü belirtir.', examples: [
+      { en: 'It is widely acknowledged that early literacy shapes future success.', tr: 'Erken okuryazarlığın gelecekteki başarıyı şekillendirdiği yaygın olarak kabul edilir.' },
+      { en: 'It is widely acknowledged that biodiversity stabilizes ecosystems.', tr: 'Biyoçeşitliliğin ekosistemleri dengelediği yaygın olarak kabul edilmektedir.' }
+    ]},
+
+    // MUSIC & LYRICS (8)
+    { id: 'p25', cat: 'music', level: 'B1', pattern: 'No matter how [Adj/Adv], [Clause].', patternTr: 'Ne kadar [Sıfat/Zarf] olursa olsun, [Cümle].', usage: 'Şarkı nakaratlarında kararlılık ve duygu yoğunluğu yaratır.', examples: [
+      { en: 'No matter how far you go, my heart stays with you.', tr: 'Ne kadar uzağa gidersen git, kalbim seninle kalır.' },
+      { en: 'No matter how dark the night gets, dawn will come.', tr: 'Gece ne kadar karanlık olursa olsun, şafak sökecektir.' }
+    ]},
+    { id: 'p26', cat: 'music', level: 'B1', pattern: 'I can’t help [Verb-ing].', patternTr: 'Kendimi [Fiil] yapmaktan alamıyorum.', usage: 'Hem şarkılarda hem günlük konuşmada çok sevilen doğal kalıp.', examples: [
+      { en: 'I can’t help falling in love with this melody.', tr: 'Bu melodiye aşık olmaktan kendimi alamıyorum.' },
+      { en: 'I can’t help smiling when I hear that song.', tr: 'O şarkıyı duyduğumda gülümsemekten kendimi alamıyorum.' }
+    ]},
+    { id: 'p27', cat: 'music', level: 'A2', pattern: 'Used to [Verb] / Never used to [Verb].', patternTr: 'Eskiden [Fiil] yapardım (artık değil).', usage: 'Geçmişe özlem ve nostalji anlatan şarkı sözlerinin temelidir.', examples: [
+      { en: 'We used to drive down the coast with the windows open.', tr: 'Eskiden camlar açık sahil boyunca araba sürerdik.' },
+      { en: 'I used to believe that nothing would ever change.', tr: 'Eskiden hiçbir şeyin asla değişmeyeceğine inanırdım.' }
+    ]},
+    { id: 'p28', cat: 'music', level: 'B1', pattern: 'Every time [Clause], [Result].', patternTr: 'Ne zaman [Durum] olsa, [Sonuç].', usage: 'Tekrarlayan duygusal tetikleyicileri anlatır.', examples: [
+      { en: 'Every time the chorus hits, the whole crowd sings along.', tr: 'Nakarat her girdiğinde tüm kalabalık eşlik ediyor.' },
+      { en: 'Every time I close my eyes, I see the summer lights.', tr: 'Gözlerimi her kapattığımda yaz ışıklarını görüyorum.' }
+    ]},
+    { id: 'p29', cat: 'music', level: 'B2', pattern: 'If only I could [Verb].', patternTr: 'Keşke [Fiil] yapabilsem.', usage: 'Şiirsel pişmanlık veya güçlü bir dilek bildirir.', examples: [
+      { en: 'If only I could freeze this moment forever.', tr: 'Keşke bu anı sonsuza dek dondurabilsem.' },
+      { en: 'If only I could turn back the clock one more time.', tr: 'Keşke zamanı bir kez daha geri alabilsem.' }
+    ]},
+    { id: 'p30', cat: 'music', level: 'B1', pattern: 'Even though [Clause A], [Clause B].', patternTr: '[A] olmasına rağmen, [B].', usage: 'Şarkılarda duygusal çelişkiyi ve direnci anlatır.', examples: [
+      { en: 'Even though the road is rough, I’m still walking.', tr: 'Yol engebeli olsa da hâlâ yürümeye devam ediyorum.' },
+      { en: 'Even though we’re miles apart, I feel you near.', tr: 'Kilometrelerce uzakta olsak da seni yakınımda hissediyorum.' }
+    ]},
+    { id: 'p31', cat: 'music', level: 'B2', pattern: 'All I ever wanted was [Noun/To-Verb].', patternTr: 'Tek istediğim [X] idi.', usage: 'Dramatik ve samimi şarkı sözlerinin vazgeçilmez kalıbı.', examples: [
+      { en: 'All I ever wanted was a place to call home.', tr: 'Tek istediğim yuva diyebileceğim bir yerdi.' },
+      { en: 'All I ever wanted was to be heard and understood.', tr: 'Tek istediğim duyulmak ve anlaşılmaktı.' }
+    ]},
+    { id: 'p32', cat: 'music', level: 'B1', pattern: 'It feels like [Clause / Noun].', patternTr: 'Sanki [Durum] gibi hissettiriyor.', usage: 'Atmosfer ve duygu betimlemede çok sık kullanılır.', examples: [
+      { en: 'It feels like we’ve known each other for a lifetime.', tr: 'Sanki birbirimizi bir ömürdür tanıyormuşuz gibi hissettiriyor.' },
+      { en: 'It feels like a brand-new chapter is starting tonight.', tr: 'Sanki bu gece yepyeni bir sayfa açılıyormuş gibi hissettiriyor.' }
+    ]},
+  ];
+
+  const SENTENCE_CHALLENGES = [
+    // DAILY (6)
+    { id: 'sb1', cat: 'daily', level: 'B1', pattern: 'I was wondering if you could...', patternTr: 'Acaba ... yapabilir misin diye merak ediyordum', tr: 'Acaba bana notları gönderebilir misin diye merak ediyordum.', en: 'I was wondering if you could send me the notes', words: ['I', 'was', 'wondering', 'if', 'you', 'could', 'send', 'me', 'the', 'notes'] },
+    { id: 'sb2', cat: 'daily', level: 'B1', pattern: 'It’s not just about X, it’s about Y', patternTr: 'Mesele sadece X değil, Y', tr: 'Mesele sadece kazanmak değil, öğrenmek.', en: 'It is not just about winning it is about learning', words: ['It', 'is', 'not', 'just', 'about', 'winning', 'it', 'is', 'about', 'learning'] },
+    { id: 'sb3', cat: 'daily', level: 'B1', pattern: 'figure out', patternTr: 'çözmek, anlamak', tr: 'Oraya zamanında nasıl gideceğimizi çözmemiz gerekiyor.', en: 'We need to figure out how to get there on time', words: ['We', 'need', 'to', 'figure', 'out', 'how', 'to', 'get', 'there', 'on', 'time'] },
+    { id: 'sb4', cat: 'daily', level: 'B2', pattern: 'bear in mind', patternTr: 'akılda tutmak', tr: 'Beşten sonra trafiğin yoğunlaştığını aklında tut.', en: 'Bear in mind that traffic gets heavy after five', words: ['Bear', 'in', 'mind', 'that', 'traffic', 'gets', 'heavy', 'after', 'five'] },
+    { id: 'sb5', cat: 'daily', level: 'B1', pattern: 'Now that..., ...', patternTr: 'Madem ki ..., artık ...', tr: 'Sınav bittiğine göre artık nihayet rahatlayabiliriz.', en: 'Now that the exam is over we can finally relax', words: ['Now', 'that', 'the', 'exam', 'is', 'over', 'we', 'can', 'finally', 'relax'] },
+    { id: 'sb6', cat: 'daily', level: 'B2', pattern: 'on the same page', patternTr: 'aynı fikirde olmak', tr: 'Aynı fikirde olduğumuzdan emin olalım.', en: 'Let us make sure we are on the same page', words: ['Let', 'us', 'make', 'sure', 'we', 'are', 'on', 'the', 'same', 'page'] },
+
+    // NEWS (6)
+    { id: 'sb7', cat: 'news', level: 'B2', pattern: 'The move comes amid...', patternTr: 'Bu adım ... ortasında geldi', tr: 'Bu adım artan tüketici talebinin ortasında geldi.', en: 'The move comes amid rising consumer demand', words: ['The', 'move', 'comes', 'amid', 'rising', 'consumer', 'demand'] },
+    { id: 'sb8', cat: 'news', level: 'B2', pattern: 'It remains to be seen whether...', patternTr: '... olup olmayacağı zamanla görülecek', tr: 'Yeni politikanın başarılı olup olmayacağı zamanla görülecek.', en: 'It remains to be seen whether the new policy will succeed', words: ['It', 'remains', 'to', 'be', 'seen', 'whether', 'the', 'new', 'policy', 'will', 'succeed'] },
+    { id: 'sb9', cat: 'news', level: 'B2', pattern: 'According to officials...', patternTr: 'Yetkililere göre...', tr: 'Yetkililere göre ihracat yüzde sekiz arttı.', en: 'According to officials exports rose by eight percent', words: ['According', 'to', 'officials', 'exports', 'rose', 'by', 'eight', 'percent'] },
+    { id: 'sb10', cat: 'news', level: 'B2', pattern: 'is set to + Verb', patternTr: 'yakında ... bekleniyor / hazırlanıyor', tr: 'Yeni demiryolu hattı bu sonbaharda açılmaya hazırlanıyor.', en: 'The new rail line is set to open this autumn', words: ['The', 'new', 'rail', 'line', 'is', 'set', 'to', 'open', 'this', 'autumn'] },
+    { id: 'sb11', cat: 'news', level: 'C1', pattern: 'In the wake of...', patternTr: '... hemen ardından', tr: 'Raporun hemen ardından hisseler keskin yükseldi.', en: 'In the wake of the report shares climbed sharply', words: ['In', 'the', 'wake', 'of', 'the', 'report', 'shares', 'climbed', 'sharply'] },
+    { id: 'sb12', cat: 'news', level: 'B2', pattern: 'breakthrough', patternTr: 'çığır açan atılım', tr: 'Bilim insanları batarya depolamada büyük bir atılım duyurdu.', en: 'Scientists announced a major breakthrough in battery storage', words: ['Scientists', 'announced', 'a', 'major', 'breakthrough', 'in', 'battery', 'storage'] },
+
+    // YDS (6)
+    { id: 'sb13', cat: 'yds', level: 'C1', pattern: 'Despite + Noun', patternTr: '... olmasına rağmen', tr: 'Başlangıçtaki aksaklıklara rağmen araştırma hedefine ulaştı.', en: 'Despite the initial setbacks the research achieved its goal', words: ['Despite', 'the', 'initial', 'setbacks', 'the', 'research', 'achieved', 'its', 'goal'] },
+    { id: 'sb14', cat: 'yds', level: 'B2', pattern: 'The more..., the more...', patternTr: 'Ne kadar ..., o kadar ...', tr: 'Ne kadar çok veri toplarsak model o kadar isabetli olur.', en: 'The more data we gather the more accurate the model gets', words: ['The', 'more', 'data', 'we', 'gather', 'the', 'more', 'accurate', 'the', 'model', 'gets'] },
+    { id: 'sb15', cat: 'yds', level: 'C1', pattern: 'mitigate', patternTr: 'etkisini azaltmak', tr: 'Erken uyarı sistemleri sellerin etkisini azaltmaya yardımcı olur.', en: 'Early warning systems help mitigate the impact of floods', words: ['Early', 'warning', 'systems', 'help', 'mitigate', 'the', 'impact', 'of', 'floods'] },
+    { id: 'sb16', cat: 'yds', level: 'C1', pattern: 'Owing to + Noun', patternTr: '... nedeniyle', tr: 'Hızlı kentleşme nedeniyle yeşil alanlar daraldı.', en: 'Owing to rapid urbanization green spaces have shrunk', words: ['Owing', 'to', 'rapid', 'urbanization', 'green', 'spaces', 'have', 'shrunk'] },
+    { id: 'sb17', cat: 'yds', level: 'C1', pattern: 'undermine', patternTr: 'zayıflatmak, baltalamak', tr: 'Yanlış bilgi kamu güvenini ciddi şekilde zayıflatabilir.', en: 'Misinformation can seriously undermine public trust', words: ['Misinformation', 'can', 'seriously', 'undermine', 'public', 'trust'] },
+    { id: 'sb18', cat: 'yds', level: 'C1', pattern: 'Had + S + V3', patternTr: 'Eğer ... olsaydı (devrik)', tr: 'Daha erken hareket etselerdi kriz önlenebilirdi.', en: 'Had they acted sooner the crisis would have been avoided', words: ['Had', 'they', 'acted', 'sooner', 'the', 'crisis', 'would', 'have', 'been', 'avoided'] },
+
+    // MUSIC (6)
+    { id: 'sb19', cat: 'music', level: 'B1', pattern: 'No matter how...', patternTr: 'Ne kadar ... olursa olsun', tr: 'Gece ne kadar karanlık olursa olsun şafak sökecektir.', en: 'No matter how dark the night gets dawn will come', words: ['No', 'matter', 'how', 'dark', 'the', 'night', 'gets', 'dawn', 'will', 'come'] },
+    { id: 'sb20', cat: 'music', level: 'B1', pattern: 'I can’t help + V-ing', patternTr: 'Kendimi ... yapmaktan alamıyorum', tr: 'O şarkıyı duyduğumda gülümsemekten kendimi alamıyorum.', en: 'I cannot help smiling when I hear that song', words: ['I', 'cannot', 'help', 'smiling', 'when', 'I', 'hear', 'that', 'song'] },
+    { id: 'sb21', cat: 'music', level: 'B1', pattern: 'fade away', patternTr: 'silinip gitmek, solmak', tr: 'Eski anılar asla tam olarak silinip gitmez.', en: 'Old memories never truly fade away', words: ['Old', 'memories', 'never', 'truly', 'fade', 'away'] },
+    { id: 'sb22', cat: 'music', level: 'B2', pattern: 'If only I could...', patternTr: 'Keşke ... yapabilsem', tr: 'Keşke bu anı sonsuza dek dondurabilsem.', en: 'If only I could freeze this moment forever', words: ['If', 'only', 'I', 'could', 'freeze', 'this', 'moment', 'forever'] },
+    { id: 'sb23', cat: 'music', level: 'B1', pattern: 'cross my mind', patternTr: 'aklımdan geçmek', tr: 'Ne zaman yağmur yağsa hâlâ aklımdan geçiyorsun.', en: 'You still cross my mind whenever it rains', words: ['You', 'still', 'cross', 'my', 'mind', 'whenever', 'it', 'rains'] },
+    { id: 'sb24', cat: 'music', level: 'B2', pattern: 'All I ever wanted was...', patternTr: 'Tek istediğim ... idi', tr: 'Tek istediğim yuva diyebileceğim bir yerdi.', en: 'All I ever wanted was a place to call home', words: ['All', 'I', 'ever', 'wanted', 'was', 'a', 'place', 'to', 'call', 'home'] },
+  ];
+
+  const TRANSLATIONS = [
+    // DAILY (6)
+    { id: 't1', cat: 'daily', level: 'B1', en: 'Let’s wrap up the meeting before noon.', tr: 'Toplantıyı öğleden önce toparlayalım.', keywordsTr: ['toplantı', 'öğle', 'toparla', 'bitir'], keywordsEn: ['wrap', 'up', 'meeting', 'before', 'noon'], note: '"Wrap up" günlük ve iş İngilizcesinde "toparlamak / sonlandırmak" anlamında çok doğaldır.', glossary: [{ en: 'wrap up', tr: 'toparlamak, bitirmek' }, { en: 'meeting', tr: 'toplantı' }, { en: 'before noon', tr: 'öğleden önce' }] },
+    { id: 't2', cat: 'daily', level: 'B1', en: 'I ran into an old friend at the airport yesterday.', tr: 'Dün havalimanında eski bir arkadaşımla tesadüfen karşılaştım.', keywordsTr: ['havalimanı', 'eski', 'arkadaş', 'karşılaş'], keywordsEn: ['ran', 'into', 'old', 'friend', 'airport'], note: '"Run into someone" birisiyle planlamadan, tesadüfen karşılaşmak demektir.', glossary: [{ en: 'ran into', tr: 'tesadüfen karşılaştım' }, { en: 'old friend', tr: 'eski arkadaş' }, { en: 'airport', tr: 'havalimanı' }] },
+    { id: 't3', cat: 'daily', level: 'B2', en: 'We often take our health for granted until we get sick.', tr: 'Hasta olana kadar sağlığımızın kıymetini çoğu zaman bilmeyiz.', keywordsTr: ['hasta', 'sağlık', 'kıymet', 'bilme'], keywordsEn: ['take', 'health', 'granted', 'until', 'sick'], note: '"Take something for granted" bir şeyin değerini doğal karşılayıp kıymetini bilmemek anlamındadır.', glossary: [{ en: 'take for granted', tr: 'kıymetini bilmemek' }, { en: 'health', tr: 'sağlık' }, { en: 'until we get sick', tr: 'hasta olana kadar' }] },
+    { id: 't4', cat: 'daily', level: 'A2', en: 'Would tomorrow afternoon be convenient for you?', tr: 'Yarın öğleden sonra senin için uygun olur mu?', keywordsTr: ['yarın', 'öğleden', 'uygun', 'senin'], keywordsEn: ['tomorrow', 'afternoon', 'convenient', 'you'], note: '"Convenient" randevu ve planlama konuşmalarında en kibar "uygun" ifadesidir.', glossary: [{ en: 'tomorrow afternoon', tr: 'yarın öğleden sonra' }, { en: 'convenient', tr: 'uygun, elverişli' }] },
+    { id: 't5', cat: 'daily', level: 'B1', en: 'There is no point in worrying about things you cannot control.', tr: 'Kontrol edemediğin şeyler için endişelenmenin anlamı yok.', keywordsTr: ['kontrol', 'endişelen', 'anlam', 'yok'], keywordsEn: ['no', 'point', 'worrying', 'cannot', 'control'], note: '"There is no point in + V-ing" kalıbı "... yapmanın anlamı yok" anlamı verir.', glossary: [{ en: 'no point in', tr: 'anlamı yok' }, { en: 'worrying', tr: 'endişelenmek' }, { en: 'control', tr: 'kontrol etmek' }] },
+    { id: 't6', cat: 'daily', level: 'B2', en: 'As far as I am concerned, honesty matters most.', tr: 'Bana kalırsa en önemli şey dürüstlüktür.', keywordsTr: ['bana', 'dürüst', 'önemli'], keywordsEn: ['far', 'concerned', 'honesty', 'matters', 'most'], note: '"As far as I am concerned" kendi bakış açını nazikçe ama net biçimde ortaya koyar.', glossary: [{ en: 'as far as I am concerned', tr: 'bana kalırsa' }, { en: 'honesty', tr: 'dürüstlük' }, { en: 'matters most', tr: 'en çok önem taşır' }] },
+
+    // NEWS (6)
+    { id: 't7', cat: 'news', level: 'B2', en: 'Energy prices surged following the supply disruption.', tr: 'Tedarik kesintisinin ardından enerji fiyatları hızla arttı.', keywordsTr: ['tedarik', 'enerji', 'fiyat', 'art'], keywordsEn: ['energy', 'prices', 'surged', 'supply', 'disruption'], note: '"Surge" haber başlıklarında ani ve güçlü artışlar için "increase" yerine tercih edilir.', glossary: [{ en: 'surged', tr: 'hızla arttı' }, { en: 'following', tr: 'ardından' }, { en: 'supply disruption', tr: 'tedarik kesintisi' }] },
+    { id: 't8', cat: 'news', level: 'C1', en: 'Lawmakers struggled to reach a consensus on the budget.', tr: 'Milletvekilleri bütçe konusunda fikir birliğine varmakta zorlandı.', keywordsTr: ['milletvekil', 'bütçe', 'fikir', 'uzlaş'], keywordsEn: ['lawmakers', 'struggled', 'reach', 'consensus', 'budget'], note: '"Reach a consensus" siyasi ve diplomatik haberlerin temel eşdizimidir.', glossary: [{ en: 'lawmakers', tr: 'milletvekilleri' }, { en: 'reach a consensus', tr: 'fikir birliğine varmak' }, { en: 'budget', tr: 'bütçe' }] },
+    { id: 't9', cat: 'news', level: 'B2', en: 'The government pledged to cut carbon emissions by half.', tr: 'Hükümet karbon salımını yarıya indirmeyi taahhüt etti.', keywordsTr: ['hükümet', 'karbon', 'yarı', 'taahhüt'], keywordsEn: ['government', 'pledged', 'cut', 'carbon', 'emissions'], note: '"Pledge to + Verb" resmi kurumların kamuoyuna verdiği sözleri aktarır.', glossary: [{ en: 'pledged', tr: 'taahhüt etti' }, { en: 'carbon emissions', tr: 'karbon salımı' }, { en: 'by half', tr: 'yarı yarıya' }] },
+    { id: 't10', cat: 'news', level: 'C1', en: 'The region experienced unprecedented rainfall this winter.', tr: 'Bölge bu kış eşi benzeri görülmemiş bir yağış yaşadı.', keywordsTr: ['bölge', 'kış', 'görülme', 'yağış'], keywordsEn: ['region', 'experienced', 'unprecedented', 'rainfall', 'winter'], note: '"Unprecedented" daha önce hiç yaşanmamış olayları niteleyen en popüler haber sıfatıdır.', glossary: [{ en: 'unprecedented', tr: 'eşi benzeri görülmemiş' }, { en: 'rainfall', tr: 'yağış' }, { en: 'region', tr: 'bölge' }] },
+    { id: 't11', cat: 'news', level: 'B2', en: 'Diplomats urged both sides not to escalate tensions.', tr: 'Diplomatlar her iki tarafa da gerilimi tırmandırmama çağrısı yaptı.', keywordsTr: ['diplomat', 'taraf', 'gerilim', 'tırman'], keywordsEn: ['diplomats', 'urged', 'both', 'escalate', 'tensions'], note: '"Urge someone to/not to" haber dilinde güçlü çağrı yapmak anlamında kullanılır.', glossary: [{ en: 'urged', tr: 'çağrıda bulundu' }, { en: 'escalate', tr: 'tırmandırmak' }, { en: 'tensions', tr: 'gerilim' }] },
+    { id: 't12', cat: 'news', level: 'B2', en: 'A growing number of cities are investing in solar buses.', tr: 'Giderek artan sayıda şehir güneş enerjili otobüslere yatırım yapıyor.', keywordsTr: ['artan', 'şehir', 'güneş', 'yatırım'], keywordsEn: ['growing', 'number', 'cities', 'investing', 'solar'], note: '"A growing number of + çoğul isim" her zaman çoğul fiil (are) alır.', glossary: [{ en: 'a growing number of', tr: 'giderek artan sayıda' }, { en: 'investing in', tr: 'yatırım yapıyor' }, { en: 'solar buses', tr: 'güneş enerjili otobüsler' }] },
+
+    // YDS (6)
+    { id: 't13', cat: 'yds', level: 'C1', en: 'The theory is supported by strong empirical evidence.', tr: 'Teori güçlü deneysel kanıtlarla desteklenmektedir.', keywordsTr: ['teori', 'güçlü', 'deneysel', 'kanıt'], keywordsEn: ['theory', 'supported', 'strong', 'empirical', 'evidence'], note: 'YDS pasif yapılarında "be supported by" ve "empirical evidence" çok sık birlikte geçer.', glossary: [{ en: 'is supported by', tr: 'tarafından desteklenmektedir' }, { en: 'empirical evidence', tr: 'deneysel kanıt' }] },
+    { id: 't14', cat: 'yds', level: 'C1', en: 'Sleep deprivation can exacerbate stress and anxiety.', tr: 'Uyku yoksunluğu stres ve kaygıyı daha da ağırlaştırabilir.', keywordsTr: ['uyku', 'stres', 'kaygı', 'kötü'], keywordsEn: ['sleep', 'deprivation', 'exacerbate', 'stress', 'anxiety'], note: '"Exacerbate" zaten olumsuz olan bir durumu daha da kötüleştirmek demektir (YDS favorisidir).', glossary: [{ en: 'sleep deprivation', tr: 'uyku yoksunluğu' }, { en: 'exacerbate', tr: 'ağırlaştırmak, kötüleştirmek' }, { en: 'anxiety', tr: 'kaygı' }] },
+    { id: 't15', cat: 'yds', level: 'B2', en: 'The study revealed a substantial gap between the two groups.', tr: 'Çalışma iki grup arasında kayda değer bir fark ortaya koydu.', keywordsTr: ['çalışma', 'grup', 'fark', 'ortaya'], keywordsEn: ['study', 'revealed', 'substantial', 'gap', 'groups'], note: '"Substantial" = significant / considerable; YDS eş anlam sorularında sıkça çıkar.', glossary: [{ en: 'revealed', tr: 'ortaya koydu' }, { en: 'substantial', tr: 'kayda değer, önemli' }, { en: 'gap', tr: 'fark, uçurum' }] },
+    { id: 't16', cat: 'yds', level: 'C1', en: 'Smartphones have become ubiquitous in modern daily life.', tr: 'Akıllı telefonlar modern günlük yaşamda her yerde bulunur hale geldi.', keywordsTr: ['akıllı', 'telefon', 'yaşam', 'yaygın'], keywordsEn: ['smartphones', 'become', 'ubiquitous', 'modern', 'life'], note: '"Ubiquitous" (her yerde bulunan) ileri seviye akademik metinlerin kilit sıfatıdır.', glossary: [{ en: 'ubiquitous', tr: 'her yerde bulunan, çok yaygın' }, { en: 'daily life', tr: 'günlük yaşam' }] },
+    { id: 't17', cat: 'yds', level: 'C1', en: 'Open dialogue fosters innovation across departments.', tr: 'Açık diyalog departmanlar arasında yenilikçiliği teşvik eder.', keywordsTr: ['diyalog', 'departman', 'yenilik', 'teşvik'], keywordsEn: ['open', 'dialogue', 'fosters', 'innovation', 'departments'], note: '"Foster" = promote / encourage; soyut kavramları geliştirmek için kullanılır.', glossary: [{ en: 'fosters', tr: 'teşvik eder, geliştirir' }, { en: 'innovation', tr: 'yenilikçilik' }, { en: 'across departments', tr: 'departmanlar arasında' }] },
+    { id: 't18', cat: 'yds', level: 'C1', en: 'Her hypothesis offers the most plausible explanation so far.', tr: 'Onun hipotezi şimdiye kadarki en akla yatkın açıklamayı sunuyor.', keywordsTr: ['hipotez', 'şimdiye', 'makul', 'açıklama'], keywordsEn: ['hypothesis', 'offers', 'plausible', 'explanation', 'far'], note: '"Plausible" (akla yatkın, inandırıcı) akademik değerlendirmelerde çok kullanılır.', glossary: [{ en: 'hypothesis', tr: 'hipotez' }, { en: 'plausible', tr: 'makul, akla yatkın' }, { en: 'so far', tr: 'şimdiye kadar' }] },
+
+    // MUSIC (6)
+    { id: 't19', cat: 'music', level: 'A2', en: 'Sometimes the hardest part is learning to let go.', tr: 'Bazen en zor kısım bırakmayı öğrenmektir.', keywordsTr: ['bazen', 'zor', 'bırak', 'öğren'], keywordsEn: ['sometimes', 'hardest', 'part', 'learning', 'let', 'go'], note: '"Let go" şarkılarda geçmişi veya bir duyguyu serbest bırakmak anlamında çok yaygındır.', glossary: [{ en: 'the hardest part', tr: 'en zor kısım' }, { en: 'let go', tr: 'bırakmak, serbest bırakmak' }] },
+    { id: 't20', cat: 'music', level: 'B1', en: 'Your laughter still echoes through these empty rooms.', tr: 'Kahkahan bu boş odalarda hâlâ yankılanıyor.', keywordsTr: ['kahkaha', 'boş', 'oda', 'yankı'], keywordsEn: ['laughter', 'still', 'echoes', 'empty', 'rooms'], note: '"Echo through" seslerin veya anıların bir mekânda yankılanmasını şiirsel biçimde anlatır.', glossary: [{ en: 'laughter', tr: 'kahkaha' }, { en: 'echoes', tr: 'yankılanıyor' }, { en: 'empty rooms', tr: 'boş odalar' }] },
+    { id: 't21', cat: 'music', level: 'B2', en: 'Saying goodbye at the station felt bittersweet.', tr: 'İstasyonda vedalaşmak buruk bir histi.', keywordsTr: ['istasyon', 'veda', 'buruk', 'acı'], keywordsEn: ['saying', 'goodbye', 'station', 'felt', 'bittersweet'], note: '"Bittersweet" aynı anda hem tatlı hem hüzünlü olan anları tek kelimede özetler.', glossary: [{ en: 'saying goodbye', tr: 'vedalaşmak' }, { en: 'bittersweet', tr: 'buruk, acı-tatlı' }] },
+    { id: 't22', cat: 'music', level: 'B1', en: 'Even though the road is rough, I am still walking.', tr: 'Yol engebeli olsa da hâlâ yürümeye devam ediyorum.', keywordsTr: ['yol', 'engebeli', 'hâlâ', 'yürü'], keywordsEn: ['even', 'though', 'road', 'rough', 'walking'], note: '"Even though" güçlü bir zıtlık kurar ve şarkılarda azim anlatır.', glossary: [{ en: 'even though', tr: 'olsa da, olmasına rağmen' }, { en: 'rough', tr: 'engebeli, zorlu' }] },
+    { id: 't23', cat: 'music', level: 'B2', en: 'Every dark cloud eventually reveals a silver lining.', tr: 'Her kara bulut sonunda bir umut ışığı gösterir.', keywordsTr: ['bulut', 'sonunda', 'umut', 'ışık'], keywordsEn: ['dark', 'cloud', 'eventually', 'silver', 'lining'], note: '"Silver lining" zor durumların içindeki olumlu yön / umut ışığı demektir.', glossary: [{ en: 'eventually', tr: 'sonunda, er ya da geç' }, { en: 'silver lining', tr: 'umut ışığı, her şerdeki hayır' }] },
+    { id: 't24', cat: 'music', level: 'B1', en: 'We used to drive down the coast with the windows open.', tr: 'Eskiden camlar açık sahil boyunca araba sürerdik.', keywordsTr: ['eskiden', 'cam', 'sahil', 'araba'], keywordsEn: ['used', 'drive', 'coast', 'windows', 'open'], note: '"Used to + Verb" geçmişte tekrarlanan ama artık yapılmayan alışkanlıkları anlatır.', glossary: [{ en: 'used to drive', tr: 'eskiden sürerdik' }, { en: 'down the coast', tr: 'sahil boyunca' }] },
+  ];
+
+  /* =========================================================
+     2. STATE & PERSISTENCE
+     ========================================================= */
+  const STORAGE_KEY = 'linguacraft_progress_v1';
+
+  const DEFAULT_STATE = {
+    xp: 0,
+    learnedWords: [],
+    exploredPatterns: [],
+    builtSentences: [],
+    completedTranslations: [],
+    attempts: 0,
+    correctAttempts: 0,
+    theme: 'light',
+  };
+
+  let state = loadState();
+
+  // Ephemeral UI state
+  let activeTab = 'library';
+  let libMode = 'words'; // 'words' | 'patterns'
+  let libCat = 'all';
+  let libLevel = 'all';
+  let libSearch = '';
+  let showAllTr = false;
+  const revealedIds = new Set();
+
+  // Flashcard UI state
+  let fcCat = 'all';
+  let fcUnlearnedOnly = false;
+  let fcDeck = [...VOCAB];
+  let fcIndex = 0;
+  let fcFlipped = false;
+  let fcSessionLearned = 0;
+
+  // Sentence Builder UI state
+  let sbCat = 'all';
+  let sbList = [...SENTENCE_CHALLENGES];
+  let sbIndex = 0;
+  let sbSelectedIndices = [];
+  let sbShuffledWords = [];
+  let sbPatternRevealed = false;
+  let sbChecked = false;
+
+  // Translation UI state
+  let trDir = 'en-tr'; // 'en-tr' | 'tr-en'
+  let trCat = 'all';
+  let trList = [...TRANSLATIONS];
+  let trIndex = 0;
+  const trRevealedGlossary = new Set();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { ...DEFAULT_STATE };
+      const parsed = JSON.parse(raw);
+      return {
+        ...DEFAULT_STATE,
+        ...parsed,
+        learnedWords: Array.isArray(parsed.learnedWords) ? parsed.learnedWords : [],
+        exploredPatterns: Array.isArray(parsed.exploredPatterns) ? parsed.exploredPatterns : [],
+        builtSentences: Array.isArray(parsed.builtSentences) ? parsed.builtSentences : [],
+        completedTranslations: Array.isArray(parsed.completedTranslations) ? parsed.completedTranslations : [],
+      };
+    } catch (e) {
+      return { ...DEFAULT_STATE };
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // ignore storage restrictions
+    }
+  }
+
+  /* =========================================================
+     3. UTILITIES (SPEECH, TOAST, LEVEL CALC, TEXT NORMALIZE)
+     ========================================================= */
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    const inner = document.getElementById('toastInner');
+    inner.textContent = msg;
+    toast.classList.remove('opacity-0', 'translate-y-3');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-3');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 2400);
+  }
+
+  function speakEnglish(text) {
+    try {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tarayıcın sesli okumayı desteklemiyor.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.94;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      showToast('Sesli okuma başlatılamadı.');
+    }
+  }
+
+  function getLevelInfo(xp) {
+    let current = CEFR_LEVELS[0];
+    let next = CEFR_LEVELS[1];
+    for (let i = 0; i < CEFR_LEVELS.length; i++) {
+      if (xp >= CEFR_LEVELS[i].minXp) {
+        current = CEFR_LEVELS[i];
+        next = CEFR_LEVELS[i + 1] || null;
+      }
+    }
+    const pct = next
+      ? Math.min(100, Math.max(4, Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100)))
+      : 100;
+    return { current, next, pct };
+  }
+
+  function addXp(amount, label) {
+    const prevCode = getLevelInfo(state.xp).current.code;
+    state.xp += amount;
+    saveState();
+    updateGlobalProgressUI();
+    const newInfo = getLevelInfo(state.xp);
+    if (newInfo.current.code !== prevCode) {
+      showToast(`Tebrikler! ${newInfo.current.code} (${newInfo.current.name}) seviyesine yükseldin!`);
+    } else if (label) {
+      showToast(`${label} (+${amount} XP)`);
+    }
+  }
+
+  function normalizeText(str) {
+    return (str || '')
+      .toLocaleLowerCase('tr-TR')
+      .replace(/[’'`]/g, "'")
+      .replace(/[^\p{L}\p{N}\s']/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* =========================================================
+     4. THEME & NAVIGATION
+     ========================================================= */
+  function applyTheme() {
+    if (state.theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+    const target = document.getElementById(`view-${tab}`);
+    if (target) target.classList.remove('hidden');
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      const isActive = btn.dataset.tab === tab;
+      btn.className = isActive
+        ? 'nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 bg-white dark:bg-obsidian-950 text-indigo-600 dark:text-indigo-400 shadow-sm'
+        : 'nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+    });
+
+    document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+      const isActive = btn.dataset.tab === tab;
+      btn.className = `nav-tab-mobile ${btn.dataset.tab === 'progress' ? 'col-span-2 sm:col-span-1 ' : ''}px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 justify-center ` +
+        (isActive
+          ? 'bg-indigo-600 text-white'
+          : 'bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300');
+    });
+
+    document.getElementById('mobileNav').classList.add('hidden');
+
+    if (tab === 'library') renderLibrary();
+    if (tab === 'flashcards') renderFlashcard();
+    if (tab === 'builder') renderBuilder();
+    if (tab === 'translate') renderTranslation();
+    if (tab === 'progress') renderProgressView();
+    if (window.lucide) lucide.createIcons();
+  }
+
+  /* =========================================================
+     5. GLOBAL HEADER & HERO STATS
+     ========================================================= */
+  function updateGlobalProgressUI() {
+    const info = getLevelInfo(state.xp);
+    document.getElementById('headerCefrBadge').textContent = info.current.code;
+    document.getElementById('headerLevelName').textContent = info.current.name;
+    document.getElementById('headerXpBar').style.width = `${info.pct}%`;
+    document.getElementById('headerXpText').textContent = `${state.xp} XP`;
+
+    document.getElementById('heroLearnedCount').textContent = `${state.learnedWords.length}/${VOCAB.length}`;
+    document.getElementById('heroPatternsCount').textContent = `${state.exploredPatterns.length}/${PATTERNS.length}`;
+    const acc = state.attempts > 0 ? `${Math.round((state.correctAttempts / state.attempts) * 100)}%` : '—';
+    document.getElementById('heroAccuracy').textContent = acc;
+  }
+
+  /* =========================================================
+     6. VIEW 1: LIBRARY (CLICK-TO-REVEAL TURKISH)
+     ========================================================= */
+  function updateCategoryPills(containerSelector, attrName, currentVal) {
+    document.querySelectorAll(`${containerSelector} [data-${attrName}]`).forEach(btn => {
+      const active = btn.dataset[attrName] === currentVal;
+      btn.className = active
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-900 text-white dark:bg-indigo-600 dark:text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-obsidian-800 dark:text-slate-300 dark:hover:bg-obsidian-700';
+    });
+  }
+
+  function renderLibrary() {
+    updateCategoryPills('#libCategoryFilters', 'cat', libCat);
+    const wordsBtn = document.getElementById('libModeWords');
+    const patternsBtn = document.getElementById('libModePatterns');
+    if (libMode === 'words') {
+      wordsBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-obsidian-950 text-slate-900 dark:text-white shadow-sm';
+      patternsBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+    } else {
+      patternsBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-obsidian-950 text-slate-900 dark:text-white shadow-sm';
+      wordsBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+    }
+
+    document.getElementById('toggleAllTrLabel').textContent = showAllTr ? 'Türkçeleri Gizle' : 'Tüm Türkçeleri Göster';
+
+    const grid = document.getElementById('libraryGrid');
+    const q = normalizeText(libSearch);
+
+    if (libMode === 'words') {
+      grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
+      const filtered = VOCAB.filter(item => {
+        if (libCat !== 'all' && item.cat !== libCat) return false;
+        if (libLevel !== 'all' && item.level !== libLevel) return false;
+        if (q) {
+          const hay = normalizeText(`${item.word} ${item.tr} ${item.exEn} ${item.exTr}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('libResultCount').textContent = `${filtered.length} kelime listeleniyor`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Aramanla eşleşen kelime bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const meta = CATEGORY_META[item.cat];
+        const isLearned = state.learnedWords.includes(item.id);
+        const wordOpen = showAllTr || revealedIds.has(`word-${item.id}`);
+        const exOpen = showAllTr || revealedIds.has(`ex-${item.id}`);
+
+        return `
+          <article class="bg-white dark:bg-obsidian-900 rounded-2xl border ${isLearned ? 'border-emerald-300/80 dark:border-emerald-500/40' : 'border-slate-200/80 dark:border-slate-800'} p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${meta.color}">${meta.label}</span>
+                  <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300">${item.level}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-speak="${escapeHtml(item.word)}" class="speak-btn w-8 h-8 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 flex items-center justify-center transition-colors" title="Telaffuzu Dinle">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" data-toggle-learn="${item.id}" class="learn-btn w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${isLearned ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10'}" title="${isLearned ? 'Öğrenildi olarak işaretli' : 'Öğrendim olarak işaretle'}">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Clickable Word Block -->
+              <div data-reveal="word-${item.id}" class="reveal-trigger click-reveal rounded-xl p-2.5 -mx-2.5 hover:bg-indigo-50/60 dark:hover:bg-indigo-500/10">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white dotted-cue">${escapeHtml(item.word)}</h3>
+                  <span class="text-[11px] text-slate-400 font-medium">${escapeHtml(item.pos)}</span>
+                </div>
+                <div class="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-0.5">${escapeHtml(item.phonetic)}</div>
+                ${wordOpen
+                  ? `<div class="mt-2 px-3 py-2 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-900 dark:text-indigo-200 text-sm font-semibold fade-in-up">${escapeHtml(item.tr)}</div>`
+                  : `<div class="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-slate-400"><span>Türkçesi için tıkla</span></div>`
+                }
+              </div>
+            </div>
+
+            <!-- Clickable Example Sentence -->
+            <div data-reveal="ex-${item.id}" class="reveal-trigger click-reveal rounded-xl bg-slate-50 dark:bg-obsidian-800/70 p-3 border border-slate-100 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(item.exEn)}</p>
+                <button type="button" data-speak="${escapeHtml(item.exEn)}" class="speak-btn shrink-0 text-slate-400 hover:text-indigo-500 p-0.5" title="Cümleyi Dinle">
+                  <i data-lucide="volume-1" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              ${exOpen
+                ? `<p class="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-300 fade-in-up">${escapeHtml(item.exTr)}</p>`
+                : `<span class="block mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-500/80">Çevirisi için cümleye tıkla</span>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    } else {
+      grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
+      const filtered = PATTERNS.filter(p => {
+        if (libCat !== 'all' && p.cat !== libCat) return false;
+        if (libLevel !== 'all' && p.level !== libLevel) return false;
+        if (q) {
+          const hay = normalizeText(`${p.pattern} ${p.patternTr} ${p.usage} ${p.examples.map(e => e.en + ' ' + e.tr).join(' ')}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('libResultCount').textContent = `${filtered.length} cümle kalıbı listeleniyor`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Aramanla eşleşen cümle kalıbı bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const meta = CATEGORY_META[p.cat];
+        const isExplored = state.exploredPatterns.includes(p.id);
+        const patOpen = showAllTr || revealedIds.has(`pat-${p.id}`);
+
+        return `
+          <article class="bg-white dark:bg-obsidian-900 rounded-2xl border ${isExplored ? 'border-indigo-300/80 dark:border-indigo-500/40' : 'border-slate-200/80 dark:border-slate-800'} p-5 shadow-sm hover:shadow-md transition-all space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${meta.color}">${meta.label}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300">${p.level}</span>
+              </div>
+              <button type="button" data-toggle-pattern="${p.id}" class="pattern-mark-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${isExplored ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-obsidian-800 dark:text-slate-300'}">
+                ${isExplored ? '✓ Öğrenildi' : 'Öğrendim (+8 XP)'}
+              </button>
+            </div>
+
+            <!-- Clickable Pattern Formula -->
+            <div data-reveal="pat-${p.id}" data-pat-id="${p.id}" class="reveal-trigger click-reveal rounded-xl p-3 -mx-3 hover:bg-indigo-50/60 dark:hover:bg-indigo-500/10">
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white dotted-cue leading-snug">${escapeHtml(p.pattern)}</h3>
+              ${patOpen
+                ? `<div class="mt-2 px-3 py-2 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-900 dark:text-indigo-200 text-sm font-semibold fade-in-up">${escapeHtml(p.patternTr)}</div>`
+                : `<div class="mt-1.5 text-[11px] font-medium text-indigo-500/80">Kalıbın Türkçesi için tıkla</div>`
+              }
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">${escapeHtml(p.usage)}</p>
+            </div>
+
+            <!-- Clickable Examples -->
+            <div class="space-y-2">
+              ${p.examples.map((ex, idx) => {
+                const key = `patex-${p.id}-${idx}`;
+                const open = showAllTr || revealedIds.has(key);
+                return `
+                  <div data-reveal="${key}" class="reveal-trigger click-reveal rounded-xl bg-slate-50 dark:bg-obsidian-800/70 p-3 border border-slate-100 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40">
+                    <div class="flex items-start justify-between gap-2">
+                      <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(ex.en)}</p>
+                      <button type="button" data-speak="${escapeHtml(ex.en)}" class="speak-btn shrink-0 text-slate-400 hover:text-indigo-500 p-0.5" title="Dinle">
+                        <i data-lucide="volume-1" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                    ${open
+                      ? `<p class="mt-1.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-300 fade-in-up">${escapeHtml(ex.tr)}</p>`
+                      : `<span class="block mt-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Türkçesi için tıkla</span>`
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    if (window.lucide) lucide.createIcons();
+  }
+
+  /* =========================================================
+     7. VIEW 2: FLASHCARDS (KELİME EZBERLE)
+     ========================================================= */
+  function rebuildFlashcardDeck() {
+    fcDeck = VOCAB.filter(w => {
+      if (fcCat !== 'all' && w.cat !== fcCat) return false;
+      if (fcUnlearnedOnly && state.learnedWords.includes(w.id)) return false;
+      return true;
+    });
+    if (fcIndex >= fcDeck.length) fcIndex = 0;
+    fcFlipped = false;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    updateCategoryPills('#fcCategoryFilters', 'fcat', fcCat);
+    const inner = document.getElementById('flashcardInner');
+    inner.classList.toggle('is-flipped', fcFlipped);
+
+    if (fcDeck.length === 0) {
+      document.getElementById('fcCounter').textContent = '0 / 0';
+      document.getElementById('fcProgressBar').style.width = '100%';
+      document.getElementById('fcWord').textContent = 'Tebrikler!';
+      document.getElementById('fcPhonetic').textContent = 'Bu kategorideki tüm kelimeleri öğrendin.';
+      document.getElementById('fcExampleEn').textContent = 'Yeni kelimeler için "Sadece Öğrenilmemiş" filtresini kapatabilir veya başka bir kategori seçebilirsin.';
+      document.getElementById('fcMeaningTr').textContent = 'Hepsi Tamamlandı!';
+      document.getElementById('fcWordBack').textContent = '';
+      document.getElementById('fcExampleEnBack').textContent = '';
+      document.getElementById('fcExampleTrBack').textContent = '';
+      return;
+    }
+
+    const item = fcDeck[fcIndex];
+    const meta = CATEGORY_META[item.cat];
+    document.getElementById('fcCounter').textContent = `Kart ${fcIndex + 1} / ${fcDeck.length}`;
+    document.getElementById('fcSessionScore').textContent = `Bu oturumda öğrenilen: ${fcSessionLearned}`;
+    document.getElementById('fcProgressBar').style.width = `${Math.round(((fcIndex + 1) / fcDeck.length) * 100)}%`;
+
+    const catBadge = document.getElementById('fcCatBadge');
+    catBadge.textContent = meta.label;
+    catBadge.className = `px-2.5 py-1 rounded-lg text-xs font-semibold ${meta.color}`;
+    document.getElementById('fcLevelBadge').textContent = item.level;
+    document.getElementById('fcPosBadge').textContent = item.pos;
+
+    document.getElementById('fcWord').textContent = item.word;
+    document.getElementById('fcPhonetic').textContent = item.phonetic;
+    document.getElementById('fcExampleEn').textContent = `“${item.exEn}”`;
+
+    document.getElementById('fcWordBack').textContent = `${item.word} (${item.phonetic})`;
+    document.getElementById('fcMeaningTr').textContent = item.tr;
+    document.getElementById('fcExampleEnBack').textContent = item.exEn;
+    document.getElementById('fcExampleTrBack').textContent = item.exTr;
+  }
+
+  /* =========================================================
+     8. VIEW 3: SENTENCE BUILDER (CÜMLE KUR)
+     ========================================================= */
+  function rebuildBuilderList() {
+    sbList = SENTENCE_CHALLENGES.filter(c => sbCat === 'all' || c.cat === sbCat);
+    sbIndex = 0;
+    loadBuilderQuestion();
+  }
+
+  function loadBuilderQuestion() {
+    const q = sbList[sbIndex];
+    sbSelectedIndices = [];
+    sbShuffledWords = shuffleArray(q.words.map((w, i) => ({ word: w, origIdx: i })));
+    sbPatternRevealed = false;
+    sbChecked = false;
+    renderBuilder();
+  }
+
+  function renderBuilder() {
+    updateCategoryPills('#sbCategoryFilters', 'sbcat', sbCat);
+    const q = sbList[sbIndex];
+    const meta = CATEGORY_META[q.cat];
+
+    document.getElementById('sbProgressText').textContent = `Alıştırma ${sbIndex + 1} / ${sbList.length}`;
+    const catBadge = document.getElementById('sbCatBadge');
+    catBadge.textContent = meta.label;
+    catBadge.className = `px-2.5 py-1 rounded-lg text-xs font-semibold ${meta.color}`;
+    document.getElementById('sbLevelBadge').textContent = q.level;
+    document.getElementById('sbPatternText').textContent = sbPatternRevealed
+      ? `Kalıp: ${q.pattern} → ${q.patternTr}`
+      : `Kalıp: ${q.pattern} (TR için tıkla)`;
+    document.getElementById('sbPromptTr').textContent = q.tr;
+
+    // Answer zone
+    const answerZone = document.getElementById('sbAnswerZone');
+    if (sbSelectedIndices.length === 0) {
+      answerZone.innerHTML = `<span class="text-xs text-slate-400 px-1">Aşağıdaki kelimelere sırayla tıklayarak cümleyi oluştur...</span>`;
+    } else {
+      answerZone.innerHTML = sbSelectedIndices.map((shuffleIdx, pos) => {
+        const token = sbShuffledWords[shuffleIdx];
+        return `<button type="button" data-remove-pos="${pos}" class="sb-placed-tile px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold shadow-sm hover:bg-indigo-700 transition-transform active:scale-95">${escapeHtml(token.word)}</button>`;
+      }).join('');
+    }
+
+    // Word bank
+    const bank = document.getElementById('sbWordBank');
+    bank.innerHTML = sbShuffledWords.map((token, sIdx) => {
+      const used = sbSelectedIndices.includes(sIdx);
+      return `<button type="button" data-pick-idx="${sIdx}" ${used ? 'disabled' : ''} class="sb-bank-tile px-3.5 py-2 rounded-xl border text-sm font-semibold transition-all ${used ? 'border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-obsidian-950 text-slate-300 dark:text-slate-700 cursor-not-allowed' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-obsidian-800 text-slate-800 dark:text-slate-100 hover:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 active:scale-95 shadow-sm'}">${escapeHtml(token.word)}</button>`;
+    }).join('');
+
+    const feedback = document.getElementById('sbFeedback');
+    if (!sbChecked) {
+      feedback.classList.add('hidden');
+      document.getElementById('sbListenBtn').classList.add('hidden');
+    }
+  }
+
+  function checkBuilderAnswer() {
+    const q = sbList[sbIndex];
+    const userSentence = sbSelectedIndices.map(i => sbShuffledWords[i].word).join(' ');
+    if (!userSentence.trim()) {
+      showToast('Önce kelimeleri seçerek cümleyi oluştur.');
+      return;
+    }
+
+    sbChecked = true;
+    state.attempts += 1;
+    const isCorrect = normalizeText(userSentence) === normalizeText(q.en);
+    const fb = document.getElementById('sbFeedback');
+    fb.classList.remove('hidden');
+    document.getElementById('sbListenBtn').classList.remove('hidden');
+
+    if (isCorrect) {
+      state.correctAttempts += 1;
+      fb.className = 'rounded-2xl p-4 text-sm bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-200';
+      fb.innerHTML = `<div class="font-bold mb-1">Harika! Doğru cümle kurdun.</div><div class="text-xs opacity-90">Doğru yapı: <strong>${escapeHtml(q.en)}.</strong> (${escapeHtml(q.patternTr)})</div>`;
+      if (!state.builtSentences.includes(q.id)) {
+        state.builtSentences.push(q.id);
+        addXp(20, 'Cümle kuruldu');
+      } else {
+        saveState();
+        updateGlobalProgressUI();
+      }
+    } else {
+      saveState();
+      updateGlobalProgressUI();
+      fb.className = 'rounded-2xl p-4 text-sm bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-900 dark:text-rose-200';
+      fb.innerHTML = `<div class="font-bold mb-1">Neredeyse oldu! Sıralamayı tekrar incele.</div><div class="text-xs">Doğru cümle: <strong>${escapeHtml(q.en)}.</strong></div>`;
+    }
+  }
+
+  /* =========================================================
+     9. VIEW 4: TRANSLATION STUDIO (TERCÜME YAP)
+     ========================================================= */
+  function rebuildTranslationList() {
+    trList = TRANSLATIONS.filter(t => trCat === 'all' || t.cat === trCat);
+    trIndex = 0;
+    trRevealedGlossary.clear();
+    document.getElementById('trInput').value = '';
+    document.getElementById('trFeedback').classList.add('hidden');
+    renderTranslation();
+  }
+
+  function renderTranslation() {
+    updateCategoryPills('#trCategoryFilters', 'trcat', trCat);
+
+    const btnEnTr = document.getElementById('trDirEnTr');
+    const btnTrEn = document.getElementById('trDirTrEn');
+    if (trDir === 'en-tr') {
+      btnEnTr.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-obsidian-950 text-slate-900 dark:text-white shadow-sm';
+      btnTrEn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400';
+    } else {
+      btnTrEn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-obsidian-950 text-slate-900 dark:text-white shadow-sm';
+      btnEnTr.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400';
+    }
+
+    const item = trList[trIndex];
+    const meta = CATEGORY_META[item.cat];
+    const catBadge = document.getElementById('trCatBadge');
+    catBadge.textContent = meta.label;
+    catBadge.className = `px-2.5 py-1 rounded-lg text-xs font-semibold ${meta.color}`;
+    document.getElementById('trLevelBadge').textContent = item.level;
+    document.getElementById('trCounter').textContent = `${trIndex + 1} / ${trList.length}`;
+
+    if (trDir === 'en-tr') {
+      document.getElementById('trSourceLabel').textContent = 'İngilizce Kaynak Cümle';
+      document.getElementById('trSourceSentence').textContent = item.en;
+      document.getElementById('trInputLabel').textContent = 'Türkçe Tercümen';
+      document.getElementById('trInput').placeholder = 'Cümlenin Türkçe tercümesini buraya yaz...';
+    } else {
+      document.getElementById('trSourceLabel').textContent = 'Türkçe Kaynak Cümle';
+      document.getElementById('trSourceSentence').textContent = item.tr;
+      document.getElementById('trInputLabel').textContent = 'İngilizce Tercümen';
+      document.getElementById('trInput').placeholder = 'Cümlenin İngilizce tercümesini buraya yaz...';
+    }
+
+    const chips = document.getElementById('trGlossaryChips');
+    chips.innerHTML = item.glossary.map((g, idx) => {
+      const open = trRevealedGlossary.has(`${item.id}-${idx}`);
+      const front = trDir === 'en-tr' ? g.en : g.tr;
+      const back = trDir === 'en-tr' ? g.tr : g.en;
+      return `
+        <button type="button" data-gloss="${item.id}-${idx}" class="gloss-chip px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${open ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+          ${escapeHtml(front)}${open ? ` → ${escapeHtml(back)}` : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  function evaluateTranslation(revealOnly) {
+    const item = trList[trIndex];
+    const fb = document.getElementById('trFeedback');
+    const targetText = trDir === 'en-tr' ? item.tr : item.en;
+    const keywords = trDir === 'en-tr' ? item.keywordsTr : item.keywordsEn;
+
+    if (revealOnly) {
+      fb.classList.remove('hidden');
+      fb.className = 'rounded-2xl p-5 space-y-2 text-sm bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-950 dark:text-indigo-100';
+      fb.innerHTML = `
+        <div class="font-bold">Model Tercüme</div>
+        <div class="text-base font-semibold">${escapeHtml(targetText)}</div>
+        <p class="text-xs opacity-85 pt-1">${escapeHtml(item.note)}</p>
+      `;
+      return;
+    }
+
+    const userVal = document.getElementById('trInput').value.trim();
+    if (!userVal) {
+      showToast('Değerlendirmek için önce tercümeni yaz.');
+      return;
+    }
+
+    const normUser = normalizeText(userVal);
+    const normTarget = normalizeText(targetText);
+
+    // Keyword overlap + word match score
+    let matchedKw = 0;
+    keywords.forEach(kw => {
+      if (normUser.includes(normalizeText(kw))) matchedKw++;
+    });
+    const kwScore = keywords.length > 0 ? matchedKw / keywords.length : 0;
+
+    const targetWords = normTarget.split(' ').filter(Boolean);
+    const userWords = new Set(normUser.split(' ').filter(Boolean));
+    let overlap = 0;
+    targetWords.forEach(w => { if (userWords.has(w)) overlap++; });
+    const wordScore = targetWords.length > 0 ? overlap / targetWords.length : 0;
+
+    const finalScore = normUser === normTarget ? 100 : Math.min(98, Math.round((kwScore * 0.65 + wordScore * 0.35) * 100));
+
+    state.attempts += 1;
+    fb.classList.remove('hidden');
+
+    if (finalScore >= 60) {
+      state.correctAttempts += 1;
+      fb.className = 'rounded-2xl p-5 space-y-2 text-sm bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-950 dark:text-emerald-100';
+      fb.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold">${finalScore >= 85 ? 'Mükemmel Tercüme!' : 'Çok İyi! Anlamı doğru yakaladın.'}</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold">%${finalScore} Uyum</span>
+        </div>
+        <div class="text-xs opacity-90"><strong>Model Tercüme:</strong> ${escapeHtml(targetText)}</div>
+        <div class="text-xs opacity-80 pt-1 border-t border-emerald-200/70 dark:border-emerald-500/20">${escapeHtml(item.note)}</div>
+      `;
+      const doneKey = `${item.id}-${trDir}`;
+      if (!state.completedTranslations.includes(doneKey)) {
+        state.completedTranslations.push(doneKey);
+        addXp(25, 'Tercüme tamamlandı');
+      } else {
+        saveState();
+        updateGlobalProgressUI();
+      }
+    } else {
+      saveState();
+      updateGlobalProgressUI();
+      fb.className = 'rounded-2xl p-5 space-y-2 text-sm bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-950 dark:text-amber-100';
+      fb.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold">Geliştirilebilir — Model tercümeyle karşılaştır</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-xs font-bold">%${finalScore} Uyum</span>
+        </div>
+        <div class="text-xs"><strong>Model Tercüme:</strong> ${escapeHtml(targetText)}</div>
+        <div class="text-xs opacity-85 pt-1 border-t border-amber-200/70 dark:border-amber-500/20">${escapeHtml(item.note)}</div>
+      `;
+    }
+  }
+
+  /* =========================================================
+     10. VIEW 5: PROGRESS & CEFR LEVEL DASHBOARD
+     ========================================================= */
+  function renderProgressView() {
+    const info = getLevelInfo(state.xp);
+    document.getElementById('progCefrTitle').textContent = `${info.current.code} · ${info.current.name}`;
+    document.getElementById('progCefrDesc').textContent = info.current.desc;
+    document.getElementById('progTotalXp').textContent = `${state.xp} XP`;
+    document.getElementById('progNextXpText').textContent = info.next
+      ? `${info.next.code} seviyesine ${Math.max(0, info.next.minXp - state.xp)} XP kaldı`
+      : 'En yüksek CEFR seviyesine ulaştın!';
+    document.getElementById('progLevelBar').style.width = `${info.pct}%`;
+
+    const ladder = document.getElementById('cefrLadder');
+    ladder.innerHTML = CEFR_LEVELS.map(lvl => {
+      const reached = state.xp >= lvl.minXp;
+      const isCurrent = lvl.code === info.current.code;
+      return `
+        <div class="py-1.5 px-1 rounded-xl border text-center ${isCurrent ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200 font-bold' : reached ? 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold' : 'border-slate-200 dark:border-slate-800 text-slate-400'}">
+          <div class="text-xs">${lvl.code}</div>
+          <div class="text-[10px] opacity-75">${lvl.minXp} XP</div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('statWords').textContent = `${state.learnedWords.length} / ${VOCAB.length}`;
+    document.getElementById('statPatterns').textContent = `${state.exploredPatterns.length} / ${PATTERNS.length}`;
+    document.getElementById('statBuilt').textContent = String(state.builtSentences.length);
+    document.getElementById('statTranslated').textContent = String(state.completedTranslations.length);
+
+    const catList = document.getElementById('categoryMasteryList');
+    catList.innerHTML = Object.keys(CATEGORY_META).map(catKey => {
+      const meta = CATEGORY_META[catKey];
+      const totalW = VOCAB.filter(w => w.cat === catKey).length;
+      const doneW = VOCAB.filter(w => w.cat === catKey && state.learnedWords.includes(w.id)).length;
+      const totalP = PATTERNS.filter(p => p.cat === catKey).length;
+      const doneP = PATTERNS.filter(p => p.cat === catKey && state.exploredPatterns.includes(p.id)).length;
+      const pct = Math.round(((doneW + doneP) / (totalW + totalP)) * 100);
+      return `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-700 dark:text-slate-200">${meta.label}</span>
+            <span class="text-slate-500 dark:text-slate-400 tabular-nums">${doneW}/${totalW} kelime · ${doneP}/${totalP} kalıp (%${pct})</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 dark:bg-obsidian-800 rounded-full overflow-hidden">
+            <div class="h-full ${meta.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* =========================================================
+     11. EVENT LISTENERS
+     ========================================================= */
+  function bindEvents() {
+    // Navigation
+    document.getElementById('brandBtn').addEventListener('click', () => switchTab('library'));
+    document.getElementById('headerLevelBtn').addEventListener('click', () => switchTab('progress'));
+    document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    // Theme Toggle
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    // Library controls
+    document.getElementById('libModeWords').addEventListener('click', () => { libMode = 'words'; renderLibrary(); });
+    document.getElementById('libModePatterns').addEventListener('click', () => { libMode = 'patterns'; renderLibrary(); });
+    document.getElementById('libSearchInput').addEventListener('input', (e) => { libSearch = e.target.value; renderLibrary(); });
+    document.getElementById('libLevelFilter').addEventListener('change', (e) => { libLevel = e.target.value; renderLibrary(); });
+    document.getElementById('toggleAllTrBtn').addEventListener('click', () => {
+      showAllTr = !showAllTr;
+      renderLibrary();
+    });
+    document.getElementById('libCategoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      libCat = btn.dataset.cat;
+      renderLibrary();
+    });
+
+    // Delegated clicks in Library Grid (Click-to-reveal Turkish, Speak, Mark Learned)
+    document.getElementById('libraryGrid').addEventListener('click', (e) => {
+      const speakBtn = e.target.closest('.speak-btn');
+      if (speakBtn) {
+        e.stopPropagation();
+        speakEnglish(speakBtn.dataset.speak);
+        return;
+      }
+
+      const learnBtn = e.target.closest('.learn-btn');
+      if (learnBtn) {
+        e.stopPropagation();
+        const id = learnBtn.dataset.toggleLearn;
+        if (state.learnedWords.includes(id)) {
+          state.learnedWords = state.learnedWords.filter(x => x !== id);
+          saveState();
+          updateGlobalProgressUI();
+          renderLibrary();
+        } else {
+          state.learnedWords.push(id);
+          addXp(10, 'Kelime öğrenildi');
+          renderLibrary();
+        }
+        return;
+      }
+
+      const patMark = e.target.closest('.pattern-mark-btn');
+      if (patMark) {
+        e.stopPropagation();
+        const pid = patMark.dataset.togglePattern;
+        if (state.exploredPatterns.includes(pid)) {
+          state.exploredPatterns = state.exploredPatterns.filter(x => x !== pid);
+          saveState();
+          updateGlobalProgressUI();
+          renderLibrary();
+        } else {
+          state.exploredPatterns.push(pid);
+          addXp(8, 'Cümle kalıbı öğrenildi');
+          renderLibrary();
+        }
+        return;
+      }
+
+      const revealEl = e.target.closest('.reveal-trigger');
+      if (revealEl) {
+        const key = revealEl.dataset.reveal;
+        if (showAllTr) {
+          showAllTr = false;
+          revealedIds.clear();
+        } else if (revealedIds.has(key)) {
+          revealedIds.delete(key);
+        } else {
+          revealedIds.add(key);
+        }
+        renderLibrary();
+      }
+    });
+
+    // Flashcard events
+    document.getElementById('fcCategoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-fcat]');
+      if (!btn) return;
+      fcCat = btn.dataset.fcat;
+      rebuildFlashcardDeck();
+    });
+    document.getElementById('fcUnlearnedOnly').addEventListener('change', (e) => {
+      fcUnlearnedOnly = e.target.checked;
+      rebuildFlashcardDeck();
+    });
+    document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+      fcDeck = shuffleArray(fcDeck);
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+      showToast('Kartlar karıştırıldı');
+    });
+    document.getElementById('flashcardInner').addEventListener('click', (e) => {
+      if (e.target.closest('#fcSpeakFront') || e.target.closest('#fcSpeakBack')) return;
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    });
+    document.getElementById('fcSpeakFront').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (fcDeck[fcIndex]) speakEnglish(fcDeck[fcIndex].word);
+    });
+    document.getElementById('fcSpeakBack').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (fcDeck[fcIndex]) speakEnglish(fcDeck[fcIndex].exEn);
+    });
+    document.getElementById('fcPrevBtn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById('fcReviewBtn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById('fcKnowBtn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      const item = fcDeck[fcIndex];
+      if (!state.learnedWords.includes(item.id)) {
+        state.learnedWords.push(item.id);
+        fcSessionLearned += 1;
+        addXp(10, `"${item.word}" öğrenildi`);
+      }
+      if (fcUnlearnedOnly) {
+        rebuildFlashcardDeck();
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+    });
+
+    // Sentence Builder events
+    document.getElementById('sbCategoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sbcat]');
+      if (!btn) return;
+      sbCat = btn.dataset.sbcat;
+      rebuildBuilderList();
+    });
+    document.getElementById('sbPatternPill').addEventListener('click', () => {
+      sbPatternRevealed = !sbPatternRevealed;
+      renderBuilder();
+    });
+    document.getElementById('sbWordBank').addEventListener('click', (e) => {
+      const tile = e.target.closest('[data-pick-idx]');
+      if (!tile || tile.disabled) return;
+      sbSelectedIndices.push(Number(tile.dataset.pickIdx));
+      sbChecked = false;
+      renderBuilder();
+    });
+    document.getElementById('sbAnswerZone').addEventListener('click', (e) => {
+      const tile = e.target.closest('[data-remove-pos]');
+      if (!tile) return;
+      sbSelectedIndices.splice(Number(tile.dataset.removePos), 1);
+      sbChecked = false;
+      renderBuilder();
+    });
+    document.getElementById('sbClearBtn').addEventListener('click', () => {
+      sbSelectedIndices = [];
+      sbChecked = false;
+      renderBuilder();
+    });
+    document.getElementById('sbHintBtn').addEventListener('click', () => {
+      const q = sbList[sbIndex];
+      const nextWordIndex = sbSelectedIndices.length;
+      if (nextWordIndex >= q.words.length) return;
+      const targetWord = q.words[nextWordIndex];
+      const matchIdx = sbShuffledWords.findIndex((t, idx) => t.word === targetWord && !sbSelectedIndices.includes(idx));
+      if (matchIdx !== -1) {
+        sbSelectedIndices.push(matchIdx);
+        sbChecked = false;
+        renderBuilder();
+      }
+    });
+    document.getElementById('sbCheckBtn').addEventListener('click', checkBuilderAnswer);
+    document.getElementById('sbListenBtn').addEventListener('click', () => {
+      speakEnglish(sbList[sbIndex].en);
+    });
+    document.getElementById('sbSkipBtn').addEventListener('click', () => {
+      sbIndex = (sbIndex + 1) % sbList.length;
+      loadBuilderQuestion();
+    });
+
+    // Translation events
+    document.getElementById('trDirEnTr').addEventListener('click', () => {
+      trDir = 'en-tr';
+      trRevealedGlossary.clear();
+      document.getElementById('trInput').value = '';
+      document.getElementById('trFeedback').classList.add('hidden');
+      renderTranslation();
+    });
+    document.getElementById('trDirTrEn').addEventListener('click', () => {
+      trDir = 'tr-en';
+      trRevealedGlossary.clear();
+      document.getElementById('trInput').value = '';
+      document.getElementById('trFeedback').classList.add('hidden');
+      renderTranslation();
+    });
+    document.getElementById('trCategoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-trcat]');
+      if (!btn) return;
+      trCat = btn.dataset.trcat;
+      rebuildTranslationList();
+    });
+    document.getElementById('trSpeakBtn').addEventListener('click', () => {
+      speakEnglish(trList[trIndex].en);
+    });
+    document.getElementById('trGlossaryChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-gloss]');
+      if (!chip) return;
+      const key = chip.dataset.gloss;
+      if (trRevealedGlossary.has(key)) trRevealedGlossary.delete(key);
+      else trRevealedGlossary.add(key);
+      renderTranslation();
+    });
+    document.getElementById('trCheckBtn').addEventListener('click', () => evaluateTranslation(false));
+    document.getElementById('trRevealModelBtn').addEventListener('click', () => evaluateTranslation(true));
+    document.getElementById('trNextBtn').addEventListener('click', () => {
+      trIndex = (trIndex + 1) % trList.length;
+      trRevealedGlossary.clear();
+      document.getElementById('trInput').value = '';
+      document.getElementById('trFeedback').classList.add('hidden');
+      renderTranslation();
+    });
+
+    // Reset Modal
+    const modal = document.getElementById('resetModal');
+    document.getElementById('openResetModalBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('cancelResetBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      const keepTheme = state.theme;
+      state = { ...DEFAULT_STATE, theme: keepTheme };
+      fcSessionLearned = 0;
+      saveState();
+      updateGlobalProgressUI();
+      renderProgressView();
+      modal.classList.add('hidden');
+      showToast('Tüm ilerleme sıfırlandı.');
+    });
+  }
+
+  /* =========================================================
+     12. INIT
+     ========================================================= */
+  applyTheme();
+  bindEvents();
+  updateGlobalProgressUI();
+  loadBuilderQuestion();
+  switchTab('library');
+})();
+</script>
+</body>
+</html>
+```
