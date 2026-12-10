@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usûl-i Fıkıh İnteraktif Testi: Hâs Lafız, Mutlak-Mukayyed, Emir ve Nehiy</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1b365d;
+      --primary-light: #2b6cb0;
+      --primary-soft: #ebf4ff;
+      --accent: #b7791f;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --border: #cbd5e0;
+      --success: #1e7e34;
+      --success-bg: #e6f4ea;
+      --danger: #c53030;
+      --danger-bg: #fff5f5;
+      --shadow: 0 4px 14px rgba(27, 54, 93, 0.08);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --primary: #93c5fd;
+      --primary-light: #60a5fa;
+      --primary-soft: #1e3a5f;
+      --accent: #fbbf24;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --success: #4ade80;
+      --success-bg: #064e3b;
+      --danger: #f87171;
+      --danger-bg: #7f1d1d;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #1b365d 0%, #2a4d82 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      border-bottom: 4px solid #c69214;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-text h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-text p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-primary {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
+    }
+
+    .btn-hero {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-hero:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Stats & Progress Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2b6cb0, #c69214);
+      transition: width 0.3s ease;
+    }
+
+    /* Filters Panel */
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-light);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-type {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    [data-theme="dark"] .badge-type {
+      background: #78350f;
+      color: #fde68a;
+    }
+
+    .q-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .q-quote {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .options-tf {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.tf-btn {
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px;
+    }
+
+    .opt-key {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 22px;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--text);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    /* Explanation Box */
+    .explanation {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-light);
+      display: none;
+    }
+
+    .explanation.visible {
+      display: block;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .exp-title.ok { color: var(--success); }
+    .exp-title.no { color: var(--danger); }
+
+    .exp-body {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .exp-ref {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Navigation Bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Summary View */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-card.visible {
+      display: block;
+    }
+
+    .summary-score {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    /* All Questions Print / List View */
+    .list-mode-container {
+      display: none;
+    }
+
+    .list-mode-container.visible {
+      display: block;
+    }
+
+    @media (max-width: 560px) {
+      .options-tf {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 16px;
+      }
+      .q-card {
+        padding: 16px;
+      }
+    }
+
+    @media print {
+      .filters-card, .hero-actions, .nav-bar, .progress-wrap {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .q-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Usûl-i Fıkıh İnteraktif Soru Bankası</h1>
+        <p>Prof. Dr. Zekiyyüddin Şa'bân (§ 229–257) • Hâs Lafız, Mutlak–Mukayyed, Emir ve Nehiy</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-hero" id="btn-toggle-view">Tüm Soruları Listele</button>
+        <button type="button" class="btn btn-hero" id="btn-shuffle">Soruları Karıştır</button>
+        <button type="button" class="btn btn-hero" id="btn-theme">Koyu Tema</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="İstatistikler">
+      <div class="stat-card">
+        <div class="stat-label">Toplam Soru</div>
+        <div class="stat-value" id="st-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cevaplanan</div>
+        <div class="stat-value" id="st-answered">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Doğru</div>
+        <div class="stat-value" id="st-correct" style="color: var(--success);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Yanlış</div>
+        <div class="stat-value" id="st-wrong" style="color: var(--danger);">0</div>
+      </div>
+    </section>
+
+    <div class="progress-wrap" aria-label="İlerleme">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <section class="filters-card" aria-label="Filtreler">
+      <div class="filter-row">
+        <div class="filter-label">KONU BAŞLIĞI</div>
+        <div class="chip-group" id="topic-chips">
+          <button type="button" class="chip active" data-topic="all">Tümü</button>
+          <button type="button" class="chip" data-topic="has">1. Hâs Lafız (Tarif, Delâlet, Çeşitler)</button>
+          <button type="button" class="chip" data-topic="mutlak">2. Mutlak ve Mukayyed</button>
+          <button type="button" class="chip" data-topic="emir">3. Emir (Sıyga, Tekrar, Fevr/Terâhî)</button>
+          <button type="button" class="chip" data-topic="nehiy">4. Nehiy (Sıyga, Sıhhat, Fesâd/Butlân)</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <div class="filter-label">SORU TİPİ</div>
+        <div class="chip-group" id="type-chips">
+          <button type="button" class="chip active" data-type="all">Her İki Tip</button>
+          <button type="button" class="chip" data-type="tf">Tip A: Örnek Üzerinden Doğru / Yanlış</button>
+          <button type="button" class="chip" data-type="mc">Tip B: Hangisi Doğrudur / Yanlıştır?</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="quiz-stage">
+      <div class="q-card" id="question-card">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge" id="q-topic-badge">Konu</span>
+            <span class="badge badge-type" id="q-type-badge">Tip</span>
+          </div>
+          <span class="q-num" id="q-counter">Soru 1 / 46</span>
+        </div>
+
+        <div class="q-text" id="q-text"></div>
+        <div class="q-quote" id="q-quote" style="display:none;"></div>
+
+        <div id="options-container"></div>
+
+        <div class="explanation" id="q-explanation">
+          <div class="exp-title" id="exp-title"></div>
+          <div class="exp-body" id="exp-body"></div>
+          <div class="exp-ref" id="exp-ref"></div>
+        </div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn" id="btn-prev">Önceki Soru</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn" id="btn-retry-wrong" style="display:none;">Yanlışlarımı Tekrarla</button>
+            <button type="button" class="btn" id="btn-reset">Testi Sıfırla</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Sonraki Soru</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-card" id="summary-card">
+        <h2>Test Tamamlandı</h2>
+        <div class="summary-score" id="sum-pct">%0</div>
+        <p id="sum-text" style="color: var(--text-muted); margin-bottom: 16px;"></p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-sum-retry">Yanlışları Çöz</button>
+          <button type="button" class="btn" id="btn-sum-reset">Baştan Başla</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="list-mode-container" id="list-stage"></section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // =========================================================================
+      // BÖLÜM 1: HÂS LAFIZ — TARİFİ, ÇEŞİTLERİ VE FERTLERİNE DELÂLETİ (§ 230-235)
+      // =========================================================================
+      {
+        id: 1,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "tf",
+        text: "Aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Hâs lafız; tek bir vaz' (konuluş) ile sınırsız fertleri değil, yalnız bir tek manayı (örneğin 'Zeyd' gibi özel ismi) veya belirli sayıdaki fertleri (örneğin 'iki, on, yüz' gibi sayı isimlerini ya da 'recül/adam' gibi cins ismini) göstermek üzere vaz' olunmuş lafızdır.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Usulcülere göre hâs lafız, tek bir vaz' ile ya tek bir ferdi (Zeyd), ya tek bir cinsi/mâhiyeti (insan, recül) ya da sayı itibarıyla sınırlı fertleri (üç, on, yüz) ifade eder.",
+        ref: "Zekiyyüddin Şa'bân, Usûlü'l-Fıkh, § 230"
+      },
+      {
+        id: 2,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki değerlendirme DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "\"Boşanmış kadınlar kendi kendilerine üç kur' beklerler\" [Bakara: 228] âyetindeki \"üç (selâsete)\" lafzı hâs olduğu için delâleti kat'îdir; ancak üçten az veya fazla sayıya ihtimali olmasa da aynı âyetteki \"kur'\" lafzı hem hayız hem temizlik manasına müşterektir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Âyetteki 'üç' sayısı hâs lafızdır ve kat'îlik ifade eder; hiçbir müctehid iddeti 2 veya 4 kur' olarak belirleyemez. 'Kur'' lafzı ise müşterek olduğu için Hanefîler hayız, Şâfiîler temizlik manasını tercih etmiştir.",
+        ref: "Usûlü'l-Fıkh, § 232; Bakara: 228"
+      },
+      {
+        id: 3,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Yemin keffâretini düzenleyen [Mâide: 89] âyetindeki \"on yoksulu doyurmak\" ve \"üç gün oruç tutmak\" ifadelerinde geçen \"on\" ve \"üç\" lafızları hâs olduklarından delâletleri zannîdir; bu sebeple dokuz yoksulu doyurup birinin payını iki kat vermek caizdir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 1,
+        explanation: "Yanlıştır. Hâs lafzın kendi manasına delâleti kat'îdir, zannî değildir. 'On yoksul' ve 'üç gün' lafızları hâs olduğu için dokuz yoksula verilerek veya iki gün oruç tutularak keffâret ödenemez.",
+        ref: "Usûlü'l-Fıkh, § 232; Mâide: 89"
+      },
+      {
+        id: 4,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "\"Ey iman edenler! Rükû edin, secde edin\" [Hacc: 77] âyetindeki rükû ve secde emirleri mutlak hâs lafızlardır. Hanefîlere göre Kur'ân'ın bu kat'î hükmüne haber-i vâhidle 'ta'dîl-i erkân (tuma'nîne)' şartı ilave edilemez; bu yüzden rükû ve secdede bir anlık duraklama (tuma'nîne) farz değil, vâcibdir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Hanefîlere göre hâs lafzın delâleti kat'î olduğundan, haber-i vâhid (kötü namaz kılan sahâbî hadisi) ile Kur'ân'daki mutlak rükû ve secde emrine yeni bir farz rükün eklenemez; tuma'nîne/ta'dîl-i erkân bu yüzden farz değil vâcib sayılmıştır. Şâfiîlere göre ise farzdır.",
+        ref: "Usûlü'l-Fıkh, § 233; Hacc: 77"
+      },
+      {
+        id: 5,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Hanefî usulcülere göre \"Kırk koyunda bir koyun zekât vardır\" hadisindeki \"bir koyun (şâtün)\" lafzı hâs olmakla birlikte, zekâtın asıl gayesinin fakirin ihtiyacını gidermek olduğu dikkate alınarak te'vîl edilmiş ve koyunun kendisi yerine kıymetinin (bedelinin) ödenmesi de caiz görülmüştür.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Hâs lafızda asıl olan te'vîle ihtimali bulunmamasıdır; ancak şer'î bir delil veya hikmet (fakirin ihtiyacını giderme) bulunursa te'vîl edilebilir. Hanefîler buna dayanarak zekâtta kıymet ödenmesine cevaz vermiş, Şâfiîler ise reddetmiştir.",
+        ref: "Usûlü'l-Fıkh, § 234, 290"
+      },
+      {
+        id: 6,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "mc",
+        text: "Hâs lafzın çeşitleri ve delâlet gücü hakkında aşağıdaki ifadelerden hangisi YANLIŞTIR?",
+        options: [
+          "A) Mutlak, Mukayyed, Emir ve Nehiy, hâs lafzın alt türleri olarak incelenir.",
+          "B) Hâs lafzın kendi manasına delâleti kat'î olup, te'vîle götüren bir delil bulunmadıkça zâhir manası üzere amel etmek vâcibdir.",
+          "C) [Bakara: 228] âyetindeki 'üç (selâsete)' lafzı hâs olduğundan, başka bir delille sayısının ikiye veya dörde çıkarılması caizdir.",
+          "D) Hanefîlere göre Kur'ân'daki hâs emirle sabit olan bir hükme, haber-i vâhidle yeni bir farz rükün veya şart ziyâdesi (ilavesi) yapılamaz."
+        ],
+        correctIndex: 2,
+        explanation: "C seçeneği yanlıştır. 'Üç' lafzı hâs olup delâleti kat'îdir; ne Hanefîlere ne de Cumhura göre iddet sayısı 2'ye indirilebilir veya 4'e çıkarılabilir.",
+        ref: "Usûlü'l-Fıkh, § 230–235"
+      },
+      {
+        id: 7,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "mc",
+        text: "Aşağıdaki örnek ve usûlî çıkarım eşleştirmelerinden hangisi DOĞRUDUR?",
+        options: [
+          "A) 'Zeyd' ve 'on' kelimeleri -> Birden fazla vaz' ile konuldukları için müşterek lafız örnekleridir.",
+          "B) [Mâide: 89] 'on yoksulu doyurmak' -> Hâs lafız olduğu için 5 yoksula ikişer öğün vermekle keffâret düşer.",
+          "C) [Hacc: 77] 'Rükû edin, secde edin' -> Hâs lafzın kat'î delâleti sebebiyle Hanefîler rükû ve secdede ta'dîl-i erkânı farz değil vâcib saymıştır.",
+          "D) 'Kırk koyunda bir koyun' hadisi -> Hanefîler sadece koyunun bizzat (ayn) verilmesini şart koşar, kıymetini kabul etmez."
+        ],
+        correctIndex: 2,
+        explanation: "C seçeneği doğrudur. A'da Zeyd ve on hâs lafızdır; B'de 10 ayrı yoksul şarttır; D'de ise ayn/kıymet ihtilafında Şâfiîler ayn'ı şart koşarken Hanefîler kıymete de cevaz verir.",
+        ref: "Usûlü'l-Fıkh, § 230–234"
+      },
+      {
+        id: 8,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "tf",
+        text: "Aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Olumsuz (nefy) veya şart cümlesinde gelen nekra (belirsiz) isimler (örneğin 'Ben bir şey yemedim') umum ifade ettiği için Âm sayılırken; emir veya olumlu haber cümlesinde gelen nekra isimler (örneğin 'Bir köle azat et') Hâs (Mutlak) sayılır.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Olumlu veya emir cümlesindeki nekra (köle azat et) herhangi bir ferde delâlet ettiği için mutlak hâs lafızdır; olumsuz cümledeki nekra ise bütünü kapsadığı için âm lafız olur.",
+        ref: "Usûlü'l-Fıkh, § 236, 259"
+      },
+
+      // =========================================================================
+      // BÖLÜM 2: MUTLAK VE MUKAYYED (§ 236-246)
+      // =========================================================================
+      {
+        id: 9,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "\"Allah size bir sığır kesmenizi emrediyor\" [Bakara: 67] âyetindeki \"sığır\" lafzı mutlak olduğu için İsrailoğulları herhangi bir sığırı kesseydi emri yerine getirmiş olacaklardı; fakat soru sordukça (yaşı, rengi, kusursuzluğu hakkında) vasıflarla kayıtlanarak mukayyed hale geldi.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Mutlak lafız üzerinde kayıtlayıcı bir delil bulunmadıkça ıtlakı üzere (kayıtsız) uygulanır; soru sormaları üzerine gelen vasıflar sığırı mukayyed hale getirmiştir.",
+        ref: "Usûlü'l-Fıkh, § 238; Bakara: 67"
+      },
+      {
+        id: 10,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki vekâlet örneğine göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Bir kimse vekiline mutlak olarak \"Bana bir cariye satın al\" dese, vekil iki gözü kör veya elleri kesik bir cariye satın alsa bile, Ebû Hanîfe'ye göre mutlak lafız sağlamı da kusurluyu da kapsadığı için bu satın alma müvekkil adına geçerli olur.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Ebû Hanîfe mutlak 'cariye' lafzının kusurluyu da içerdiğini belirterek akdin müvekkil adına geçerli olduğunu savunurken; Ebû Yûsuf ve Muhammed (İmâmeyn) ise örfî kayıt sebebiyle iş yapmaya engel ağır kusurlu cariye alımının vekâlet sınırını aşacağını söylemiştir.",
+        ref: "Usûlü'l-Fıkh, § 238"
+      },
+      {
+        id: 11,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "[Mâide: 3] âyetinde \"Size leş ve kan (ed-dem) haram kılındı\" denilerek kan mutlak bırakılmış; [En'âm: 145] âyetinde ise \"akıtılmış kan (demen mesfûhan)\" denilerek kayıtlanmıştır. Burada hüküm ve sebep aynı olduğu için mutlak mukayyede hamledilir ve dalak ile ciğer gibi akmayan kanlar helâl sayılır.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. İki nassın hem hükmü (haramlık) hem de sebebi (zarar/pislik) bir olduğunda, âlimlerin ittifakıyla mutlak lafız mukayyede hamledilir.",
+        ref: "Usûlü'l-Fıkh, § 240; Mâide: 3; En'âm: 145"
+      },
+      {
+        id: 12,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Hırsızlık âyetinde [Mâide: 38] \"ellerini kesin\" (el mutlak) ve abdest âyetinde [Mâide: 6] \"ellerinizi dirseklere kadar yıkayın\" (el mukayyed) buyrulmuştur. Her iki âyet de \"el\" organından bahsettiği için hırsızın eli de dirsekten kesilmelidir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 1,
+        explanation: "Yanlıştır. Burada hem hüküm (kesme vs. yıkama) hem de sebep (hırsızlık suçu vs. abdest/namaz) tamamen farklıdır. Âlimlerin ittifakıyla mutlak mukayyede hamledilmez; hırsızın eli bilekten kesilir.",
+        ref: "Usûlü'l-Fıkh, § 241; Mâide: 6, 38"
+      },
+      {
+        id: 13,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Abdestte ellerin \"dirseklere kadar yıkanması\" [Mâide: 6] mukayyed, teyemmümde ise \"yüzlerinize ve ellerinize meshedin\" [Nisâ: 43] buyruğu mutlaktır. Sebep (namaz için temizlik) bir olsa da hüküm (yıkama vs. meshetme) farklı olduğu için mutlak mukayyede hamledilmez; Hanefîlerin teyemmümde dirseklere kadar meshetmesi kıyas/tekyid ile değil, ilgili hadis deliliyledir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Hüküm farklı, sebep bir olduğunda da ittifakla mutlak mukayyede hamledilmez. Şâfiîler teyemmümde elleri bileklere kadar meshederken, Hanefîler dirseklere kadar meshetmeyi 'Teyemmüm iki darbedir: biri yüz için, biri dirseklere kadar kollar için' hadisiyle temellendirir.",
+        ref: "Usûlü'l-Fıkh, § 242"
+      },
+      {
+        id: 14,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Hataen adam öldürmede \"mümin bir köle azat etmek\" [Nisâ: 92] şart koşulmuşken, zıhâr keffâretinde \"bir köle azat etmek\" [Mücâdele: 3] mutlak bırakılmıştır. Hanefîlere göre burada hüküm (köle azadı) bir fakat sebep (öldürme vs. zıhâr) farklı olduğu için zıhâr keffâretinde gayrimüslim köle azat etmek de geçerlidir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Hüküm bir, sebep farklı olduğunda Hanefîlere göre mutlak mukayyede hamledilmez; zıhâr ve yemin keffâretinde gayrimüslim köle azadı yeterlidir. Şâfiîlere göre ise hamledilir ve tüm keffâretlerde mümin köle şarttır.",
+        ref: "Usûlü'l-Fıkh, § 243; Nisâ: 92; Mücâdele: 3"
+      },
+      {
+        id: 15,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Şüf'a (önalım) hakkıyla ilgili bir hadiste \"Evin komşusu evin şüf'asına daha layıktır\" (mutlak komşu), diğer rivayette ise \"Yolu bir olan komşu...\" (mukayyed) buyrulmuştur. Hanefîler mutlakı mukayyede hamlederek sadece aynı çıkmaz sokağa/yola açılan komşuya şüf'a hakkı tanımıştır.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 1,
+        explanation: "Yanlıştır. Hanefîler mutlakı mukayyede hamletmemiş, mutlak komşuluğu esas alarak yolu ayrı olsa bile bitişik komşunun şüf'a hakkı bulunduğuna hükmetmiştir.",
+        ref: "Usûlü'l-Fıkh, § 244"
+      },
+      {
+        id: 16,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki yemin ve Ramazan kazası oruçlarına dair aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Zıhâr keffâretinde iki ay 'peş peşe' oruç şart koşulmuşken, yemin keffâretinde \"üç gün oruç\" [Mâide: 89] ve Ramazan kazasında \"başka günlerde oruç\" [Bakara: 184] mutlak bırakılmıştır. Hanefîler İbn Mes'ûd'un şâz kıraatine dayanarak yemin keffâretinde peş peşe (tetâbü') şartını ararken, Ramazan kazasının ayrı ayrı günlerde tutulabileceğini kabul eder.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Hanefîler yemin keffâretinde üç günlük orucun peş peşe olmasını Zıhâr'a hamletmekten değil, İbn Mes'ûd'un 'üç gün peş peşe (mütetâbiât)' şeklindeki meşhur sahâbî kıraatinden/tefsirinden çıkarmıştır; Ramazan kazasında ise ıtlak üzere ayrı ayrı tutulabilir.",
+        ref: "Usûlü'l-Fıkh, § 245; Mâide: 89; Bakara: 184"
+      },
+      {
+        id: 17,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "mc",
+        text: "Mutlak ve mukayyed lafızların hamli (birbirine bağlanması) hakkında aşağıdaki hükümlerden hangisi YANLIŞTIR?",
+        options: [
+          "A) Hüküm ve sebep aynı ise (örneğin [Mâide: 3] kan ve [En'âm: 145] akıtılmış kan) mutlak mukayyede ittifakla hamledilir.",
+          "B) Hüküm ve sebep farklı ise (örneğin hırsızın eli kesilmesi ve abdestte el yıkanması) mutlak mukayyede ittifakla hamledilmez.",
+          "C) Hüküm farklı, sebep bir ise (abdestte el yıkama ve teyemmümde el meshi) Şâfiîlere göre mutlak mukayyede hamledilir ve teyemmüm dirseklere kadar yapılır.",
+          "D) Hüküm bir, sebep farklı ise (hataen katl ve zıhâr keffâretinde köle azadı) Hanefîler mutlakı mukayyede hamletmez, Şâfiîler ise hamleder."
+        ],
+        correctIndex: 2,
+        explanation: "C seçeneği yanlıştır. Hüküm farklı, sebep bir olduğunda ittifakla mutlak mukayyede hamledilmez; üstelik Şâfiîler teyemmümde elleri dirseklere kadar değil bileklere kadar mesheder.",
+        ref: "Usûlü'l-Fıkh, § 240–244"
+      },
+      {
+        id: 18,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "mc",
+        text: "Aşağıdaki örneklerden hangisinde iki nass arasında 'hüküm bir, sebep farklı' durumu söz konusudur?",
+        options: [
+          "A) [Mâide: 3] 'kan' ile [En'âm: 145] 'akıtılmış kan'",
+          "B) [Nisâ: 92] hataen öldürmede 'mümin köle' ile [Mücâdele: 3] zıhârda 'bir köle'",
+          "C) [Mâide: 38] hırsızlıkta 'el kesme' ile [Mâide: 6] abdestte 'el yıkama'",
+          "D) [Mâide: 6] abdestte 'dirseklere kadar yıkama' ile [Nisâ: 43] teyemmümde 'ellere meshetme'"
+        ],
+        correctIndex: 1,
+        explanation: "B seçeneğinde her iki âyette de hüküm aynıdır (köle azat etmek), ancak sebepler farklıdır (hataen öldürme vs. zıhâr). A'da hüküm ve sebep bir, C'de ikisi de farklı, D'de sebep bir hüküm farklıdır.",
+        ref: "Usûlü'l-Fıkh, § 243"
+      },
+      {
+        id: 19,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "mc",
+        text: "Vekâletle cariye alımı ve Bakara 67'deki sığır kesme örneğiyle ilgili aşağıdakilerden hangisi DOĞRUDUR?",
+        options: [
+          "A) Bakara 67'de İsrailoğulları soru sormasaydı bile mutlaka sarı renkli bir sığır kesmeleri gerekirdi.",
+          "B) Ebû Hanîfe'ye göre mutlak 'cariye' alımına vekil olan kişi kusurlu bir cariye alırsa akid müvekkili bağlamaz.",
+          "C) Mutlak lafzın hakikat üzere (kayıtsız) uygulanabilmesi için kayıtlayıcı bir delil bulunmamalıdır; kayıtlayıcı delil varsa artık mukayyed hükmü geçerlidir.",
+          "D) İmâmeyn'e göre mutlak vekâlette vekil her türlü kusurlu malı müvekkil adına satın alabilir."
+        ],
+        correctIndex: 2,
+        explanation: "C seçeneği doğrudur. Mutlak, aksine delil yoksa ıtlakı üzere yürür; delil geldiğinde ise mukayyed olur (İsrailoğulları sığır örneğindeki gibi).",
+        ref: "Usûlü'l-Fıkh, § 238–239"
+      },
+
+      // =========================================================================
+      // BÖLÜM 3: EMİR (SIYGA, DELÂLET, TEKRAR, FEVR VE TERÂHÎ) (§ 247-253)
+      // =========================================================================
+      {
+        id: 20,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Karîneden soyutlanmış mutlak emir sıygası (örneğin \"Namazı kılın\" [Bakara: 43] emri) vücûba delâlet eder; ancak \"Kölelerinizden mükâtebe (yazışma ile hürriyet) isteyenlerle, kendilerinde hayır görürseniz yazışma yapın\" [Nûr: 33] âyetindeki emir, karîne sebebiyle vücûba değil nedbe (mendupluğa) delâlet eder.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Emrin aslî manası vücûb olmakla birlikte, bağlam ve karîneye göre nedb (Nûr: 33 mükâtebe), ibâha (Mâide: 2 avlanma), irşad (Bakara: 282 şahit tutma) veya tehdid (Fussilet: 40) anlamlarına gelebilir.",
+        ref: "Usûlü'l-Fıkh, § 248–249; Nûr: 33"
+      },
+      {
+        id: 21,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "\"İhramdan çıktığınızda avlanın\" [Mâide: 2] ve \"Namaz kılındığında yeryüzüne dağılın\" [Cuma: 10] âyetlerindeki emir sıygaları bir yasaktan (hazar) sonra geldikleri için vücûba değil, ibâhaya (mubahlığa) delâlet ederler.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. 'Emrü ba'de'l-hazar' (yasaktan sonra gelen emir) usulcülerin çoğunluğuna göre yasaktan önceki mubahlık haline dönüşü (ibâhayı) ifade eder; ihramdan çıkınca avlanmak ve Cuma'dan sonra dağılmak farz değil mubahtır.",
+        ref: "Usûlü'l-Fıkh, § 249; Mâide: 2; Cuma: 10"
+      },
+      {
+        id: 22,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "\"Alışveriş yaptığınızda şahit tutun\" [Bakara: 282] emri vücûba değil irşada (dünyevî hakları koruma tavsiyesine); \"Eğer kulumuza indirdiğimizden şüphedeyseniz onun benzeri bir sûre getirin\" [Bakara: 23] emri ise ta'cîze (âciz bırakmaya) delâlet eder.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Şahit tutma emri hukukî ihtilafları önlemeye yönelik bir irşad, benzeri bir sûre getirme emri ise muhatapların acziyetini ortaya koyan bir ta'cîzdir.",
+        ref: "Usûlü'l-Fıkh, § 249; Bakara: 23, 282"
+      },
+      {
+        id: 23,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "\"Yapacaklarından dolayı dilediğinizi yapın\" [Fussilet: 40] âyetindeki emir sıygası muhayyerlik ve ibâha (serbestlik) ifade eder.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 1,
+        explanation: "Yanlıştır. [Fussilet: 40] âyetindeki 'Dilediğinizi yapın (i'melû mâ şi'tüm)' emri ibâha değil, şiddetli bir tehdid ve korkutma (inzâr) ifade eder.",
+        ref: "Usûlü'l-Fıkh, § 249; Fussilet: 40"
+      },
+      {
+        id: 24,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Emrin tekrara delâleti ve hac örneğiyle ilgili aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Mutlak emir (karîne yoksa) me'mûrun bihin tekrarını gerektirmez; bir defa yerine getirilmesiyle mükellefiyet düşer. Nitekim Akra' b. Hâbis'in 'Her yıl mı haccedeceğiz?' sorusuna Hz. Peygamber'in 'Evet deseydim her yıl farz olurdu, gücünüz yetmezdi; hac bir defadır' cevabı bunun delilidir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Emir sıygası sadece fiilin mahiyetini talep eder; tekrar gerektirmez. Hac emrinin ömürde bir defa farz olması da bu kuralın en meşhur uygulamasıdır.",
+        ref: "Usûlü'l-Fıkh, § 250"
+      },
+      {
+        id: 25,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Emrin şarta ve sebebe bağlanmasıyla ilgili aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "\"Eğer cünüp iseniz iyice temizlenin\" [Mâide: 6], \"Güneşin zevalinden gece karanlığına kadar namaz kıl\" [İsrâ: 78] ve \"Zina eden kadın ve erkeğe yüz değnek vurun\" [Nûr: 2] âyetlerindeki emirler bir şarta veya sebebe bağlandıkları için, o şart veya sebep her tekrarlandığında emir de tekrar edilir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Emir kendiliğinden tekrar ifade etmese de cünüplük şartı, vakitlerin girmesi veya zina suçu gibi bir sebep/şartla kayıtlanmışsa, sebep tekerrür ettikçe hüküm de yeniden sabit olur.",
+        ref: "Usûlü'l-Fıkh, § 251; Mâide: 6; İsrâ: 78; Nûr: 2"
+      },
+      {
+        id: 26,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Emrin fevr veya terâhîye delâleti hakkında aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Bir emirde 'hemen/şimdi yap' gibi bir kayıt varsa veya Ramazan orucunda olduğu gibi fiil kendisinden başka benzer bir fiile imkân vermeyen dar bir vakitle (mudayyak) kayıtlanmışsa o emir fevr (derhal edâ) ifade eder.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Dar vakit (mudayyak) veya açık karîne, emrin derhal (fevren) yerine getirilmesini zorunlu kılar.",
+        ref: "Usûlü'l-Fıkh, § 252"
+      },
+      {
+        id: 27,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Beş vakit namaz ve 'Bir hafta sonra şöyle yap' örneğiyle ilgili aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Beş vakit namaz gibi geniş (muvessa') bir vakitle kayıtlı emirlerde mükellefin vaktin ilk anında namazı kılması farzdır; vaktin ortasına geciktiren günahkâr olur.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 1,
+        explanation: "Yanlıştır. Muvessa' (geniş) vakitle kayıtlı emirler fevre delâlet etmez; mükellef namazı vaktin herhangi bir cüz'ünde kılabilir ve vaktin başında kılmadığı için günahkâr olmaz. ('Bir hafta sonra yap' emri de açık terâhî karînesidir.)",
+        ref: "Usûlü'l-Fıkh, § 252"
+      },
+      {
+        id: 28,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Vakit kaydı bulunmayan mutlak emirlerin (hac, zekât, kaza orucu) fevr/terâhî hükmüyle ilgili aşağıdaki ifade DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Hanefîlerin çoğunluğuna (ve Şâfiîlere) göre vakitle kayıtlı olmayan mutlak emir (örneğin hac ve kazaya kalmış oruç) terâhî ifade eder; yani mükellef bunları derhal değil, ihmal ve kaçırma tehlikesine düşmeden ömrü boyunca uygun gördüğü bir vakitte yerine getirebilir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Hanefîlerin çoğunluğu (Serahsî, Pezdevî, Ebû Yûsuf ve Muhammed) ile Şâfiîlere göre mutlak emir terâhî üzeredir; Mâlikîler, Hanbelîler ve bazı Hanefîler (Kerhî) ise fevr ifade ettiğini savunur.",
+        ref: "Usûlü'l-Fıkh, § 253"
+      },
+      {
+        id: 29,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "mc",
+        text: "Emir sıygasının vücûb dışındaki mecazî/karîneli anlamlarıyla ilgili aşağıdaki eşleştirmelerden hangisi YANLIŞTIR?",
+        options: [
+          "A) 'Kölelerinizden mükâtebe isteyenlerle yazışma yapın' [Nûr: 33] -> Nedb",
+          "B) 'İhramdan çıktığınızda avlanın' [Mâide: 2] -> İbâha",
+          "C) 'Alışveriş yaptığınızda şahit tutun' [Bakara: 282] -> İrşad",
+          "D) 'Dilediğinizi yapın' [Fussilet: 40] -> İkram ve Teşvik"
+        ],
+        correctIndex: 3,
+        explanation: "D seçeneği yanlıştır. [Fussilet: 40] 'Dilediğinizi yapın' âyeti ikram veya teşvik değil, açık bir 'tehdid' ifade eder.",
+        ref: "Usûlü'l-Fıkh, § 249"
+      },
+      {
+        id: 30,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "mc",
+        text: "Emrin tekrara ve zamana (fevr/terâhî) delâleti konusunda aşağıdakilerden hangisi DOĞRUDUR?",
+        options: [
+          "A) Karîne bulunmayan her emir, emredilen fiilin ömür boyu her fırsatta tekrarlanmasını gerektirir.",
+          "B) 'Güneşin zevalinden gece karanlığına kadar namaz kıl' [İsrâ: 78] emri vakit sebebine bağlandığı için sadece bir kez kılmakla düşer.",
+          "C) Mâlikîler, Hanbelîler ve Hanefîlerden Kerhî'ye göre mutlak emir fevr (derhal edâ) ifade eder; hacca gücü yeten kimsenin ilk yıl haccetmesi vâcibdir.",
+          "D) Beş vakit namaz, dar vakitli (mudayyak) bir emir olduğu için vaktin girmesiyle derhal edâsı fevren farzdır."
+        ],
+        correctIndex: 2,
+        explanation: "C seçeneği doğrudur. Mutlak emrin fevr ifade ettiği görüşünde olanlar (Mâlikî, Hanbelî ve Kerhî) hac ibadetini ilk imkân yılında yapmayanın günahkâr olacağını savunur.",
+        ref: "Usûlü'l-Fıkh, § 250–253"
+      },
+      {
+        id: 31,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "mc",
+        text: "Emir sıygasının ifade ettiği şekillerle ilgili kitaptaki örneklerden hangisi YANLIŞTIR?",
+        options: [
+          "A) Emir sıygası sadece 'yap!' (if'al) kipiyle gelir; 'size yazıldı/farz kılındı (kütibe aleyküm)' veya 'emir kipindeki haber cümlesi' emir sayılmaz.",
+          "B) 'Boşanmış kadınlar üç kur' beklerler' [Bakara: 228] cümlesi haber kipinde olmakla birlikte emir (talep) ifade eder.",
+          "C) 'Borçlandığınızda onu yazın' [Bakara: 282] doğrudan emir kipiyle gelmiştir.",
+          "D) 'Size kısas farz kılındı (kütibe aleyküm)' [Bakara: 178] ifadesi emir sıygalarındandır."
+        ],
+        correctIndex: 0,
+        explanation: "A seçeneği yanlıştır. Emir sadece 'if'al' kipiyle sınırlı değildir; 'li-yef'al' (gaip emri), emir manasına mastar, 'kütibe aleyküm' / 'furida' gibi lafızlar ve talep anlamlı haber cümleleri de emir ifade eder.",
+        ref: "Usûlü'l-Fıkh, § 247"
+      },
+
+      // =========================================================================
+      // BÖLÜM 4: NEHİY (SIYGA, DELÂLET, TEKRAR, SIHHAT, FESÂD VE BUTLÂN) (§ 254-257)
+      // =========================================================================
+      {
+        id: 32,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "tf",
+        text: "Nehyin delâleti hakkında aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Karîneden soyutlanmış mutlak nehiy sıygası (örneğin \"Zinaya yaklaşmayın\" [İsrâ: 32] veya \"Mallarınızı aranızda haksız sebeplerle yemeyin\" [Bakara: 188]) tahrîme (haram kılmaya) delâlet eder ve yasaklanan fiilden derhal (fevren) ve sürekli (devamlı/tekrarlı) olarak kaçınmayı gerektirir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Emirden farklı olarak nehiy sıygası hem fevr (derhal terk) hem de devam/tekrar (her zaman kaçınma) ifade eder; aksi takdirde bir kez kaçınıp sonra yapmaya cevaz çıkmış olurdu ki bu nehyin gayesine aykırıdır.",
+        ref: "Usûlü'l-Fıkh, § 254–255; İsrâ: 32; Bakara: 188"
+      },
+      {
+        id: 33,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Nehiy sıygası karîne bulunduğunda tahrîm yerine tenzîhen kerahete veya irşada da delâlet edebilir; örneğin \"Deve ağıllarında namaz kılmayın\" hadisindeki nehiy ve \"Kötü şeyleri gözünüz kapalı alıcı değilken vermeye kalkışmayın\" [Bakara: 267] âyeti kerahet veya irşad anlamındadır.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Karîne varsa nehiy kerahete (deve ağıllarında namaz), duaya (\"Rabbimiz! Bize gücümüzün yetmediğini yükleme\" [Bakara: 286]) veya irşada hamledilebilir.",
+        ref: "Usûlü'l-Fıkh, § 254"
+      },
+      {
+        id: 34,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "tf",
+        text: "Nehyin tasarrufların sıhhatine etkisiyle ilgili aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Leş, kan, domuz eti veya anne karnındaki yavrunun (habalü'l-habale) satışı ile mahrem kadınlarla nikâh gibi bizzat fiilin zatına ve rükünlerine yönelen (nehy li-aynıhî) yasaklarda akid ve ibadetler usulcülerin ittifakıyla bâtıldır.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Yasak bizzat fiilin mahiyetine, ehliyetine veya mahalline (rükünlerine) yönelikse ne Hanefîlere ne de Cumhura göre hiçbir şer'î sonuç doğurmaz; tamamen bâtıldır.",
+        ref: "Usûlü'l-Fıkh, § 256"
+      },
+      {
+        id: 35,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "tf",
+        text: "Kitaptaki faizli (ribâlı) alışveriş örneğine göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Faiz (ribâ) içeren veya fasit bir şart bulunan alışverişte yasak akdin rükünlerine değil haricî vasfına yöneliktir (nehy li-vasfihî). Hanefîlere göre bu akit bâtıl değil fâsiddir; teslim (kabz) gerçekleşirse mülkiyet doğar, ancak fesâd sebebini gidermek için taraflara feshetmek vâcibdir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Cumhur muamelâtta da fâsid ve bâtılı eşit sayıp tümünü bâtıl kabul ederken; Hanefîler yasak haricî vasıfta ise akdi 'fâsid' sayar ve kabz ile mülkiyetin geçeceğine hükmeder.",
+        ref: "Usûlü'l-Fıkh, § 256"
+      },
+      {
+        id: 36,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "tf",
+        text: "Kitaptaki bayram günü oruç ve hayızlı kadının ibadeti örneğiyle ilgili aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Hayızlı kadının namaz kılıp oruç tutması ile bayram günleri oruç tutmak yasaktır. Hanefîlere göre hayızlı kadının namazı ve orucu bâtıl olduğu gibi, bayram gününde adak (nezir) orucu tutan kimsenin adağı da hiçbir şekilde yerine gelmez (bâtıldır).",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 1,
+        explanation: "Yanlıştır. Hanefîlere göre bayram günü oruç tutma yasağı 'o gün Allah'ın ziyafetinden yüz çevirme' vasfına yöneliktir; bu yüzden günahkâr (tahrîmen mekrûh) olmakla birlikte kişi bayram günü adak orucunu tutarsa adağı sahih olarak yerine gelmiş olur.",
+        ref: "Usûlü'l-Fıkh, § 256"
+      },
+      {
+        id: 37,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "tf",
+        text: "Kitaptaki Cuma ezanı vaktinde alışveriş örneğine göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "[Cuma: 9] âyeti gereğince Cuma günü ezan okunduğunda alışveriş yapmak yasaktır. Bu yasak alışverişin zatına veya vasfına değil, akdin dışındaki mücâvir bir sebebe (Cuma namazını kaçırma tehlikesine) yönelik olduğundan, Hanefîlere ve Şâfiîlere göre alışveriş sahih olup mülkiyet geçer; ancak yapan günahkâr olur.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. 'Nehy li-mücâvirihî' (dış bir sebeple yasaklama) durumunda akit rükünleri ve vasıfları tam olduğu için sahih sayılır (Mâlikî ve Hanbelîler ise bâtıl saymıştır).",
+        ref: "Usûlü'l-Fıkh, § 257; Cuma: 9"
+      },
+      {
+        id: 38,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "tf",
+        text: "Kitaptaki gasp edilmiş arazi ve su örneğine göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Gasp edilmiş bir arazide namaz kılmak veya gasp edilmiş su ile abdest almak haramdır. Hanefî, Şâfiî ve Mâlikîlere göre bu namaz ve abdest haramlık sebebiyle bâtıldır ve yeniden iade edilmesi gerekir.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 1,
+        explanation: "Yanlıştır. Hanefî, Şâfiî ve Mâlikîlere göre gasp fiili namaz ve abdestin dışındaki mücâvir bir yasak olduğu için abdest ve namaz sahih olur (borç düşer), ancak kişi gasp fiilinden dolayı günahkâr olur. (Ahmed b. Hanbel ise bâtıl saymıştır.)",
+        ref: "Usûlü'l-Fıkh, § 257"
+      },
+      {
+        id: 39,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "tf",
+        text: "Kitaptaki pazarlık ve dünürlük örneğine göre aşağıdaki hüküm DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Din kardeşinin pazarlığı üzerine pazarlık yapmak veya dünürlüğü üzerine dünürlük yapmak hadisle yasaklanmıştır. Bu yasak akdin dışındaki bir eziyet sebebine dayandığından, yapılan satım veya nikâh akdi sahih olmakla birlikte yapan kişi günahkâr olur.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Akdin rükünleri ve vasıfları tamam olup yasak haricî (mücâvir) bir kul hakkı ihlaline dayandığı için akid sahih, fiil ise haram/günah kabul edilir.",
+        ref: "Usûlü'l-Fıkh, § 257"
+      },
+      {
+        id: 40,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "mc",
+        text: "Nehyin tasarrufların sıhhatine etkisi bakımından aşağıdakilerden hangisi YANLIŞTIR?",
+        options: [
+          "A) Mahrem kadınlarla nikâhlanmak ve anne karnındaki yavruyu satmak -> Nehy li-aynıhî olduğu için ittifakla bâtıldır.",
+          "B) Faizli alışveriş -> Hanefîlere göre nehy li-vasfihî olduğu için fâsiddir; Cumhura göre ise bâtıldır.",
+          "C) Cuma ezanı okunurken alışveriş -> Hanefî ve Şâfiîlere göre nehy li-mücâvirihî olduğu için sahih, fakat tahrîmen mekrûh/haramdır.",
+          "D) Gasp edilen arazide kılınan namaz -> Hanefîlere göre gasp namazın rüknünü bozduğu için bâtıldır."
+        ],
+        correctIndex: 3,
+        explanation: "D seçeneği yanlıştır. Hanefîlere (ve Şâfiî/Mâlikîlere) göre gasp edilen arazide kılınan namaz sahih, fakat gasp sebebiyle günahkâr olunur; bâtıl olduğunu söyleyen Ahmed b. Hanbel'dir.",
+        ref: "Usûlü'l-Fıkh, § 256–257"
+      },
+      {
+        id: 41,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "mc",
+        text: "Nehyin delâleti ve zamanla ilişkisi hakkında aşağıdaki ifadelerden hangisi DOĞRUDUR?",
+        options: [
+          "A) Emir gibi nehiy de karîne olmadıkça sadece bir defa terk etmeyi gerektirir, devamlılık bildirmez.",
+          "B) Nehiy sıygası karîne olmadıkça haramlığa (tahrîme) delâlet eder ve derhal (fevren) ile sürekli (devamlı) kaçınmayı gerektirir.",
+          "C) 'Rabbimiz! Bize gücümüzün yetmediğini yükleme' [Bakara: 286] âyetindeki nehiy tahrîme delâlet eder.",
+          "D) Hanefîlere göre ibadetlerdeki yasaklar da muamelâttaki gibi 'fâsid' ve 'bâtıl' diye ikiye ayrılır."
+        ],
+        correctIndex: 1,
+        explanation: "B seçeneği doğrudur. A'da nehiy devamlılık bildirir; C'de [Bakara: 286] dua ifade eder; D'de ise ibadetlerde fâsid-bâtıl ayrımı yoktur (ikisi de geçersizdir; bayram günü adak orucu gibi istisnalar hariç).",
+        ref: "Usûlü'l-Fıkh, § 254–256"
+      },
+      {
+        id: 42,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "mc",
+        text: "Aşağıdaki örneklerden hangisi nehyin 'li-aynıhî' (bizzat zatına yönelik) olduğu ve ittifakla bâtıl sayıldığı bir durumu gösterir?",
+        options: [
+          "A) Cuma ezanı okunurken yapılan satım akdi",
+          "B) Din kardeşinin dünürlüğü üzerine dünürlük yaparak kıyılan nikâh",
+          "C) Gasp edilmiş su ile alınan abdest",
+          "D) Leş, kan veya henüz doğmamış anne karnındaki yavrunun (habalü'l-habale) satışı"
+        ],
+        correctIndex: 3,
+        explanation: "D seçeneğindeki satışlar akdin mahalline (rükünlerine) yönelik yasaklardır ve ittifakla bâtıldır. A, B ve C şıkları ise dış (mücâvir) sebeple yasaklanan örneklerdir.",
+        ref: "Usûlü'l-Fıkh, § 256–257"
+      },
+      {
+        id: 43,
+        topic: "emir",
+        topicLabel: "3. Emir",
+        qType: "tf",
+        text: "Aşağıdaki karşılaştırma DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Karîneden soyutlanmış mutlak Emir sıygası Hanefîlerin çoğunluğuna göre terâhî (geniş zaman) ve tek seferlik edâ ifade ederken; mutlak Nehiy sıygası ittifakla fevr (derhal) ve devamlı (sürekli) kaçınma ifade eder.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Emir ile nehiy arasındaki temel farklardan biri budur: emir varlığı/fiili bir defa gerçekleştirmekle tamamlanırken, nehiy yokluğu/kaçınmayı her an sürdürmeyi gerektirir.",
+        ref: "Usûlü'l-Fıkh, § 250–255"
+      },
+      {
+        id: 44,
+        topic: "has",
+        topicLabel: "1. Hâs Lafız",
+        qType: "mc",
+        text: "Zekiyyüddin Şa'bân'ın sınıflandırmasına göre 'Vaz'olunduğu Mana Bakımından Lafızlar' başlığı altında yer alan temel üçlü ayrım ve Hâssın alt türleri hakkında hangisi DOĞRUDUR?",
+        options: [
+          "A) Vaz'olunduğu mana bakımından lafızlar Zâhir, Nass, Müfesser ve Muhkem olmak üzere dörde ayrılır.",
+          "B) Vaz'olunduğu mana bakımından lafızlar Hâs, Âm ve Müşterek olup; Mutlak-Mukayyed, Emir ve Nehiy ise Hâs lafzın çeşitleridir.",
+          "C) Mutlak-Mukayyed, Âm lafzın alt başlığıdır; çünkü mukayyed olmayan her lafız umum ifade eder.",
+          "D) Emir ve Nehiy vaz'olunduğu mana bakımından değil, sadece delâlet şekli bakımından lafızlar içinde incelenir."
+        ],
+        correctIndex: 1,
+        explanation: "B seçeneği doğrudur. Hanefîlerin dörtlü genel tasnifinde birinci eksen 'Vaz'olunduğu mana bakımından lafız'dır; bu da Hâs (Mutlak-Mukayyed, Emir, Nehiy), Âm ve Müşterek olarak üçe ayrılır.",
+        ref: "Usûlü'l-Fıkh, § 229–230"
+      },
+      {
+        id: 45,
+        topic: "mutlak",
+        topicLabel: "2. Mutlak ve Mukayyed",
+        qType: "tf",
+        text: "Kitaptaki örneğe göre aşağıdaki yargı DOĞRU mudur, YANLIŞ mıdır?",
+        quote: "Kefâretlerde köle azadının sağlam (kusursuz) olması gerektiğine dair hadislerden hareketle, fukaha mutlak 'köle' lafzında dahi iki gözü kör veya iki eli/ayağı kesik kölenin keffâret için yeterli olmayacağını; ancak tek gözü kör veya bir eli kesik olmayıp iş görebilen kölenin keffârette yeterli olabileceğini açıklamıştır.",
+        options: ["Doğru", "Yanlış"],
+        correctIndex: 0,
+        explanation: "Doğrudur. Keffâret kölesinde maksat kölenin hürriyete kavuşup kendisinden yararlanabilmesidir; bu yüzden yararlanmayı tamamen ortadan kaldıran (iki göz körlüğü, iki el/ayak kesikliği gibi) ağır kusurlar engel sayılmıştır.",
+        ref: "Usûlü'l-Fıkh, § 238"
+      },
+      {
+        id: 46,
+        topic: "nehiy",
+        topicLabel: "4. Nehiy",
+        qType: "mc",
+        text: "Hanefîlere göre aşağıdakilerden hangisi 'Nehy li-vasfihî' (haricî vasıf sebebiyle yasak) kapsamına girip 'fâsid' sayılan bir akiddir?",
+        options: [
+          "A) Cuma ezanı okunurken yapılan peşin buğday satışı",
+          "B) Kişinin süt kız kardeşiyle yaptığı nikâh akdi",
+          "C) İçinde faiz (ribâ) fazlalığı veya meçhul bir vade şartı bulunan satım akdi",
+          "D) Ölünün veya anne karnındaki yavrunun satışı"
+        ],
+        correctIndex: 2,
+        explanation: "C seçeneği doğrudur. A şıkkı nehy li-mücâvirihî (sahih/mekrûh), B ve D şıkları ise nehy li-aynıhî (bâtıl) örnekleridir. Faiz ve fasit şartlar ise akdin vasfındaki sakatlık sebebiyle Hanefîlerde fâsid sayılır.",
+        ref: "Usûlü'l-Fıkh, § 256–257"
+      }
+    ];
+
+    // State
+    let activeTopic = "all";
+    let activeType = "all";
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    let answers = {}; // { questionId: { selectedIndex, isCorrect } }
+    let listMode = false;
+
+    // DOM refs
+    const stTotal = document.getElementById("st-total");
+    const stAnswered = document.getElementById("st-answered");
+    const stCorrect = document.getElementById("st-correct");
+    const stWrong = document.getElementById("st-wrong");
+    const progressBar = document.getElementById("progress-bar");
+
+    const qCard = document.getElementById("question-card");
+    const summaryCard = document.getElementById("summary-card");
+    const listStage = document.getElementById("list-stage");
+
+    const qTopicBadge = document.getElementById("q-topic-badge");
+    const qTypeBadge = document.getElementById("q-type-badge");
+    const qCounter = document.getElementById("q-counter");
+    const qText = document.getElementById("q-text");
+    const qQuote = document.getElementById("q-quote");
+    const optionsContainer = document.getElementById("options-container");
+    const qExplanation = document.getElementById("q-explanation");
+    const expTitle = document.getElementById("exp-title");
+    const expBody = document.getElementById("exp-body");
+    const expRef = document.getElementById("exp-ref");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnReset = document.getElementById("btn-reset");
+    const btnRetryWrong = document.getElementById("btn-retry-wrong");
+    const btnToggleView = document.getElementById("btn-toggle-view");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnTheme = document.getElementById("btn-theme");
+
+    function applyFilters() {
+      filteredQuestions = QUESTIONS.filter(q => {
+        const matchTopic = activeTopic === "all" || q.topic === activeTopic;
+        const matchType = activeType === "all" || q.qType === activeType;
+        return matchTopic && matchType;
+      });
+      currentIndex = 0;
+      qCard.style.display = "block";
+      summaryCard.classList.remove("visible");
+      renderQuestion();
+      if (listMode) renderListMode();
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = filteredQuestions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      filteredQuestions.forEach(q => {
+        const a = answers[q.id];
+        if (a) {
+          answered++;
+          if (a.isCorrect) correct++;
+          else wrong++;
+        }
+      });
+      stTotal.textContent = total;
+      stAnswered.textContent = answered;
+      stCorrect.textContent = correct;
+      stWrong.textContent = wrong;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      progressBar.style.width = pct + "%";
+      btnRetryWrong.style.display = wrong > 0 ? "inline-flex" : "none";
+    }
+
+    function renderQuestion() {
+      if (filteredQuestions.length === 0) {
+        qText.textContent = "Seçilen filtrelere uygun soru bulunamadı.";
+        qQuote.style.display = "none";
+        optionsContainer.innerHTML = "";
+        qExplanation.classList.remove("visible");
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const saved = answers[q.id];
+
+      qTopicBadge.textContent = q.topicLabel;
+      qTypeBadge.textContent = q.qType === "tf" ? "Tip A: Doğru / Yanlış" : "Tip B: Çoktan Seçmeli";
+      qCounter.textContent = `Soru ${currentIndex + 1} / ${filteredQuestions.length}`;
+      qText.textContent = q.text;
+
+      if (q.quote) {
+        qQuote.style.display = "block";
+        qQuote.textContent = q.quote;
+      } else {
+        qQuote.style.display = "none";
+      }
+
+      optionsContainer.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.className = q.qType === "tf" ? "options-tf" : "options-list";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = q.qType === "tf" ? "opt-btn tf-btn" : "opt-btn";
+
+        if (q.qType === "mc") {
+          const splitIdx = optText.indexOf(") ");
+          if (splitIdx !== -1) {
+            const keySpan = document.createElement("span");
+            keySpan.className = "opt-key";
+            keySpan.textContent = optText.slice(0, splitIdx + 1);
+            const valSpan = document.createElement("span");
+            valSpan.textContent = optText.slice(splitIdx + 2);
+            btn.appendChild(keySpan);
+            btn.appendChild(valSpan);
+          } else {
+            btn.textContent = optText;
+          }
+        } else {
+          btn.textContent = optText;
+        }
+
+        if (saved) {
+          btn.disabled = true;
+          if (idx === q.correctIndex) {
+            btn.classList.add("correct");
+          } else if (idx === saved.selectedIndex && !saved.isCorrect) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        btn.addEventListener("click", () => handleAnswer(q, idx));
+        wrapper.appendChild(btn);
+      });
+
+      optionsContainer.appendChild(wrapper);
+
+      if (saved) {
+        showExplanation(q, saved.isCorrect);
+      } else {
+        qExplanation.classList.remove("visible");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.textContent = currentIndex === filteredQuestions.length - 1 ? "Sonucu Gör" : "Sonraki Soru";
+    }
+
+    function handleAnswer(q, selectedIndex) {
+      if (answers[q.id]) return;
+      const isCorrect = selectedIndex === q.correctIndex;
+      answers[q.id] = { selectedIndex, isCorrect };
+      renderQuestion();
+      updateStats();
+    }
+
+    function showExplanation(q, isCorrect) {
+      qExplanation.classList.add("visible");
+      expTitle.className = "exp-title " + (isCorrect ? "ok" : "no");
+      expTitle.textContent = isCorrect ? "Doğru Cevap!" : "Yanlış Cevap — İlmî Açıklama:";
+      expBody.textContent = q.explanation;
+      expRef.textContent = "Kaynak: " + q.ref;
+    }
+
+    function showSummary() {
+      qCard.style.display = "none";
+      summaryCard.classList.add("visible");
+      const total = filteredQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      filteredQuestions.forEach(q => {
+        if (answers[q.id]) {
+          if (answers[q.id].isCorrect) correct++;
+          else wrong++;
+        }
+      });
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      document.getElementById("sum-pct").textContent = `%${pct}`;
+      document.getElementById("sum-text").textContent = `${total} sorudan ${correct} doğru, ${wrong} yanlış yaptınız.`;
+      document.getElementById("btn-sum-retry").style.display = wrong > 0 ? "inline-flex" : "none";
+    }
+
+    function retryWrongQuestions() {
+      const wrongList = filteredQuestions.filter(q => answers[q.id] && !answers[q.id].isCorrect);
+      if (wrongList.length === 0) return;
+      wrongList.forEach(q => delete answers[q.id]);
+      filteredQuestions = wrongList;
+      currentIndex = 0;
+      qCard.style.display = "block";
+      summaryCard.classList.remove("visible");
+      renderQuestion();
+      updateStats();
+    }
+
+    function renderListMode() {
+      listStage.innerHTML = "";
+      filteredQuestions.forEach((q, i) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `<div class="q-badges"><span class="badge">${q.topicLabel}</span><span class="badge badge-type">${q.qType === "tf" ? "Doğru / Yanlış" : "Çoktan Seçmeli"}</span></div><span class="q-num">Soru ${i + 1}</span>`;
+        card.appendChild(meta);
+
+        const qt = document.createElement("div");
+        qt.className = "q-text";
+        qt.textContent = q.text;
+        card.appendChild(qt);
+
+        if (q.quote) {
+          const qq = document.createElement("div");
+          qq.className = "q-quote";
+          qq.textContent = q.quote;
+          card.appendChild(qq);
+        }
+
+        const opts = document.createElement("div");
+        opts.style.marginBottom = "10px";
+        q.options.forEach((opt, idx) => {
+          const p = document.createElement("div");
+          p.style.padding = "4px 8px";
+          p.style.borderRadius = "6px";
+          if (idx === q.correctIndex) {
+            p.style.background = "var(--success-bg)";
+            p.style.fontWeight = "700";
+            p.textContent = opt + "  [Doğru Cevap]";
+          } else {
+            p.textContent = opt;
+          }
+          opts.appendChild(p);
+        });
+        card.appendChild(opts);
+
+        const exp = document.createElement("div");
+        exp.className = "explanation visible";
+        exp.innerHTML = `<div class="exp-body"><strong>Açıklama:</strong> ${q.explanation}</div><div class="exp-ref">Kaynak: ${q.ref}</div>`;
+        card.appendChild(exp);
+
+        listStage.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    document.querySelectorAll("#topic-chips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#topic-chips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTopic = btn.dataset.topic;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll("#type-chips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#type-chips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeType = btn.dataset.type;
+        applyFilters();
+      });
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    btnReset.addEventListener("click", () => {
+      answers = {};
+      applyFilters();
+    });
+
+    document.getElementById("btn-sum-reset").addEventListener("click", () => {
+      answers = {};
+      applyFilters();
+    });
+
+    btnRetryWrong.addEventListener("click", retryWrongQuestions);
+    document.getElementById("btn-sum-retry").addEventListener("click", retryWrongQuestions);
+
+    btnShuffle.addEventListener("click", () => {
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      qCard.style.display = "block";
+      summaryCard.classList.remove("visible");
+      renderQuestion();
+      if (listMode) renderListMode();
+    });
+
+    btnToggleView.addEventListener("click", () => {
+      listMode = !listMode;
+      if (listMode) {
+        document.getElementById("quiz-stage").style.display = "none";
+        listStage.classList.add("visible");
+        btnToggleView.textContent = "İnteraktif Test Modu";
+        renderListMode();
+      } else {
+        document.getElementById("quiz-stage").style.display = "block";
+        listStage.classList.remove("visible");
+        btnToggleView.textContent = "Tüm Soruları Listele";
+        renderQuestion();
+      }
+    });
+
+    btnTheme.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        btnTheme.textContent = "Koyu Tema";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        btnTheme.textContent = "Açık Tema";
+      }
+    });
+
+    // Init
+    applyFilters();
+  </script>
+</body>
+</html>
