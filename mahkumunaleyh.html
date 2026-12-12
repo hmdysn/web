@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usûl-i Fıkıh Sınavı: el-Mahkûm Aleyh (Ehliyet ve Ârızaları)</title>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1b365d;
+      --primary-light: #2b6cb0;
+      --primary-soft: #ebf4ff;
+      --accent: #b7791f;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --border: #cbd5e0;
+      --success: #1e7e34;
+      --success-bg: #e6f4ea;
+      --warning: #b7791f;
+      --warning-bg: #fefcbf;
+      --danger: #c53030;
+      --danger-bg: #fff5f5;
+      --shadow: 0 4px 14px rgba(27, 54, 93, 0.08);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273449;
+      --primary: #93c5fd;
+      --primary-light: #60a5fa;
+      --primary-soft: #1e3a5f;
+      --accent: #fbbf24;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --success: #4ade80;
+      --success-bg: #064e3b;
+      --warning: #fbbf24;
+      --warning-bg: #78350f;
+      --danger: #f87171;
+      --danger-bg: #7f1d1d;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1b365d 0%, #2a4d82 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      border-bottom: 4px solid #c69214;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero h1 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .hero p { font-size: 0.88rem; color: #e2e8f0; }
+
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary-light); color: #ffffff; border-color: var(--primary-light); }
+    .btn-accent { background: #b7791f; color: #ffffff; border-color: #b7791f; }
+    .btn-hero { background: rgba(255, 255, 255, 0.14); color: #ffffff; border-color: rgba(255, 255, 255, 0.3); }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .stat-value { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2b6cb0, #c69214);
+      transition: width 0.3s ease;
+    }
+
+    /* Topic Filters */
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .filter-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-light);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-klasik { background: #fef3c7; color: #92400e; }
+    [data-theme="dark"] .badge-klasik { background: #78350f; color: #fde68a; }
+
+    .q-num { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; }
+
+    /* MC Options */
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary-light); background: var(--primary-soft); }
+    .opt-key { font-weight: 700; color: var(--primary); min-width: 22px; }
+    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); }
+    .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+
+    /* Classic Textarea & Grading */
+    .classic-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .classic-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .classic-textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+    }
+
+    .classic-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* Feedback / Book Answer Box */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-light);
+      display: none;
+    }
+    .feedback-box.visible { display: block; }
+
+    .fb-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .fb-status { font-weight: 700; font-size: 0.95rem; }
+    .fb-status.ok { color: var(--success); }
+    .fb-status.mid { color: var(--warning); }
+    .fb-status.no { color: var(--danger); }
+
+    .score-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .kw-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .kw-tag {
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .kw-hit { background: var(--success-bg); color: var(--success); }
+    .kw-miss { background: var(--danger-bg); color: var(--danger); }
+
+    .book-answer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.91rem;
+      margin-top: 8px;
+    }
+
+    .self-eval-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Final Report & Deficit Analysis */
+    .report-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .report-card.visible { display: block; }
+
+    .report-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .report-score-big {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .topic-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 0.9rem;
+    }
+    .topic-table th, .topic-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .topic-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .st-good { background: var(--success-bg); color: var(--success); }
+    .st-mid { background: var(--warning-bg); color: var(--warning); }
+    .st-weak { background: var(--danger-bg); color: var(--danger); }
+
+    .deficit-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--danger);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .deficit-box h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--danger); }
+    .deficit-box ul { padding-left: 20px; font-size: 0.9rem; }
+
+    .student-name-input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.9rem;
+      min-width: 220px;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 16px; }
+      .q-card { padding: 16px; }
+      .topic-table { font-size: 0.82rem; }
+    }
+
+    @media print {
+      .hero-actions, .filters-card, .nav-bar, .progress-wrap, #quiz-stage {
+        display: none !important;
+      }
+      .report-card { display: block !important; box-shadow: none; border: none; }
+      body { background: #ffffff; color: #000000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>Usûl-i Fıkıh Sınavı: el-Mahkûm Aleyh</h1>
+        <p>Prof. Dr. Zekiyyüddin Şa'bân (§ 215–228) • Tüm Alt Başlıklardan Test &amp; Klasik Değerlendirme</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-hero" id="btn-finish-now">Sınavı Bitir ve Rapor Al</button>
+        <button type="button" class="btn btn-hero" id="btn-theme">Koyu Tema</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Sınav İstatistikleri">
+      <div class="stat-card">
+        <div class="stat-label">Toplam Soru</div>
+        <div class="stat-value" id="st-total">21</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cevaplanan</div>
+        <div class="stat-value" id="st-answered">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Test Doğru</div>
+        <div class="stat-value" id="st-mc-ok" style="color: var(--success);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Genel Başarı</div>
+        <div class="stat-value" id="st-pct">%0</div>
+      </div>
+    </section>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+    <section class="filters-card" aria-label="Alt Başlık Filtreleri">
+      <div class="filter-label">ALT BAŞLIK FİLTRESİ (UZUN BAŞLIKLARDAN 5, KISA BAŞLIKLARDAN 3 SORU)</div>
+      <div class="chip-group" id="topic-chips">
+        <button type="button" class="chip active" data-topic="all">Tümü (21 Soru)</button>
+        <button type="button" class="chip" data-topic="t1">1. Mahkûm Aleyh &amp; Şartları (3)</button>
+        <button type="button" class="chip" data-topic="t2">2. Vücûb ve Edâ Ehliyeti (3)</button>
+        <button type="button" class="chip" data-topic="t3">3. İnsanın 4 Hayat Devresi (5)</button>
+        <button type="button" class="chip" data-topic="t4">4. Semâvî Ehliyet Ârızaları (5)</button>
+        <button type="button" class="chip" data-topic="t5">5. Mükteseb Ehliyet Ârızaları (5)</button>
+      </div>
+    </section>
+
+    <main id="quiz-stage">
+      <div class="q-card" id="question-card">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge" id="q-topic-badge">Konu</span>
+            <span class="badge" id="q-type-badge">Tip</span>
+          </div>
+          <span class="q-num" id="q-counter">Soru 1 / 21</span>
+        </div>
+
+        <div class="q-text" id="q-text"></div>
+        <div id="q-body"></div>
+
+        <div class="feedback-box" id="feedback-box"></div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn" id="btn-prev">Önceki Soru</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn" id="btn-reset">Sınavı Sıfırla</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Sonraki Soru</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="report-card" id="report-card" aria-label="Sınav Sonuç ve Eksik Analiz Raporu">
+      <div class="report-head">
+        <div>
+          <h2 style="font-size:1.3rem;">Sınav Sonuç ve Konu Eksikliği Analizi</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted);" id="rep-subtitle"></p>
+        </div>
+        <div class="report-score-big" id="rep-score">%0</div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px;">
+        <label for="student-name" style="font-size:0.88rem; font-weight:700;">Ad Soyad (PDF Raporu İçin):</label>
+        <input type="text" id="student-name" class="student-name-input" placeholder="Örn: Ahmet Yılmaz">
+        <button type="button" class="btn btn-accent" id="btn-download-pdf">PDF Eksik Raporu İndir</button>
+        <button type="button" class="btn" id="btn-print-fallback">Yazdır / PDF Kaydet</button>
+        <button type="button" class="btn" id="btn-back-quiz">Sınava Dön</button>
+      </div>
+
+      <table class="topic-table">
+        <thead>
+          <tr>
+            <th>Alt Başlık</th>
+            <th>Soru</th>
+            <th>Alınan Puan</th>
+            <th>Başarı</th>
+            <th>Durum</th>
+          </tr>
+        </thead>
+        <tbody id="rep-tbody"></tbody>
+      </table>
+
+      <div class="deficit-box" id="deficit-box">
+        <h3>Tekrar Edilmesi Gereken Konular ve Eksikler</h3>
+        <ul id="deficit-list"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TOPICS = [
+      { id: "t1", name: "1. el-Mahkûm Aleyh ve Teklîfin Şartları (§ 215–216)", short: "Mahkûm Aleyh & Şartları" },
+      { id: "t2", name: "2. Ehliyet: Vücûb ve Edâ Ehliyeti (§ 217–218)", short: "Vücûb ve Edâ Ehliyeti" },
+      { id: "t3", name: "3. İnsanın 4 Hayat Devresinde Ehliyet (§ 219–220)", short: "4 Hayat Devresi" },
+      { id: "t4", name: "4. Semâvî Ehliyet Ârızaları (§ 221–224)", short: "Semâvî Ârızalar" },
+      { id: "t5", name: "5. Mükteseb Ehliyet Ârızaları (§ 225–228)", short: "Mükteseb Ârızalar" }
+    ];
+
+    // 21 Soru: 3 Kısa Başlık x (2 Test + 1 Klasik) + 3 Uzun Başlık x (3 Test + 2 Klasik)
+    // Düzeltme: Başlıklarımız 2 kısa (t1, t2 -> 3'er soru: 2 test + 1 klasik) ve 3 uzun (t3, t4, t5 -> 5'er soru: 3 test + 2 klasik)
+    // Toplam = 3 + 3 + 5 + 5 + 5 = 21 soru (13 Test + 8 Klasik)
+    const QUESTIONS = [
+      // === T1: el-Mahkûm Aleyh ve Teklîfin Şartları (§ 215–216) - 2 Test + 1 Klasik ===
+      {
+        id: 1, topic: "t1", type: "mc",
+        text: "Usûl-i fıkıhta 'el-Mahkûm Aleyh' kavramı ve mükellefiyetin temel şartları hakkında aşağıdakilerden hangisi DOĞRUDUR?",
+        options: [
+          "A) el-Mahkûm Aleyh, şer'î hükmün kendisine yöneltildiği konuyu (fiili) ifade eder.",
+          "B) Kişinin mükellef olabilmesi için teklif hitabını anlayabilecek akıl ve kudrete (ehliyete) sahip olması şarttır.",
+          "C) Akıl hastası ve gayr-i mümeyyiz çocuk, teklif hitabını anlamasa da bizzat namaz ve oruçla mükelleftir.",
+          "D) Zekât ve itlâf tazminatı gibi malî borçlar, edâ ehliyeti olmayan çocukların mallarından hiçbir şekilde tahsil edilmez."
+        ],
+        correctIndex: 1,
+        bookAnswer: "el-Mahkûm Aleyh, Şâri'in hükmünün kendisine taalluk ettiği şahıs (mükellef) demektir. Teklîfin sahih olması için kişinin hitabı anlayabilecek akıl gücüne ve istenen fiili yapabilecek ehliyete sahip olması gerekir. Deli ve gayr-i mümeyyiz çocuk hitabı anlayamadığından ibadetle mükellef değildir; ancak başkasına verdiği zararın tazmini ve nafaka gibi malî yükümlülükler vücûb ehliyeti sebebiyle velîsi aracılığıyla malından ödenir.",
+        ref: "Usûlü'l-Fıkh, § 215–216"
+      },
+      {
+        id: 2, topic: "t1", type: "mc",
+        text: "Gayr-i mümeyyiz çocuğun ve akıl hastasının malî yükümlülükleri (zekât, öşür, nafaka ve tazminat) konusunda Hanefîlerin yaklaşımı aşağıdakilerden hangisidir?",
+        options: [
+          "A) Hanefîlere göre çocuğun ve delinin malında hem zekât hem de öşür kesinlikle farzdır.",
+          "B) Hanefîlere göre çocuğun malından sadece itlâf (zarar) tazminatı ödenir, öşür ve nafaka ödenmez.",
+          "C) Hanefîlere göre ibadet yönü ağır basan zekâtta akıl ve bülûğ şart olduğu için çocuk ve delinin malında zekât farz değildir; ancak öşür, nafaka ve zarar tazminatı gerekir.",
+          "D) Cumhura göre çocuk ve delinin malında ne zekât ne de zarar tazminatı söz konusudur."
+        ],
+        correctIndex: 2,
+        bookAnswer: "Hanefîler zekâtı namaz ve oruç gibi bedenî/ibadet yönü ağır basan bir mükellefiyet saydığı için akıl ve bülûğ şartı arar; bu yüzden çocuk ve delinin malına zekât gerekmez (Cumhur ise fakirin hakkı yönüyle zekâtı da gerekli görür). Buna karşılık toprak mahsullerinde öşür, yakınların nafakası ve itlâf tazminatı kul hakkı/malî mükellefiyet olarak velîsi tarafından ödenir.",
+        ref: "Usûlü'l-Fıkh, § 216"
+      },
+      {
+        id: 3, topic: "t1", type: "klasik",
+        text: "Klasik Soru: 'el-Mahkûm Aleyh' ne demektir ve bir kimsenin şer'an mükellef sayılabilmesi için gereken iki temel şart nelerdir? Akıl hastası ile çocuğun malî sorumluluğu nasıl açıklanır?",
+        rubric: [
+          { label: "Hükmün muhatabı / mükellef", keys: ["muhatap", "muhatabı", "mükellef", "şahıs", "kişi", "taalluk"] },
+          { label: "Hitabı anlama (akıl / kudret)", keys: ["anlama", "anlayabil", "akıl", "idrak", "kudret", "temyiz"] },
+          { label: "Ehliyet şartı", keys: ["ehliyet", "ehil"] },
+          { label: "Malî hakların velîce ödenmesi", keys: ["mal", "velî", "veli", "tazmin", "nafaka", "zekât", "zekat"] }
+        ],
+        bookAnswer: "el-Mahkûm Aleyh, şer'î hükmün kendisine yöneltildiği şahıs (mükellef) demektir. Bir kişinin mükellef sayılması için iki temel şart vardır: (1) Şâri'in hitabını anlayabilecek akıl ve idrak gücüne sahip olması, (2) Ehliyet sahibi olması. Akıl hastası ve gayr-i mümeyyiz çocuk hitabı anlayamadığı için ibadetlerle mükellef değildir; ancak zimmetleri (vücûb ehliyeti) bulunduğundan itlâf ettikleri malların tazmini, nafaka ve (Cumhura göre) zekât gibi malî borçları velîleri aracılığıyla mallarından ödenir.",
+        ref: "Usûlü'l-Fıkh, § 215–216"
+      },
+
+      // === T2: Ehliyet: Vücûb ve Edâ Ehliyeti (§ 217–218) - 2 Test + 1 Klasik ===
+      {
+        id: 4, topic: "t2", type: "mc",
+        text: "Vücûb ehliyeti ile Edâ ehliyeti arasındaki temel esas (dayanak) farkı aşağıdakilerden hangisidir?",
+        options: [
+          "A) Vücûb ehliyetinin esası akıl ve bülûğ, Edâ ehliyetinin esası ise zimmettir.",
+          "B) Vücûb ehliyetinin esası insanî hayat ve zimmet, Edâ ehliyetinin esası ise akıl ve temyizdir.",
+          "C) Her iki ehliyetin de tek esası bülûğ çağına ermiş olmaktır.",
+          "D) Vücûb ehliyeti sadece sözlü akitlerde, Edâ ehliyeti ise sadece miras haklarında geçerlidir."
+        ],
+        correctIndex: 1,
+        bookAnswer: "Vücûb ehliyeti kişinin haklara ve borçlara ehil olmasıdır; esası 'zimmet' (insan olarak yaratılmış olmanın verdiği hükmî sıfat) olup doğumdan ölüme kadar devam eder. Edâ ehliyeti ise kişinin dinen muteber söz ve fiilleri bizzat yapabilme ehliyetidir; esası 'akıl ve temyiz'dir.",
+        ref: "Usûlü'l-Fıkh, § 217–218"
+      },
+      {
+        id: 5, topic: "t2", type: "mc",
+        text: "Eksik (Nâkıs) Edâ Ehliyeti ile Tam (Kâmil) Edâ Ehliyeti hakkında aşağıdakilerden hangisi YANLIŞTIR?",
+        options: [
+          "A) Eksik edâ ehliyeti, henüz bülûğa ermemiş fakat temyiz gücüne ulaşmış mümeyyiz çocukta (ve bunakta) bulunur.",
+          "B) Tam edâ ehliyeti, akıl ve bülûğ şartlarının bir arada bulunmasıyla gerçekleşir.",
+          "C) Eksik edâ ehliyeti bulunan kişi, sadece kendi lehine olan (hibe kabulü gibi) tasarrufları velî izni olmadan yapabilir.",
+          "D) Vücûb ehliyetinin eksik olması mümkün değildir; çünkü cenînin hiçbir vücûb ehliyeti yoktur."
+        ],
+        correctIndex: 3,
+        bookAnswer: "D seçeneği yanlıştır. Cenîn döneminde lehine olan hakları (miras, vasiyet, vakıf) kazanabilmesi fakat aleyhine borç doğmaması sebebiyle 'eksik (nâkıs) vücûb ehliyeti' vardır; doğumla birlikte 'tam vücûb ehliyeti'ne dönüşür.",
+        ref: "Usûlü'l-Fıkh, § 217–219"
+      },
+      {
+        id: 6, topic: "t2", type: "klasik",
+        text: "Klasik Soru: 'Vücûb Ehliyeti' ile 'Edâ Ehliyeti'ni tanımlayarak her ikisinin dayandığı temel esası (ilkeyi) ve aralarındaki farkı kısaca açıklayınız.",
+        rubric: [
+          { label: "Vücûb ehliyeti (hak ve borç)", keys: ["vücûb", "vücub", "hak", "borç", "leh", "aleyh"] },
+          { label: "Zimmet esası", keys: ["zimmet", "insan", "hayat"] },
+          { label: "Edâ ehliyeti (söz ve fiil)", keys: ["edâ", "eda", "fiil", "tasarruf", "söz"] },
+          { label: "Akıl ve temyiz esası", keys: ["akıl", "temyiz", "bülûğ", "bulug"] }
+        ],
+        bookAnswer: "Vücûb ehliyeti, kişinin lehine hakların sabit olmasına ve aleyhine borçların terettüp etmesine elverişli olmasıdır; dayandığı temel esas 'zimmet'tir. Edâ ehliyeti ise kişinin şer'an muteber sayılacak şekilde fiil ve sözler sadır edebilme (ibadet ve akit yapabilme) ehliyetidir; dayandığı temel esas 'akıl ve temyiz'dir. Bu sebeple akıl hastasının vücûb ehliyeti tam olduğu halde edâ ehliyeti yoktur.",
+        ref: "Usûlü'l-Fıkh, § 217–218"
+      },
+
+      // === T3: İnsanın 4 Hayat Devresi (§ 219–220) - 3 Test + 2 Klasik ===
+      {
+        id: 7, topic: "t3", type: "mc",
+        text: "Anne karnındaki cenînin ehliyet durumu ve sahip olduğu haklar hakkında aşağıdakilerden hangisi DOĞRUDUR?",
+        options: [
+          "A) Cenînin tam vücûb ehliyeti vardır; bu yüzden velîsi onun adına borçlanabilir.",
+          "B) Cenînin eksik vücûb ehliyeti vardır; yalnız nesep, miras, vasiyet ve vakıftan pay alma gibi başkası tarafından rızasına bağlı olmayan lehine haklar sabit olur.",
+          "C) Cenînin eksik edâ ehliyeti vardır; lehine olan hibeyi bizzat kabul edebilir.",
+          "D) Cenîn sağ doğmasa bile kendisine ayrılan miras payı kesin olarak onun mülkiyetine geçer."
+        ],
+        correctIndex: 1,
+        bookAnswer: "Cenîn devresinde edâ ehliyeti hiç yoktur; yalnız 'eksik vücûb ehliyeti' vardır. Bu sayede kabulüne ihtiyaç duymayan (nesep, miras, vasiyet, vakıf geliri gibi) lehine haklar cenîn için sabit olur; fakat velîsi onun adına mal satın alıp zimmetini borçlandıramaz. Bu hakların kesinleşmesi sağ olarak doğmasına bağlıdır.",
+        ref: "Usûlü'l-Fıkh, § 219"
+      },
+      {
+        id: 8, topic: "t3", type: "mc",
+        text: "Mümeyyiz küçük (temyiz çağı ile bülûğ arasındaki çocuk) tarafından yapılan aşağıdaki tasarruflardan hangisinin hükmü YANLIŞ verilmiştir?",
+        options: [
+          "A) Kendisine yapılan bir hibeyi veya sadakayı kabul etmesi -> Sırf menfaatine olduğu için velî izni olmadan geçerlidir.",
+          "B) Kendi malından başkasına hibe etmesi, vakfetmesi veya karısını boşaması -> Sırf zararına olduğu için velî izin verse bile bâtıldır.",
+          "C) Alım-satım veya kira akdi yapması -> Kâr ve zarar ihtimali taşıdığı için velînin veya vasînin icazetine bağlı (mevkûf) olarak geçerlidir.",
+          "D) Kendi malını yarı fiyatına satması -> Kâr-zarar akdi olduğu için velînin izni olmasa da doğrudan geçerli olur."
+        ],
+        correctIndex: 3,
+        bookAnswer: "D seçeneği yanlıştır. Mümeyyiz çocuğun alım-satım ve kira gibi kâr-zarar ihtimalli tasarrufları kendi başına kesinlik kazanmaz; velî veya vasînin icazetine bağlıdır (mevkûftur). Velî çocuğun zararına olan bir satıma icazet veremez.",
+        ref: "Usûlü'l-Fıkh, § 219"
+      },
+      {
+        id: 9, topic: "t3", type: "mc",
+        text: "Bülûğ yaşı ve rüşd hakkında Hanefî mezhebi ile Cumhurun görüşü aşağıdakilerden hangisinde doğru verilmiştir?",
+        options: [
+          "A) Bülûğ alametleri görülmese bile Ebû Hanîfe'ye göre erkek 18, kız 17 yaşında; İmâmeyn ve Cumhura göre ise her ikisi de 15 yaşında bâliğ sayılır.",
+          "B) Ebû Hanîfe'ye göre hem erkek hem kız 15 yaşında, İmâmeyn'e göre 21 yaşında bâliğ sayılır.",
+          "C) Çocuk bâliğ olduğu anda rüşd şartı aranmaksızın bütün malı kendisine mutlaka teslim edilir.",
+          "D) Gayr-i mümeyyiz çocuğun yaptığı sırf menfaatine olan hibe kabulü velî izni olmadan da geçerlidir."
+        ],
+        correctIndex: 0,
+        bookAnswer: "Tabii bülûğ alametleri (ihtilâm/hayız) ortaya çıkmazsa yaş sınırında Ebû Hanîfe erkek için 18, kız için 17 yaşını esas alırken; Ebû Yûsuf, İmam Muhammed ve Cumhur erkek ve kız için 15 yaşını kabul etmiştir. Ayrıca [Nisâ: 6] gereğince malın teslimi için rüşd (malını koruma bilinci) de aranır. Gayr-i mümeyyiz çocuğun ise hiçbir sözlü tasarrufu geçerli değildir.",
+        ref: "Usûlü'l-Fıkh, § 219–220"
+      },
+      {
+        id: 10, topic: "t3", type: "klasik",
+        text: "Klasik Soru: Mümeyyiz küçük (temyiz yaşından bülûğa kadar olan çocuk) hangi ehliyetlere sahiptir ve yaptığı hukukî tasarruflar sonuçları bakımından hangi üç gruba ayrılır? Birer örnek vererek açıklayınız.",
+        rubric: [
+          { label: "Tam vücûb ve eksik edâ ehliyeti", keys: ["tam vücûb", "vücûb", "eksik edâ", "nâkıs edâ", "nakıs eda"] },
+          { label: "Sırf menfaat (hibe kabulü - geçerli)", keys: ["menfaat", "yarar", "hibe kabul", "sadaka", "geçerli"] },
+          { label: "Sırf zarar (hibe/talâk - bâtıl)", keys: ["zarar", "bâtıl", "batıl", "boşama", "vakıf", "bağış"] },
+          { label: "Kâr-zarar ihtimalli (satım - mevkûf/icazet)", keys: ["ihtimal", "mevkûf", "mevkuf", "icazet", "satım", "kira", "velî"] }
+        ],
+        bookAnswer: "Mümeyyiz küçük tam vücûb ehliyetine ve eksik edâ ehliyetine sahiptir. Hukukî tasarrufları üç gruba ayrılır: (1) Sırf menfaatine olanlar (hibe veya vasiyeti kabul etmek): Velînin izni olmaksızın geçerlidir. (2) Sırf zararına olanlar (malını hibe etmek, vakfetmek, boşamak, kefil olmak): Velî izin verse dahi bâtıldır. (3) Kâr ve zarar ihtimali taşıyanlar (alım-satım, kira, şirket): Velînin veya vasînin icazetine bağlı (mevkûf) olarak kurulur; icazet verilirse geçerli, reddedilirse bâtıl olur.",
+        ref: "Usûlü'l-Fıkh, § 219"
+      },
+      {
+        id: 11, topic: "t3", type: "klasik",
+        text: "Klasik Soru: Gayr-i mümeyyiz küçük (doğumdan 7 yaşına kadar olan çocuk) hangi ehliyetlere sahiptir? Yaptığı sözlü tasarrufların ve başkasına verdiği malî zararların hükmü nedir?",
+        rubric: [
+          { label: "Tam vücûb ehliyeti", keys: ["tam vücûb", "vücûb", "vücub"] },
+          { label: "Edâ ehliyetinin bulunmaması", keys: ["edâ ehliyeti yok", "edâsı yok", "eda yok", "ehliyetsiz", "yoktur"] },
+          { label: "Sözlü tasarrufların bâtıl olması", keys: ["sözlü", "bâtıl", "batıl", "geçersiz", "akit"] },
+          { label: "Malî zararların tazmini (velî/malından)", keys: ["zarar", "tazmin", "itlâf", "itlaf", "malından"] }
+        ],
+        bookAnswer: "Gayr-i mümeyyiz küçük tam vücûb ehliyetine sahip olmakla birlikte edâ ehliyetinden tamamen yoksundur. Temyiz gücü bulunmadığı için sırf menfaatine olsa dahi yaptığı bütün sözlü tasarruflar (hibe kabulü, satım, ikrar vb.) bâtıldır; bunları onun adına ancak velîsi yapar. Ancak fiilen başkasına verdiği malî zararlar (itlâf) ve nafaka gibi borçlar vücûb ehliyeti gereği kendi malından tazmin edilir.",
+        ref: "Usûlü'l-Fıkh, § 219"
+      },
+
+      // === T4: Semâvî Ehliyet Ârızaları (§ 221–224) - 3 Test + 2 Klasik ===
+      {
+        id: 12, topic: "t4", type: "mc",
+        text: "Semâvî ehliyet ârızalarından 'Akıl Hastalığı (Cünûn)' ve 'Bunama (Ateh)' hakkında aşağıdakilerden hangisi DOĞRUDUR?",
+        options: [
+          "A) Mutbık (sürekli) akıl hastası, mümeyyiz küçük hükmündedir; sırf menfaatine olan hibeyi bizzat kabul edebilir.",
+          "B) Gayr-i mutbık (ara sıra ayılan) akıl hastası, ayıldığı (ifâkat) vakitlerde de ehliyetsiz sayılır.",
+          "C) Bunak (ma'tûh) kimse, idraki zayıf ve sözü karışık olduğu için Hanefîlerce mümeyyiz küçük hükmünde kabul edilir; eksik edâ ehliyetine sahiptir.",
+          "D) Akıl hastası başkasının malını telef ederse vücûb ehliyeti olmadığı için malından tazminat ödenmez."
+        ],
+        correctIndex: 2,
+        bookAnswer: "C seçeneği doğrudur. Bunak (ma'tûh) kimsenin durumu mümeyyiz çocuğun durumuna benzer (eksik edâ ehliyeti): sırf yararına tasarrufları geçerli, zararına olanlar bâtıl, kâr-zararlılar velî icazetine bağlıdır. Sürekli deli ise gayr-i mümeyyiz çocuk gibidir; ayılan deli ayıldığı anda tam ehliyetlidir; delinin telef ettiği mal ise kendi malından tazmin edilir.",
+        ref: "Usûlü'l-Fıkh, § 221–222"
+      },
+      {
+        id: 13, topic: "t4", type: "mc",
+        text: "Uyku (Nevm) ve Baygınlık (İğmâ) hâli hakkında aşağıdaki hükümlerden hangisi YANLIŞTIR?",
+        options: [
+          "A) Uyku ve baygınlık vücûb ehliyetini ortadan kaldırmaz; uyuyan veya baygın kimse lehine miras hakları doğmaya devam eder.",
+          "B) Uyuyan veya baygın kimsenin o esnada söylediği talâk, alım-satım veya ikrar sözleri geçersizdir.",
+          "C) Uyku halinde namaz vakti geçerse uyanınca namazı kazâ etmek gerekir.",
+          "D) Hanefîlere göre baygınlık beş vakit namaz süresini aşsa bile kişi ayıldığında geçmiş bütün namazları mutlaka kazâ etmelidir."
+        ],
+        correctIndex: 3,
+        bookAnswer: "D seçeneği yanlıştır. Hanefîlere göre baygınlık beş vakit namaz süresini aşarsa (altıncı vakte girerse) meşakkati önlemek için namaz kazâsı düşer (yalnız oruç gibi senede bir gelen ibadetler kazâ edilir).",
+        ref: "Usûlü'l-Fıkh, § 223"
+      },
+      {
+        id: 14, topic: "t4", type: "mc",
+        text: "Ölüm hastalığı (Maraz-ı Mevt) hâlinde bulunan bir hastanın hukukî tasarrufları hakkında aşağıdakilerden hangisi DOĞRUDUR?",
+        options: [
+          "A) Ölüm hastalığı akıl ve edâ ehliyetini tamamen ortadan kaldırdığı için hastanın bütün satım akitleri bâtıldır.",
+          "B) Ölüm hastasının yabancıya yaptığı teberru (bağış ve vasiyetler) terekenin üçte biri (1/3) ile sınırlandırılır; fazlası mirasçıların icazetine bağlıdır.",
+          "C) Ölüm hastası mirasçılarından birine bütün malını hibe edebilir; diğer mirasçıların buna itiraz hakkı yoktur.",
+          "D) Ölüm hastalığı mükteseb (insan iradesiyle kazanılan) ehliyet ârızalarından biridir."
+        ],
+        correctIndex: 1,
+        bookAnswer: "Ölüm hastalığı semâvî bir ârızadır; kişinin aklını ve edâ ehliyetini kaldırmaz, ancak ölüm sebebiyle mirasçıların ve alacaklıların hakkı malına taalluk ettiği için teberruları (bağış/vasiyet/muhâbât) terekenin 1/3'ü ile sınırlandırılır; mirasçıya yapılan teberru ise diğer mirasçıların icazetine bağlıdır.",
+        ref: "Usûlü'l-Fıkh, § 224"
+      },
+      {
+        id: 15, topic: "t4", type: "klasik",
+        text: "Klasik Soru: 'Ölüm Hastalığı (Maraz-ı Mevt)' ehliyet bakımından ne tür bir ârızadır ve hastanın yaptığı ivazlı (satım vb.) ve teberru (bağış/vasiyet) tasarruflarını nasıl sınırlar?",
+        rubric: [
+          { label: "Semâvî ârıza olması", keys: ["semâvî", "semavi"] },
+          { label: "Akıl ve edâ ehliyetini kaldırmaması", keys: ["kaldırmaz", "bozmaz", "ehliyet tam", "akıl yerinde", "devam"] },
+          { label: "Alacaklı / mirasçı hakkı taalluku", keys: ["alacaklı", "mirasçı", "hak"] },
+          { label: "Teberruların 1/3 (üçte bir) sınırı", keys: ["üçte bir", "1/3", "sülüs", "teberru", "vasiyet", "bağış"] }
+        ],
+        bookAnswer: "Ölüm hastalığı semâvî bir ehliyet ârızasıdır. Kişinin aklını ve edâ ehliyetini ortadan kaldırmaz; bu yüzden hastanın gerçek değerindeki ivazlı tasarrufları (alım-satım, kira) geçerlidir. Ancak ölüm hastalığıyla birlikte malına alacaklıların ve mirasçıların hakkı taalluk ettiğinden, yabancıya yaptığı teberrular (bağış, vasiyet, değerinin altında satım) terekenin üçte biri (1/3) ile sınırlandırılır; mirasçılardan birine yapılan teberru ise diğer mirasçıların icazetine bağlı kılınır.",
+        ref: "Usûlü'l-Fıkh, § 224"
+      },
+      {
+        id: 16, topic: "t4", type: "klasik",
+        text: "Klasik Soru: 'Bunama (Ateh)' ile 'Sürekli Akıl Hastalığı (Cünûn-ı Mutbık)' arasındaki ehliyet farkını ve bunların hukukî tasarruflara etkisini karşılaştırarak açıklayınız.",
+        rubric: [
+          { label: "Sürekli deli: gayr-i mümeyyiz çocuk hükmünde", keys: ["gayr-i mümeyyiz", "edâ ehliyeti yok", "tasarrufları bâtıl", "batıl"] },
+          { label: "Bunak: mümeyyiz küçük hükmünde (eksik edâ)", keys: ["mümeyyiz", "eksik edâ", "nâkıs", "nakıs"] },
+          { label: "Bunağın sırf yararına tasarrufları geçerli", keys: ["yarar", "menfaat", "geçerli"] },
+          { label: "Bunağın kâr-zararlı tasarrufları mevkûf", keys: ["mevkûf", "mevkuf", "icazet", "zarar", "velî"] }
+        ],
+        bookAnswer: "Sürekli akıl hastası (mecnûn-ı mutbık) gayr-i mümeyyiz çocuk hükmündedir; edâ ehliyeti hiç yoktur ve yaptığı bütün sözlü tasarruflar (sırf menfaatine olanlar bile) bâtıldır. Buna karşılık bunak (ma'tûh) mümeyyiz küçük hükmünde olup eksik edâ ehliyetine sahiptir; sırf menfaatine olan tasarrufları geçerli, sırf zararına olanlar bâtıl, kâr ve zarar ihtimali taşıyan tasarrufları ise velî veya vasîsinin icazetine bağlı (mevkûf) olarak geçerlidir.",
+        ref: "Usûlü'l-Fıkh, § 221–222"
+      },
+
+      // === T5: Mükteseb Ehliyet Ârızaları (§ 225–228) - 3 Test + 2 Klasik ===
+      {
+        id: 17, topic: "t5", type: "mc",
+        text: "Haram yolla (kendi iradesiyle içki içerek) sarhoş olan kimsenin ehliyet durumu ve boşama/akit tasarrufları hakkında aşağıdakilerden hangisi DOĞRUDUR?",
+        options: [
+          "A) Mübah yolla (ilaç veya ikrah) sarhoş olan ile haram yolla sarhoş olanın bütün tasarrufları ittifakla geçerlidir.",
+          "B) Haram yolla sarhoş olan kimsenin işlediği suçlardan cezâî ve malî sorumluluğu tamdır; Hanefîler ve Cumhura göre zecr (ceza) olarak talâkı ve akitleri geçerli sayılır.",
+          "C) Haram yolla sarhoş olan kimse ne cezâî ne de malî bakımdan hiçbir sorumluluk taşımaz.",
+          "D) Kerhî, Tahâvî ve İbn Hazm'a göre haram yolla sarhoş olanın talâkı mutlaka geçerlidir."
+        ],
+        correctIndex: 1,
+        bookAnswer: "Mübah yolla (tedavi, zaruret, ikrah) sarhoş olan kişi baygın/deli hükmünde olup sözleri geçersizdir. Kendi iradesiyle haram yolla sarhoş olanın ise cezâî ve malî sorumluluğu tamdır; Hanefîlerin çoğunluğu ve Cumhur kötülükten caydırmak (zecr) amacıyla onun talâkını ve akitlerini geçerli saymıştır (Kerhî, Tahâvî ve İbn Hazm ise akıl olmadığı için geçersiz sayar).",
+        ref: "Usûlü'l-Fıkh, § 225"
+      },
+      {
+        id: 18, topic: "t5", type: "mc",
+        text: "'Sefeh ve Hacr' (malını akıl ve şeriata aykırı saçıp savurma sebebiyle kısıtlama) konusunda Ebû Hanîfe ile İmâmeyn ve Cumhur arasındaki ihtilaf aşağıdakilerden hangisidir?",
+        options: [
+          "A) Ebû Hanîfe'ye göre sefih kimse ömür boyu hacredilir ve hiçbir malı kendisine teslim edilmez.",
+          "B) İmâmeyn ve Cumhura göre sefihe hacr konulamaz; çünkü hür ve âkil insanın ehliyeti kısıtlanamaz.",
+          "C) Ebû Hanîfe'ye göre hür ve âkil-bâliğ insana sefeh sebebiyle hacr konulamaz (en fazla 25 yaşına kadar malı bekletilir); İmâmeyn ve Cumhura göre ise hâkim kararıyla hacredilip malî tasarruflarda mümeyyiz küçük hükmüne geçer.",
+          "D) İmâmeyn'e göre hacredilen sefihin yaptığı nikâh ve boşama tasarrufları da bâtıldır."
+        ],
+        correctIndex: 2,
+        bookAnswer: "Ebû Hanîfe, insanın hürriyet ve ehliyetini koruyarak sefeh sebebiyle hacr konulmayacağını, sadece 25 yaşına kadar malın tesliminin geciktirilebileceğini savunur. Ebû Yûsuf, Muhammed ve Cumhur ise malı korumak amacıyla hâkimin sefihi hacredebileceğini kabul eder; ancak hacr yalnızca malî tasarruflara etki eder, nikâh ve talâk gibi şahsî tasarrufları geçerlidir.",
+        ref: "Usûlü'l-Fıkh, § 226"
+      },
+      {
+        id: 19, topic: "t5", type: "mc",
+        text: "İkrah (zorlama) çeşitleri ve Hanefîler ile Cumhurun ikrah altındaki tasarruflara bakışı hakkında aşağıdakilerden hangisi YANLIŞTIR?",
+        options: [
+          "A) Mülcî (tam) ikrah ölüm veya uzuv kesme tehdidi olup rızayı da ihtiyarı da bozar; gayr-i mülcî (eksik) ikrah (hapis/dövme) ise yalnız rızayı ortadan kaldırır.",
+          "B) Hanefîlere göre ikrah altında yapılan satım ve kira gibi fesih kabul eden malî akitler fâsid olur.",
+          "C) Hanefîlere göre ikrah altında yapılan nikâh ve talâk gibi fesih kabul etmeyen tasarruflar geçerlidir; Cumhur ise bunları da geçersiz sayar.",
+          "D) Mülcî (ölüm) ikrahı altında bulunan kimsenin kendi canını kurtarmak için başka bir masum müslümanı öldürmesi ruhsat olarak caizdir."
+        ],
+        correctIndex: 3,
+        bookAnswer: "D seçeneği yanlıştır. Mülcî ikrah altında küfür kelimesi söylemek veya başkasının malını telef etmek (tazmin şartıyla) ruhsat olsa da, başka bir masum insanı öldürmek hiçbir şekilde caiz değildir; iki can eşittir ve kişi kendi canını kurtarmak için başkasının canına kıyamaz.",
+        ref: "Usûlü'l-Fıkh, § 228"
+      },
+      {
+        id: 20, topic: "t5", type: "klasik",
+        text: "Klasik Soru: 'Hata ve Unutma (Nisyân)' hâli kişinin ehliyetini ortadan kaldırır mı? 'Ümmetimden hata ve unutma kaldırıldı' hadisi Allah hakları (ibadet) ile kul hakları (malî tazminat) açısından nasıl anlaşılmalıdır?",
+        rubric: [
+          { label: "Ehliyeti kaldırmaması", keys: ["kaldırmaz", "bozmaz", "ehliyet tam", "devam"] },
+          { label: "Uhrevî günahın (Allah hakkı) düşmesi", keys: ["günah", "uhrevî", "uhrevi", "sorumluluk düş", "ibadet", "oruç"] },
+          { label: "Kul haklarında tazminatın devam etmesi", keys: ["kul hakkı", "tazmin", "öde", "malî", "mali", "telef"] },
+          { label: "Unutarak yeme-içme örneği", keys: ["oruç", "unut", "namaz"] }
+        ],
+        bookAnswer: "Hata ve unutma, kişinin vücûb ve edâ ehliyetini ortadan kaldırmaz; çünkü kişi akıl ve idrakini kaybetmiş değildir. 'Ümmetimden hata ve unutma kaldırıldı' hadisi gereğince uhrevî günah (Allah hakkı yönünden muaheze) düşer; bu yüzden unutarak yiyip içen kimsenin orucu bozulmaz (Hanefî ve Şâfiîlere göre). Ancak kul hakları (insanların mallarına veya canlarına verilen zararlar) hata veya unutma sebebiyle düşmez; malî tazminat ve diyet sorumluluğu aynen devam eder.",
+        ref: "Usûlü'l-Fıkh, § 227"
+      },
+      {
+        id: 21, topic: "t5", type: "klasik",
+        text: "Klasik Soru: 'Mülcî İkrah' ile 'Gayr-i Mülcî İkrah' arasındaki farkı belirtiniz ve ikrah altında yapılan malî akitler (satım/kira) ile şahsî tasarrufların (talâk/nikâh) hükmünü Hanefî ve Cumhur görüşleriyle açıklayınız.",
+        rubric: [
+          { label: "Mülcî ikrah (ölüm/uzuv, rıza+ihtiyar)", keys: ["mülcî", "ölüm", "uzuv", "ihtiyar", "rıza"] },
+          { label: "Gayr-i mülcî (hapis/dövme, yalnız rıza)", keys: ["gayr-i mülcî", "hapis", "dövme", "rıza"] },
+          { label: "Hanefîlerde malî akitlerin fâsid olması", keys: ["fâsid", "fasid", "satım", "kira", "malî"] },
+          { label: "Talâk/nikâhta Hanefî (geçerli) vs Cumhur (geçersiz)", keys: ["talâk", "talak", "boşama", "nikâh", "cumhur", "geçersiz", "geçerli"] }
+        ],
+        bookAnswer: "Mülcî (tam) ikrah, cana veya uzva yönelik ciddi tehdit olup hem rızayı hem de ihtiyarı (seçim hürriyetini) bozar. Gayr-i mülcî (eksik) ikrah ise hapis veya hafif dövme gibi tehdittir; ihtiyarı bozmasa da rızayı ortadan kaldırır. Hanefîlere göre ikrah altında yapılan ve fesih kabul eden malî akitler (satım, kira) rıza yokluğu sebebiyle fâsiddir; ancak talâk, nikâh ve köle azadı gibi şer'an rıza aramayıp ihtiyar üzerine kurulan ve fesih kabul etmeyen tasarruflar geçerlidir. Cumhur ise her iki türde de rıza olmadığı için ikrah altındaki talâk ve nikâhı geçersiz (bâtıl) sayar.",
+        ref: "Usûlü'l-Fıkh, § 228"
+      }
+    ];
+
+    // State
+    let activeTopic = "all";
+    let filtered = [...QUESTIONS];
+    let currentIdx = 0;
+    // answers[id] = { type: 'mc'|'klasik', selectedIndex?, userText?, score: 0..100, evaluated: bool, gradedAuto: bool, hits: [], misses: [] }
+    let answers = {};
+
+    const stTotal = document.getElementById("st-total");
+    const stAnswered = document.getElementById("st-answered");
+    const stMcOk = document.getElementById("st-mc-ok");
+    const stPct = document.getElementById("st-pct");
+    const progressBar = document.getElementById("progress-bar");
+
+    const qStage = document.getElementById("quiz-stage");
+    const reportCard = document.getElementById("report-card");
+    const qTopicBadge = document.getElementById("q-topic-badge");
+    const qTypeBadge = document.getElementById("q-type-badge");
+    const qCounter = document.getElementById("q-counter");
+    const qText = document.getElementById("q-text");
+    const qBody = document.getElementById("q-body");
+    const feedbackBox = document.getElementById("feedback-box");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnReset = document.getElementById("btn-reset");
+
+    function normalizeTr(str) {
+      return (str || "")
+        .toLocaleLowerCase("tr-TR")
+        .replace(/[âà]/g, "a")
+        .replace(/[îì]/g, "i")
+        .replace(/[ûù]/g, "u")
+        .replace(/['’".,;:!?()\-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function evaluateClassicAnswer(q, rawText) {
+      const norm = normalizeTr(rawText);
+      const words = norm.split(" ").filter(w => w.length >= 2);
+      if (!norm || words.length < 2) {
+        return { gradedAuto: false, score: 0, hits: [], misses: q.rubric.map(r => r.label) };
+      }
+
+      const hits = [];
+      const misses = [];
+      q.rubric.forEach(item => {
+        const matched = item.keys.some(k => norm.includes(normalizeTr(k)));
+        if (matched) hits.push(item.label);
+        else misses.push(item.label);
+      });
+
+      // Eğer kullanıcı anlamlı kelimeler yazmış ama sistem hiçbir rubrik anahtarıyla eşleştirememişse:
+      // Kullanıcı isterse "puanlayamıyorsa sorunun kitaptan tam cevabını göstersin" şartı gereği gradedAuto: false döner.
+      if (hits.length === 0) {
+        return { gradedAuto: false, score: 0, hits, misses };
+      }
+
+      const score = Math.round((hits.length / q.rubric.length) * 100);
+      return { gradedAuto: true, score, hits, misses };
+    }
+
+    function applyFilter(topicId) {
+      activeTopic = topicId;
+      filtered = topicId === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.topic === topicId);
+      currentIdx = 0;
+      qStage.style.display = "block";
+      reportCard.classList.remove("visible");
+      renderQuestion();
+      updateGlobalStats();
+    }
+
+    function updateGlobalStats() {
+      const total = QUESTIONS.length;
+      const ansList = Object.values(answers).filter(a => a.evaluated);
+      const answeredCount = ansList.length;
+      const mcOk = ansList.filter(a => a.type === "mc" && a.score === 100).length;
+      const avgPct = answeredCount > 0
+        ? Math.round(ansList.reduce((acc, a) => acc + a.score, 0) / answeredCount)
+        : 0;
+
+      stTotal.textContent = filtered.length;
+      stAnswered.textContent = answeredCount + " / " + total;
+      stMcOk.textContent = mcOk;
+      stPct.textContent = "%" + avgPct;
+      progressBar.style.width = Math.round((answeredCount / total) * 100) + "%";
+    }
+
+    function renderQuestion() {
+      const q = filtered[currentIdx];
+      const topicObj = TOPICS.find(t => t.id === q.topic);
+      const saved = answers[q.id];
+
+      qTopicBadge.textContent = topicObj ? topicObj.short : q.topic;
+      qTypeBadge.textContent = q.type === "mc" ? "Çoktan Seçmeli Test" : "Klasik Açık Uçlu";
+      qTypeBadge.className = "badge " + (q.type === "klasik" ? "badge-klasik" : "");
+      qCounter.textContent = `Soru ${currentIdx + 1} / ${filtered.length}`;
+      qText.textContent = q.text;
+
+      qBody.innerHTML = "";
+      feedbackBox.classList.remove("visible");
+      feedbackBox.innerHTML = "";
+
+      if (q.type === "mc") {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          const splitAt = opt.indexOf(") ");
+          if (splitAt !== -1) {
+            const k = document.createElement("span");
+            k.className = "opt-key";
+            k.textContent = opt.slice(0, splitAt + 1);
+            const v = document.createElement("span");
+            v.textContent = opt.slice(splitAt + 2);
+            btn.appendChild(k);
+            btn.appendChild(v);
+          } else {
+            btn.textContent = opt;
+          }
+
+          if (saved && saved.evaluated) {
+            btn.disabled = true;
+            if (idx === q.correctIndex) btn.classList.add("correct");
+            else if (idx === saved.selectedIndex && saved.score === 0) btn.classList.add("wrong");
+          }
+          btn.addEventListener("click", () => {
+            if (answers[q.id]?.evaluated) return;
+            const ok = idx === q.correctIndex;
+            answers[q.id] = {
+              type: "mc",
+              selectedIndex: idx,
+              score: ok ? 100 : 0,
+              evaluated: true
+            };
+            renderQuestion();
+            updateGlobalStats();
+          });
+          list.appendChild(btn);
+        });
+        qBody.appendChild(list);
+
+        if (saved && saved.evaluated) {
+          showMcFeedback(q, saved.score === 100);
+        }
+      } else {
+        // Klasik soru
+        const wrap = document.createElement("div");
+        wrap.className = "classic-wrap";
+
+        const ta = document.createElement("textarea");
+        ta.className = "classic-textarea";
+        ta.placeholder = "Cevabınızı buraya yazınız... (Örn: temel kavramları, şartları ve mezhep görüşlerini belirtiniz)";
+        ta.value = saved ? (saved.userText || "") : "";
+        wrap.appendChild(ta);
+
+        const act = document.createElement("div");
+        act.className = "classic-actions";
+
+        const evalBtn = document.createElement("button");
+        evalBtn.type = "button";
+        evalBtn.className = "btn btn-primary";
+        evalBtn.textContent = "Doğru Cevabı Göster / Cevabımı Puanla";
+        evalBtn.addEventListener("click", () => {
+          const res = evaluateClassicAnswer(q, ta.value);
+          answers[q.id] = {
+            type: "klasik",
+            userText: ta.value,
+            score: res.score,
+            evaluated: true,
+            gradedAuto: res.gradedAuto,
+            hits: res.hits,
+            misses: res.misses
+          };
+          renderQuestion();
+          updateGlobalStats();
+        });
+        act.appendChild(evalBtn);
+
+        wrap.appendChild(act);
+        qBody.appendChild(wrap);
+
+        if (saved && saved.evaluated) {
+          showClassicFeedback(q, saved);
+        }
+      }
+
+      btnPrev.disabled = currentIdx === 0;
+      btnNext.textContent = currentIdx === filtered.length - 1 ? "Sınavı Bitir ve Rapor Al" : "Sonraki Soru";
+    }
+
+    function showMcFeedback(q, isCorrect) {
+      feedbackBox.classList.add("visible");
+      feedbackBox.innerHTML = `
+        <div class="fb-header">
+          <span class="fb-status ${isCorrect ? "ok" : "no"}">${isCorrect ? "Doğru Cevap! (+100 Puan)" : "Yanlış Cevap (0 Puan)"}</span>
+          <span class="score-pill">${isCorrect ? "100 / 100" : "0 / 100"}</span>
+        </div>
+        <div class="book-answer">
+          <strong>Kitaptaki Tam Cevap ve Açıklama:</strong><br>${q.bookAnswer}
+          <div style="margin-top:6px; font-size:0.8rem; color:var(--text-muted); font-style:italic;">Kaynak: ${q.ref}</div>
+        </div>
+      `;
+    }
+
+    function showClassicFeedback(q, saved) {
+      feedbackBox.classList.add("visible");
+      let statusCls = "no";
+      let statusMsg = "";
+      let pillText = "";
+
+      if (saved.gradedAuto) {
+        statusCls = saved.score >= 75 ? "ok" : (saved.score >= 40 ? "mid" : "no");
+        statusMsg = `Otomatik Değerlendirme Tamamlandı (${saved.hits.length} / ${q.rubric.length} anahtar unsur yakalandı)`;
+        pillText = `${saved.score} / 100 Puan`;
+      } else {
+        statusCls = "mid";
+        statusMsg = "Cevap otomatik puanlanamadı (metin boş veya anahtar kavramlarla eşleşmedi) — Kitaptan tam cevap aşağıdadır:";
+        pillText = saved.manualScore !== undefined ? `Öz Değerlendirme: ${saved.manualScore} / 100` : "Puanlanamadı (0 / 100)";
+      }
+
+      const hitHtml = saved.hits.map(h => `<span class="kw-tag kw-hit">[+] ${h}</span>`).join("");
+      const missHtml = saved.misses.map(m => `<span class="kw-tag kw-miss">[-] Eksik: ${m}</span>`).join("");
+
+      feedbackBox.innerHTML = `
+        <div class="fb-header">
+          <span class="fb-status ${statusCls}">${statusMsg}</span>
+          <span class="score-pill">${pillText}</span>
+        </div>
+        ${saved.gradedAuto ? `<div class="kw-row">${hitHtml}${missHtml}</div>` : ""}
+        <div class="book-answer">
+          <strong>Kitaptaki Tam Cevap (${q.ref}):</strong><br>${q.bookAnswer}
+        </div>
+        <div class="self-eval-bar">
+          <span><strong>Öz Değerlendirme (İsterseniz puanı güncelleyin):</strong></span>
+          <button type="button" class="btn" data-self="100">Tam Bildim (100)</button>
+          <button type="button" class="btn" data-self="50">Kısmen Bildim (50)</button>
+          <button type="button" class="btn" data-self="0">Bilemedim (0)</button>
+        </div>
+      `;
+
+      feedbackBox.querySelectorAll("[data-self]").forEach(b => {
+        b.addEventListener("click", () => {
+          const val = parseInt(b.dataset.self, 10);
+          answers[q.id].score = val;
+          answers[q.id].manualScore = val;
+          answers[q.id].gradedAuto = true;
+          renderQuestion();
+          updateGlobalStats();
+        });
+      });
+    }
+
+    function computeReportData() {
+      const topicRows = TOPICS.map(t => {
+        const qs = QUESTIONS.filter(q => q.topic === t.id);
+        let sumScore = 0;
+        let answered = 0;
+        qs.forEach(q => {
+          if (answers[q.id] && answers[q.id].evaluated) {
+            sumScore += answers[q.id].score;
+            answered++;
+          }
+        });
+        const avg = Math.round(sumScore / qs.length);
+        return {
+          id: t.id,
+          name: t.name,
+          short: t.short,
+          count: qs.length,
+          answered,
+          avg
+        };
+      });
+
+      const totalAvg = Math.round(
+        QUESTIONS.reduce((acc, q) => acc + (answers[q.id]?.evaluated ? answers[q.id].score : 0), 0) / QUESTIONS.length
+      );
+      const deficits = topicRows.filter(r => r.avg < 70);
+      return { topicRows, totalAvg, deficits };
+    }
+
+    function showReportView() {
+      qStage.style.display = "none";
+      reportCard.classList.add("visible");
+
+      const { topicRows, totalAvg, deficits } = computeReportData();
+      const answeredCount = Object.values(answers).filter(a => a.evaluated).length;
+
+      document.getElementById("rep-score").textContent = `%${totalAvg}`;
+      document.getElementById("rep-subtitle").textContent =
+        `Toplam ${QUESTIONS.length} sorudan ${answeredCount} tanesi cevaplandı • Genel Başarı Ortalaması: %${totalAvg}`;
+
+      const tbody = document.getElementById("rep-tbody");
+      tbody.innerHTML = topicRows.map(r => {
+        let stCls = "st-weak";
+        let stTxt = "Eksik (Tekrar Gerekli)";
+        if (r.avg >= 75) { stCls = "st-good"; stTxt = "Yeterli"; }
+        else if (r.avg >= 50) { stCls = "st-mid"; stTxt = "Geliştirilmeli"; }
+        return `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.answered} / ${r.count}</td>
+            <td>%${r.avg}</td>
+            <td>%${r.avg}</td>
+            <td><span class="status-badge ${stCls}">${stTxt}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      const defList = document.getElementById("deficit-list");
+      const defBox = document.getElementById("deficit-box");
+      if (deficits.length === 0) {
+        defBox.style.borderLeftColor = "var(--success)";
+        defBox.querySelector("h3").style.color = "var(--success)";
+        defBox.querySelector("h3").textContent = "Tebrikler! Tüm Alt Başlıklarda Yeterli Başarı Sağlandı";
+        defList.innerHTML = "<li>Tüm konularda %70 ve üzeri başarı elde ettiniz.</li>";
+      } else {
+        defBox.style.borderLeftColor = "var(--danger)";
+        defBox.querySelector("h3").style.color = "var(--danger)";
+        defBox.querySelector("h3").textContent = "Tekrar Edilmesi Gereken Konular ve Eksikler";
+        defList.innerHTML = deficits.map(d => {
+          const weakQs = QUESTIONS.filter(q => q.topic === d.id && (!answers[q.id]?.evaluated || answers[q.id].score < 70));
+          const detail = weakQs.map(wq => `Soru ${wq.id} (${wq.ref})`).join(", ");
+          return `<li><strong>${d.name} (%${d.avg}):</strong> Özellikle şu soruları/paragrafları tekrar ediniz: ${detail}</li>`;
+        }).join("");
+      }
+    }
+
+    function downloadPdfReport() {
+      const studentName = (document.getElementById("student-name").value || "Öğrenci").trim();
+      const { topicRows, totalAvg, deficits } = computeReportData();
+      const dateStr = new Date().toLocaleDateString("tr-TR");
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        window.print();
+        return;
+      }
+
+      // Türkçe karakterleri %100 kusursuz basmak için yüksek çözünürlüklü Canvas'a çizip PDF'e gömüyoruz
+      const canvas = document.createElement("canvas");
+      const W = 1240;
+      const H = 1754; // A4 oranı
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      // Üst Lacivert Başlık
+      ctx.fillStyle = "#1b365d";
+      ctx.fillRect(50, 50, W - 100, 125);
+      ctx.fillStyle = "#c69214";
+      ctx.fillRect(50, 170, W - 100, 6);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px sans-serif";
+      ctx.fillText("USÛL-İ FIKIH SINAV SONUÇ VE EKSİK ANALİZ RAPORU", 80, 102);
+      ctx.font = "19px sans-serif";
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillText("Prof. Dr. Zekiyyüddin Şa'bân (§ 215–228) • el-Mahkûm Aleyh", 80, 138);
+
+      // Öğrenci Bilgisi ve Genel Puan
+      ctx.fillStyle = "#f0f4f8";
+      ctx.fillRect(50, 200, W - 100, 95);
+      ctx.strokeStyle = "#cbd5e0";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(50, 200, W - 100, 95);
+
+      ctx.fillStyle = "#1a202c";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("Öğrenci: " + studentName, 75, 240);
+      ctx.font = "19px sans-serif";
+      ctx.fillStyle = "#4a5568";
+      ctx.fillText("Tarih: " + dateStr + "   |   Toplam Soru: " + QUESTIONS.length, 75, 274);
+
+      ctx.fillStyle = "#1b365d";
+      ctx.font = "bold 36px sans-serif";
+      ctx.fillText("Genel Başarı: %" + totalAvg, W - 390, 258);
+
+      // Alt Başlık Tablosu
+      let y = 340;
+      ctx.fillStyle = "#1b365d";
+      ctx.font = "bold 23px sans-serif";
+      ctx.fillText("1. ALT BAŞLIK BAZLI BAŞARI DAĞILIMI", 50, y);
+      y += 20;
+
+      // Tablo Başlığı
+      ctx.fillStyle = "#1b365d";
+      ctx.fillRect(50, y, W - 100, 48);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText("Alt Başlık", 70, y + 31);
+      ctx.fillText("Cevaplanan", 720, y + 31);
+      ctx.fillText("Başarı", 880, y + 31);
+      ctx.fillText("Değerlendirme", 990, y + 31);
+      y += 48;
+
+      topicRows.forEach((r, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+        ctx.fillRect(50, y, W - 100, 52);
+        ctx.strokeStyle = "#cbd5e0";
+        ctx.strokeRect(50, y, W - 100, 52);
+
+        ctx.fillStyle = "#1a202c";
+        ctx.font = "18px sans-serif";
+        ctx.fillText(r.name, 70, y + 32);
+        ctx.fillText(r.answered + " / " + r.count, 745, y + 32);
+        ctx.fillText("%" + r.avg, 890, y + 32);
+
+        if (r.avg >= 75) { ctx.fillStyle = "#1e7e34"; ctx.fillText("Yeterli", 990, y + 32); }
+        else if (r.avg >= 50) { ctx.fillStyle = "#b7791f"; ctx.fillText("Geliştirilmeli", 990, y + 32); }
+        else { ctx.fillStyle = "#c53030"; ctx.fillText("Eksik (Tekrar)", 990, y + 32); }
+        y += 52;
+      });
+
+      // Eksik Konular Bölümü
+      y += 45;
+      ctx.fillStyle = "#1b365d";
+      ctx.font = "bold 23px sans-serif";
+      ctx.fillText("2. EKSİK KONULAR VE ÇALIŞMA ÖNERİSİ", 50, y);
+      y += 24;
+
+      if (deficits.length === 0) {
+        ctx.fillStyle = "#e6f4ea";
+        ctx.fillRect(50, y, W - 100, 80);
+        ctx.fillStyle = "#1e7e34";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText("Tebrikler! Tüm alt başlıklarda %70 ve üzeri başarı elde ettiniz.", 75, y + 48);
+      } else {
+        deficits.forEach(d => {
+          ctx.fillStyle = "#fff5f5";
+          ctx.fillRect(50, y, W - 100, 92);
+          ctx.fillStyle = "#c53030";
+          ctx.fillRect(50, y, 8, 92);
+          ctx.font = "bold 19px sans-serif";
+          ctx.fillText(d.name + " — Başarı: %" + d.avg, 75, y + 34);
+          ctx.fillStyle = "#4a5568";
+          ctx.font = "17px sans-serif";
+          const weakQs = QUESTIONS.filter(q => q.topic === d.id && (!answers[q.id]?.evaluated || answers[q.id].score < 70));
+          const refs = weakQs.map(wq => "Soru " + wq.id + " (" + wq.ref + ")").join(", ");
+          ctx.fillText("Tekrar edilmesi gerekenler: " + refs.slice(0, 92), 75, y + 66);
+          y += 106;
+        });
+      }
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const imgData = canvas.toDataURL("image/png");
+      pdf.addImage(imgData, "PNG", 0, 0, 210, 297);
+      pdf.save("Mahkumun_Aleyh_Eksik_Analiz_Raporu.pdf");
+    }
+
+    // Event Listeners
+    document.querySelectorAll("#topic-chips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#topic-chips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyFilter(btn.dataset.topic);
+      });
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (currentIdx < filtered.length - 1) { currentIdx++; renderQuestion(); }
+      else { showReportView(); }
+    });
+
+    btnReset.addEventListener("click", () => {
+      answers = {};
+      applyFilter(activeTopic);
+    });
+
+    document.getElementById("btn-finish-now").addEventListener("click", showReportView);
+    document.getElementById("btn-back-quiz").addEventListener("click", () => {
+      reportCard.classList.remove("visible");
+      qStage.style.display = "block";
+      renderQuestion();
+    });
+    document.getElementById("btn-download-pdf").addEventListener("click", downloadPdfReport);
+    document.getElementById("btn-print-fallback").addEventListener("click", () => window.print());
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const root = document.documentElement;
+      const dark = root.getAttribute("data-theme") === "dark";
+      if (dark) {
+        root.removeAttribute("data-theme");
+        document.getElementById("btn-theme").textContent = "Koyu Tema";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        document.getElementById("btn-theme").textContent = "Açık Tema";
+      }
+    });
+
+    applyFilter("all");
+  </script>
+</body>
+</html>
