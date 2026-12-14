@@ -1,0 +1,2034 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usûl-i Fıkıh Sınavı: Âmm Lafız, Çeşitleri, Tahsîs ve Muhassıslar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --primary: #1e3a5f;
+    --primary-light: #2b548a;
+    --primary-soft: #e8f0fa;
+    --accent: #b45309;
+    --accent-soft: #fef3c7;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --warn: #a16207;
+    --warn-bg: #fef9c3;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #162033;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #60a5fa;
+    --primary-light: #93c5fd;
+    --primary-soft: rgba(96, 165, 250, 0.14);
+    --accent: #fbbf24;
+    --accent-soft: rgba(251, 191, 36, 0.14);
+    --success: #4ade80;
+    --success-bg: rgba(74, 222, 128, 0.14);
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.14);
+    --warn: #facc15;
+    --warn-bg: rgba(250, 204, 21, 0.14);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.25s ease, color 0.25s ease;
+    padding-bottom: 64px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #102542 0%, #1e3a5f 60%, #2a4d7d 100%);
+    color: #ffffff;
+    padding: 28px 20px 26px;
+    border-bottom: 4px solid #d97706;
+  }
+
+  .hero-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .hero-title h1 {
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .hero-title p {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .btn-hero {
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.26);
+  }
+
+  .btn-hero:hover {
+    background: rgba(255, 255, 255, 0.23);
+  }
+
+  .btn-hero-accent {
+    background: #d97706;
+    color: #ffffff;
+  }
+
+  .btn-hero-accent:hover {
+    background: #b45309;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .btn-primary {
+    color: #0f172a;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .btn-outline:hover {
+    background: var(--surface-alt);
+    border-color: var(--primary);
+  }
+
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 20px 18px 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .stat-value.success {
+    color: var(--success);
+  }
+
+  .progress-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1e3a5f, #d97706);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .filter-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .filter-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .pill {
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .pill:hover {
+    border-color: var(--primary);
+  }
+
+  .pill.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .pill.type-pill.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease;
+  }
+
+  .q-card.answered-correct {
+    border-left: 5px solid var(--success);
+  }
+
+  .q-card.answered-wrong {
+    border-left: 5px solid var(--danger);
+  }
+
+  .q-card.answered-partial {
+    border-left: 5px solid var(--warn);
+  }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .badge-topic {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .badge-mc {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .badge-classic {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .q-num {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .q-text {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .q-quote {
+    background: var(--surface-alt);
+    border-left: 3px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.93rem;
+    margin-bottom: 14px;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.93rem;
+    line-height: 1.45;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: all 0.16s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    font-weight: 800;
+    color: var(--primary);
+    min-width: 22px;
+  }
+
+  .opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--text);
+  }
+
+  .opt-btn.correct .opt-letter {
+    color: var(--success);
+  }
+
+  .opt-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: var(--text);
+  }
+
+  .opt-btn.wrong .opt-letter {
+    color: var(--danger);
+  }
+
+  .feedback-box {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+
+  .feedback-box.err {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+  }
+
+  .feedback-box.info {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+  }
+
+  .feedback-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .classic-area {
+    width: 100%;
+    min-height: 112px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    resize: vertical;
+    margin-bottom: 10px;
+  }
+
+  .classic-area:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .classic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .concept-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 10px;
+  }
+
+  .concept-tag {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .concept-tag.hit {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .concept-tag.miss {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .self-grade-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .self-grade-row span {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .btn-sm {
+    font-size: 0.78rem;
+    padding: 6px 11px;
+    border-radius: 8px;
+  }
+
+  .btn-sm.selected {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-header h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 18px;
+    font-size: 0.88rem;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .report-table th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+  }
+
+  .status-chip {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .status-chip.good {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .status-chip.weak {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .status-chip.empty {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #102542;
+    color: #ffffff;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 1100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  @media print {
+    .hero-actions,
+    .filter-panel,
+    .classic-actions,
+    .self-grade-row,
+    .modal-backdrop {
+      display: none !important;
+    }
+    body {
+      background: #ffffff;
+      color: #000000;
+    }
+    .q-card {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-title">
+      <h1>Usûl-i Fıkıh Sınavı: Âmm Lafız, Çeşitleri, Tahsîs ve Muhassıslar</h1>
+      <p>Prof. Dr. Zekiyyüddin Şa'bân • İslâm Hukuk İlminin Esasları • 30 Test + 10 Klasik Soru</p>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-hero-accent" id="btnFinishExam" type="button">Sınavı Bitir ve Rapor Al</button>
+      <button class="btn btn-hero" id="btnResetExam" type="button">Sıfırla</button>
+      <button class="btn btn-hero" id="btnToggleTheme" type="button">Koyu Tema</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="stats-grid" aria-label="Sınav İstatistikleri">
+    <div class="stat-card">
+      <div class="stat-label">Toplam Soru</div>
+      <div class="stat-value" id="statTotal">40</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Cevaplanan</div>
+      <div class="stat-value" id="statAnswered">0 / 40</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Test Doğru</div>
+      <div class="stat-value success" id="statMcCorrect">0 / 30</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Genel Başarı</div>
+      <div class="stat-value" id="statOverall">%0</div>
+    </div>
+  </section>
+
+  <section class="progress-wrap">
+    <div class="progress-head">
+      <span id="progressLabel">İlerleme: 0 / 40 soru tamamlandı</span>
+      <span id="progressPct">%0</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <section class="filter-panel">
+    <span class="filter-label">Konu Alt Başlığına Göre Filtrele</span>
+    <div class="pill-row" id="topicFilterRow"></div>
+    <span class="filter-label" style="margin-top: 10px;">Soru Türüne Göre Filtrele</span>
+    <div class="pill-row" id="typeFilterRow">
+      <button class="pill type-pill active" data-type="all" type="button">Tümü (40)</button>
+      <button class="pill type-pill" data-type="mc" type="button">Çoktan Seçmeli Test (30)</button>
+      <button class="pill type-pill" data-type="classic" type="button">Klasik Açık Uçlu (10)</button>
+    </div>
+  </section>
+
+  <section class="question-list" id="questionList"></section>
+
+  <p class="footer-note">
+    Kaynak: Prof. Dr. Zekiyyüddin Şa'bân, İslâm Hukuk İlminin Esasları (Usûlü'l-Fıkh) — Âmm Lafız, Sîgaları, Çeşitleri, Hükmü, Tahsîs ve Muhassıslar.
+  </p>
+</main>
+
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="reportModalTitle">Sınav Sonuç ve Konu Eksikliği Analiz Raporu</h2>
+      <button class="btn btn-outline btn-sm" id="btnCloseModal" type="button">Kapat</button>
+    </div>
+    <div id="reportBody"></div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:16px;">
+      <button class="btn btn-outline" id="btnPrintReport" type="button">Yazdır</button>
+      <button class="btn btn-primary" id="btnDownloadPdf" type="button">PDF Raporu İndir</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+const TOPICS = [
+  { id: 't1', short: '1. Tarif ve Mâhiyet', title: '1. Âmm Lafzın Tarifi, Mâhiyeti ve Hâss\'tan Farkı' },
+  { id: 't2', short: '2. Âmm Sîgaları', title: '2. Âmm Lafzın Sîgaları (Umûm İfade Eden Lafızlar)' },
+  { id: 't3', short: '3. Âmm\'ın Çeşitleri', title: '3. Âmm Lafzın Kullanılış Bakımından Çeşitleri' },
+  { id: 't4', short: '4. Hükmü ve İhtilaflar', title: '4. Âmm\'ın Hükmü (Hanefîler vs. Cumhur) ve Sebebin Husûsîliği' },
+  { id: 't5', short: '5. Tahsîs ve Muhassıslar', title: '5. Tahsîs, Nesh Farkı ve Muhassıslar' }
+];
+
+const QUESTIONS = [
+  // ================= BÖLÜM 1: TARİF VE MÂHİYET (4 MC + 2 KLASİK = 6) =================
+  {
+    id: 1,
+    topic: 't1',
+    type: 'mc',
+    text: 'Usûl-i fıkıhta Âmm lafzın tarifinde yer alan "tek bir vaz\' (konuluş) ile" kaydı, hangi lafız türünü tarifin dışında bırakmak için getirilmiştir?',
+    options: [
+      'Sayı isimlerini (on, yüz, bin gibi hâss lafızları)',
+      'Müşterek lafzı (birden fazla mânâ için ayrı ayrı vaz\' edilen lafzı)',
+      'Olumsuzluk (nefiy) siyâkında gelen nekre lafzı',
+      'İstiğrak bildiren elif-lâm takılı çoğulları'
+    ],
+    answer: 1,
+    explanation: 'Âmm lafız, tek bir vaz\' ile mânâsına elverişli bütün fertleri kapsar. Müşterek lafız (örneğin "ayn" veya "kur\'") ise birden fazla mânâ için ayrı ayrı vaz\' edildiğinden "tek bir vaz\' ile" kaydıyla âmm tarifinin dışında bırakılır.'
+  },
+  {
+    id: 2,
+    topic: 't1',
+    type: 'mc',
+    text: 'Kur\'ân-ı Kerîm\'de geçen "on" (aşere), "yüz" (miete celde) veya "seksen" (semânîne celde) gibi sayı isimleri birden fazla ferde delâlet ettikleri hâlde neden Âmm değil de Hâss sayılır?',
+    options: [
+      'Çünkü sadece tek bir şahsa delâlet ederler.',
+      'Çünkü birden fazla vaz\' ile konulmuşlardır.',
+      'Çünkü kapsamları belirli bir adetle sınırlı (mahsûr) olup sınırsız (bi-lâ hasr) değildir.',
+      'Çünkü başlarında elif-lâm takısı bulunmamaktadır.'
+    ],
+    answer: 2,
+    explanation: 'Âmm lafzın temel şartı "sayı sınırı olmaksızın (bi-lâ hasr)" bütün fertleri kapsamasıdır. Sayı isimleri çokluk bildirse de belirli bir rakamla sınırlı olduğundan Hâss lafızdır.'
+  },
+  {
+    id: 3,
+    topic: 't1',
+    type: 'mc',
+    text: 'Olumlu (isbât) bir cümlede geçen belirsiz tekil isim (örneğin "Bir köle azat etmek / fetahrîru rakabetin" ifadesindeki "rakabe") ile Âmm lafız arasındaki temel fark nedir?',
+    options: [
+      'Olumlu cümledeki nekre bütün fertleri aynı anda (şümûl yoluyla) değil, bedeliyet yoluyla sadece herhangi bir ferdi kapsar; bu yüzden Hâss/Mutlaktır.',
+      'Olumlu cümledeki nekre tüm köleleri aynı anda azat etmeyi gerektirir.',
+      'Âmm lafız sadece tekil kelimelerden oluşur, nekre ise çoğuldur.',
+      'Olumlu cümledeki nekre müşterek lafız hükmündedir.'
+    ],
+    answer: 0,
+    explanation: 'Âmm lafız fertlerini "aynı anda ve hep birlikte" (istîâb/şümûl yoluyla) kapsar. Olumlu cümledeki nekre ("bir köle", "bir adam") ise fertlerinden sadece herhangi birini (bedeliyet yoluyla) kapsadığı için Âmm değil, Hâss (Mutlak) sayılır.'
+  },
+  {
+    id: 4,
+    topic: 't1',
+    type: 'mc',
+    text: 'Aşağıdaki lafızlardan hangisi Âmm lafzın "tek bir vaz\' ile, sayı sınırı olmaksızın, elverişli bütün fertleri aynı anda kapsama" tanımına tam olarak uyar?',
+    options: [
+      'Zeyd (özel isim)',
+      'Yüz değnek (miete celde)',
+      'Mü\'minler (el-mü\'minûn)',
+      'Herhangi bir adam (racül — olumlu cümlede)'
+    ],
+    answer: 2,
+    explanation: 'Zeyd tek şahsa, yüz değnek sınırlı sayıya, olumlu cümledeki "racül" tek belirsiz ferde delâlet ettiği için Hâsstır. İstiğrak elif-lâmı alan "el-mü\'minûn" ise sayı sınırı olmaksızın bütün mü\'minleri aynı anda kapsadığı için Âmmdır.'
+  },
+  {
+    id: 5,
+    topic: 't1',
+    type: 'classic',
+    text: 'Zekiyyüddin Şa\'bân\'ın eserinde yer alan şekliyle Âmm lafzın ıstılahî tarifini yazınız ve tarifteki her bir kaydın ("tek bir vaz\'", "sayı sınırı olmaksızın", "bütün fertleri aynı anda") hangi lafızları dışarıda bıraktığını açıklayınız.',
+    rubric: [
+      { label: 'Tek bir vaz\' -> Müşterek', keywords: ['tek bir vaz', 'tek vaz', 'musterek', 'müşterek'] },
+      { label: 'Sayı sınırı olmaksızın -> Sayı isimleri/Hâss', keywords: ['sayi siniri', 'sinirsiz', 'mahsur', 'hasr', 'yuz', 'on', 'sayi'] },
+      { label: 'Bütün fertleri aynı anda / şümûl', keywords: ['butun fert', 'tum fert', 'ayni anda', 'defaten', 'sumul', 'istiab'] },
+      { label: 'Nekre-i müspet / Mutlak / Bedeliyet farkı', keywords: ['nekre', 'mutlak', 'bedeliyet', 'herhangi bir', 'hass'] }
+    ],
+    bookAnswer: 'Tarif: Âmm, tek bir vaz\' ile sayı sınırı olmaksızın kendisi için elverişli olan (mânâsına uygun düşen) bütün fertleri aynı anda (def\'aten) kapsayan lafızdır. Kayıtların işlevi: 1) "Tek bir vaz\' ile" kaydı, birden fazla vaz\' ile konulan müşterek lafzı dışarıda bırakır. 2) "Sayı sınırı olmaksızın (bi-lâ hasr)" kaydı, on, yüz, bin gibi sayısı belirli çokluk bildiren hâss lafızları dışarıda bırakır. 3) "Bütün fertleri aynı anda kapsama" kaydı, olumlu cümledeki nekre (mutlak) lafızları ("racül", "rakabe" gibi) dışarıda bırakır; çünkü bunlar fertleri hep birlikte değil, bedeliyet yoluyla sadece birini kapsar.'
+  },
+  {
+    id: 6,
+    topic: 't1',
+    type: 'classic',
+    text: 'Âmm lafız ile Hâss lafzın tarifleri neden birbirine benzemektedir? İki kavramı kesin olarak birbirinden ayıran temel ölçütleri örneklerle açıklayınız.',
+    rubric: [
+      { label: 'Ortak unsur: Tek bir vaz\'', keywords: ['tek bir vaz', 'tek vaz', 'ortak', 'musterek'] },
+      { label: 'Hâss: Tek fert veya belirli sayı', keywords: ['tek fert', 'belirli sayi', 'sinirli', 'zeyd', 'on', 'yuz'] },
+      { label: 'Âmm: Sınırsız tüm fertler', keywords: ['sinirsiz', 'butun fert', 'hepsi', 'kapsar', 'sumul'] },
+      { label: 'Örnek karşılaştırması', keywords: ['racul', 'adam', 'mumin', 'kullu', 'insan', 'rical'] }
+    ],
+    bookAnswer: 'Her iki tarifin de başında "tek bir vaz\' ile" ifadesi bulunduğu için birbirine benzerler; bu ortak kayıt her ikisini de müşterek lafızdan ayırır. Aralarındaki temel fark kapsam ve sınırdır: Hâss lafız tek bir ferde (Zeyd), belirsiz tek bir ferde (racül) veya sayısı sınırlı fertlere (on, yüz) delâlet eder. Âmm lafız ise sayı sınırı olmaksızın o vasfı taşıyan bütün fertleri aynı anda içine alır (er-ricâl, el-müslimûn, küllü nefsin).'
+  },
+
+  // ================= BÖLÜM 2: ÂMM SÎGALARI (8 MC + 2 KLASİK = 10) =================
+  {
+    id: 7,
+    topic: 't2',
+    type: 'mc',
+    text: 'Aşağıdaki ayet ve hadislerden hangisinde umûm (âmmlık), bizzat umûm ifade etmek üzere vaz\' edilmiş "küll" veya "cemî\'" lafızlarıyla sağlanmıştır?',
+    options: [
+      '"Boşanmış kadınlar kendi kendilerine üç kur\' beklerler." (Bakara, 228)',
+      '"Her nefis ölümü tadacaktır." (Âl-i İmrân, 185) ve "Yeryüzündekilerin hepsini sizin için yaratan O\'dur." (Bakara, 29)',
+      '"Zarar vermek de zarara zararla karşılık vermek de yoktur." (Hadis)',
+      '"Onların mallarından sadaka (zekât) al." (Tevbe, 103)'
+    ],
+    answer: 1,
+    explanation: '"Küllü nefsin zâikatü\'l-mevt" ayetindeki "küll" ve "halaka leküm mâ fi\'l-ardı cemî\'an" ayetindeki "cemî\'" lafızları doğrudan umûm ifade eden en kuvvetli sîgalardandır. Aynı şekilde "Küllüküm râ\'in..." (Hepiniz çobansınız) hadisi de bu gruptandır.'
+  },
+  {
+    id: 8,
+    topic: 't2',
+    type: 'mc',
+    quote: '"Ve\'l-mütallakâtu yeterabbasne bi-enfüsihinne selâsete kurû\'" (Boşanmış kadınlar kendi kendilerine üç kur\' beklerler - Bakara, 228) ve "Kad efleha\'l-mü\'minûn" (Mü\'minler kurtuluşa ermiştir - Mü\'minûn, 1)',
+    text: 'Yukarıdaki ayetlerde geçen "el-mütallakât" ve "el-mü\'minûn" kelimelerinin Âmm olmasının sebebi hangi sîga çeşididir?',
+    options: [
+      'Şart ismi olmaları',
+      'İstiğrak (umûm) bildiren elif-lâm (ال) takısı almış çoğul (cem\') olmaları',
+      'Olumsuzluk siyâkında gelen nekre olmaları',
+      'Marife isme muzâf tekil olmaları'
+    ],
+    answer: 1,
+    explanation: 'Başına ahd (belirli bir grubu kastetme) değil de istiğrak (cinsin tüm fertlerini kapsama) bildiren elif-lâm (ال) takısı gelen çoğul kelimeler Âmm sîgalarındandır.'
+  },
+  {
+    id: 9,
+    topic: 't2',
+    type: 'mc',
+    quote: '"Ve\'s-sâriku ve\'s-sârikatü fakta\'û eydiyehümâ" (Hırsızlık eden erkek ve kadının ellerini kesin - Mâide, 38) ve "Ve ehallellâhu\'l-bey\'a ve harreme\'r-ribâ" (Allah alışverişi helâl, faizi haram kıldı - Bakara, 275)',
+    text: 'Bu ayetlerde geçen "es-sârik, es-sârika, el-bey\', er-ribâ" kelimeleri hangi tür Âmm sîgasına örnektir?',
+    options: [
+      'İstiğrak bildiren elif-lâm (ال) takısı almış tekil (müfred) isimler',
+      'İsm-i mevsûller',
+      'İstifhâm (soru) isimleri',
+      'Şart siyâkında gelen nekre isimler'
+    ],
+    answer: 0,
+    explanation: 'Cins ve istiğrak bildiren elif-lâm takısı alan tekil (müfred) isimler de umûm ifade eder. "ez-Zâniyetü ve\'z-zânî" (Nûr, 2) ve "İnne\'l-insâne lefî husr" (Asr, 2) ayetleri de aynı kategoridedir.'
+  },
+  {
+    id: 10,
+    topic: 't2',
+    type: 'mc',
+    quote: '"Biz Firavun\'a bir elçi gönderdiğimiz gibi size de şahitlik edecek bir elçi gönderdik. Firavun o elçiye (er-resûl) karşı geldi." (Müzzemmil, 15-16)',
+    text: 'Bu ayette geçen "er-resûl" kelimesinin başında elif-lâm (ال) takısı bulunmasına rağmen neden Âmm sayılmaz?',
+    options: [
+      'Çünkü tekil kelimeler hiçbir zaman Âmm olamaz.',
+      'Çünkü buradaki elif-lâm istiğrak (umûm) için değil, daha önce zikredilen belirli bir elçiye (Hz. Mûsâ\'ya) işaret eden "ahd" içindir.',
+      'Çünkü cümle olumlu (isbât) siyâkındadır.',
+      'Çünkü özel isim hükmündedir.'
+    ],
+    answer: 1,
+    explanation: 'Elif-lâm (ال) takısı alan tekil veya çoğul bir ismin Âmm sayılabilmesi için takının "istiğrak" (umûm) bildirmesi gerekir. Daha önce geçen veya muhatapça bilinen belirli bir ferde işaret eden "ahd" elif-lâmı umûm bildirmez.'
+  },
+  {
+    id: 11,
+    topic: 't2',
+    type: 'mc',
+    quote: '"Yûsîkümullâhu fî evlâdiküm" (Allah size çocuklarınız hakkında tavsiye eder - Nisâ, 11) ve "Ve in te\'uddû ni\'metallâhi lâ tuhsûhâ" (Allah\'ın nimetini saymaya kalksanız sayamazsınız - İbrâhîm, 34)',
+    text: 'Yukarıdaki ayetlerdeki "evlâdiküm" (çocuklarınız) ve "ni\'metallâh" (Allah\'ın nimeti) terkipleri hangi Âmm sîgasına örnektir?',
+    options: [
+      'Marife (belirli) bir isme muzâf olan çoğul ve tekil isimler',
+      'Nefiy siyâkında gelen nekreler',
+      'İsm-i mevsûller',
+      'Küll ve cemî\' lafızları'
+    ],
+    answer: 0,
+    explanation: 'Marife bir isme (zamir veya lafzatullah gibi) izâfe edilen (muzâf olan) hem tekil ("ni\'metallâh", "mâühû" - denizin suyu) hem çoğul ("evlâdiküm", "emvâlihim") isimler umûm ifade eder.'
+  },
+  {
+    id: 12,
+    topic: 't2',
+    type: 'mc',
+    quote: '"Fe-men şehide minkümü\'ş-şehra felyesumhu" (Sizden kim bu aya erişirse onu oruçlu geçirsin - Bakara, 185) ve "Eynemâ tekûnû yüdrikümü\'l-mevt" (Nerede olursanız olun ölüm size ulaşır - Nisâ, 78)',
+    text: 'Bu ayetlerde umûm mânâsını sağlayan "men" (kim) ve "eynemâ" (nerede) edatları hangi grupta yer alır?',
+    options: [
+      'İstifhâm (soru) isimleri',
+      'Şart isimleri (esmâü\'ş-şart)',
+      'Nefiy siyâkındaki nekreler',
+      'İstiğrak elif-lâmlı çoğullar'
+    ],
+    answer: 1,
+    explanation: 'Şart isimleri (men, mâ, eynemâ, metâ vb.) umûm sîgalarındandır. "Ve mâ tef\'alû min hayrin ya\'lemhullâh" (Hayır olarak ne yaparsanız Allah onu bilir - Bakara, 197) ayeti de şart ismi "mâ"ya örnektir.'
+  },
+  {
+    id: 13,
+    topic: 't2',
+    type: 'mc',
+    quote: '"İnnellezîne ye\'külûne emvâle\'l-yetâmâ zulmen..." (Yetimlerin mallarını haksız yere yiyenler... - Nisâ, 10) ve "Mâ indeküm yenfedü ve mâ indallâhi bâk" (Sizin yanınızdaki tükenir, Allah katındaki bâkîdir - Nahl, 96)',
+    text: 'Bu ayetlerde geçen "ellezîne" ve "mâ" kelimeleri hangi Âmm sîgasına örnektir?',
+    options: [
+      'İsm-i mevsûller (esmâü\'l-mevsûl)',
+      'İstifhâm (soru) isimleri',
+      'Marife isme muzâf tekiller',
+      'Cins isimleri'
+    ],
+    answer: 0,
+    explanation: 'İsm-i mevsûller (ellezî, elletî, ellezîne, ellâtî, men, mâ) kendisinden sonra gelen sıla cümlesindeki vasfı taşıyan bütün fertleri kapsadığı için Âmm sîgalarındandır.'
+  },
+  {
+    id: 14,
+    topic: 't2',
+    type: 'mc',
+    text: 'Aşağıdaki örneklerden hangisi "nefiy (olumsuzluk), nehiy (yasaklama) veya şart siyâkında gelen nekre (belirsiz isim)" kuralıyla umûm ifade eden sîgalara örnek DEĞİLDİR?',
+    options: [
+      '"Lâ darara velâ dırâr" (Zarar vermek de zarara zararla karşılık vermek de yoktur)',
+      '"Lâ vasîyyete li-vârisin" (Vârise vasiyet yoktur)',
+      '"Ve in ehadün mine\'l-müşrikîne\'stecâreke fe-ecirhü" (Müşriklerden biri senden eman dilerse ona eman ver - Tevbe, 6)',
+      '"Fe-tahrîru rakabetin" (Bir köle azat etmek gerekir - Mücâdele, 3)'
+    ],
+    answer: 3,
+    explanation: 'İlk üç örnek sırasıyla nefiy ("lâ darara", "lâ vasîyyete") ve şart ("in ehadün") siyâkında gelen nekreler olduğu için umûm bildirir. "Fe-tahrîru rakabetin" ise olumlu (isbât) bir cümlede gelen nekre olduğundan umûm değil, ıtlâk (hâss) ifade eder.'
+  },
+  {
+    id: 15,
+    topic: 't2',
+    type: 'classic',
+    text: 'Âmm ifade eden başlıca sîgalardan en az 5 tanesini adlarıyla yazınız ve her biri için kitaptan birer ayet veya hadis örneği veriniz.',
+    rubric: [
+      { label: 'Küll / Cemî\' + örnek', keywords: ['kull', 'küll', 'cemi', 'cemî', 'nefs', 'olumu', 'ölümü', 'coban', 'çoban'] },
+      { label: 'Elif-lâm (istiğrak) almış tekil veya çoğul + örnek', keywords: ['elif-lam', 'elif lam', 'istigrak', 'mutallakat', 'sarik', 'mumin', 'bey', 'riba', 'zani'] },
+      { label: 'Marife isme muzâf isim + örnek', keywords: ['muzaf', 'izafe', 'marife', 'evlad', 'nimet', 'emval', 'deniz'] },
+      { label: 'Şart / İsm-i mevsûl / İstifhâm + örnek', keywords: ['sart', 'mevsul', 'istifham', 'men', 'eynema', 'ellezine', 'yetim'] },
+      { label: 'Nefiy/Nehiy/Şart siyâkındaki nekre + örnek', keywords: ['nekre', 'nefiy', 'nehiy', 'darar', 'vasiyet', 'varis', 'ehad'] }
+    ],
+    bookAnswer: 'Kitapta yer alan başlıca Âmm sîgaları: 1) Küll ve Cemî\' lafızları: "Küllü nefsin zâikatü\'l-mevt" (Âl-i İmrân, 185), "Küllüküm râ\'in..." (Hadis). 2) İstiğrak elif-lâmı almış çoğullar: "Ve\'l-mütallakâtu yeterabbasne..." (Bakara, 228), "Kad efleha\'l-mü\'minûn" (Mü\'minûn, 1). 3) İstiğrak elif-lâmı almış tekiller: "Ve\'s-sâriku ve\'s-sârikatü..." (Mâide, 38), "Ve ehallellâhu\'l-bey\'a ve harreme\'r-ribâ" (Bakara, 275). 4) Marife isme muzâf tekil ve çoğullar: "Yûsîkümullâhu fî evlâdiküm" (Nisâ, 11), "Ve in te\'uddû ni\'metallâhi lâ tuhsûhâ" (İbrâhîm, 34). 5) Şart isimleri: "Fe-men şehide minkümü\'ş-şehra felyesumhu" (Bakara, 185). 6) İsm-i mevsûller: "İnnellezîne ye\'külûne emvâle\'l-yetâmâ zulmen..." (Nisâ, 10). 7) İstifhâm isimleri: "Men zellezî yukridullâhe kardan hasenen" (Bakara, 245). 8) Nefiy, nehiy veya şart siyâkında gelen nekreler: "Lâ darara velâ dırâr", "Lâ vasîyyete li-vârisin", "Ve lâ tusalli alâ ehadin minhüm..." (Tevbe, 84).'
+  },
+  {
+    id: 16,
+    topic: 't2',
+    type: 'classic',
+    text: 'Nekre (belirsiz) bir isim hangi durumlarda Âmm, hangi durumlarda Hâss (Mutlak) sayılır? "Lâ vasîyyete li-vârisin" (Vârise vasiyet yoktur) ve "Ve lâ tusalli alâ ehadin minhüm mâte ebeden" (Tevbe, 84) örnekleri üzerinden açıklayınız.',
+    rubric: [
+      { label: 'Nefiy / Nehiy / Şart siyâkında Âmm olur', keywords: ['nefiy', 'olumsuz', 'nehiy', 'yasak', 'sart', 'amm'] },
+      { label: 'İsbât (olumlu) siyâkında Hâss/Mutlak olur', keywords: ['isbat', 'olumlu', 'hass', 'mutlak', 'tek', 'herhangi'] },
+      { label: 'Lâ vasîyyete (nefiy örneği) açıklaması', keywords: ['vasiyet', 'varis', 'hicbir', 'nefiy'] },
+      { label: 'Tevbe 84 (nehiy örneği) açıklaması', keywords: ['namaz', 'ehad', 'nehiy', 'munafik', 'olen'] }
+    ],
+    bookAnswer: 'Nekre (belirsiz) bir isim; nefiy (olumsuzluk), nehiy (yasaklama) veya şart siyâkında gelirse hiçbir ferdi dışarıda bırakmaksızın umûm (Âmm) ifade eder. Olumlu (isbât) bir cümlede gelirse sadece herhangi bir ferdi kapsadığı için Hâss (Mutlak) olur (örn. "fetahrîru rakabetin"). "Lâ vasîyyete li-vârisin" hadisinde "vasîyyet" ve "vâris" kelimeleri nefiy siyâkında gelen nekreler olduğu için hiçbir vârise hiçbir şekilde vasiyet yapılamayacağını (umûm) bildirir. "Ve lâ tusalli alâ ehadin minhüm mâte ebeden" (Tevbe, 84) ayetinde ise "ehad" kelimesi nehiy siyâkında gelen nekre olup münafıklardan ölen hiçbir kimsenin cenaze namazının kılınmamasını (umûm) ifade eder.'
+  },
+
+  // ================= BÖLÜM 3: ÂMM'IN ÇEŞİTLERİ (4 MC + 2 KLASİK = 6) =================
+  {
+    id: 17,
+    topic: 't3',
+    type: 'mc',
+    quote: '"Ve mâ min dâbbetin fi\'l-ardı illâ alallâhi rızkuhâ" (Yeryüzünde hiçbir canlı yoktur ki rızkı Allah\'a ait olmasın - Hûd, 6) ve "Ve ce\'alnâ mine\'l-mâi külle şey\'in hayyin" (Her canlı şeyi sudan yarattık - Enbiyâ, 30)',
+    text: 'Kullanılış ve kapsam bakımından Âmm lafzın çeşitleri göz önüne alındığında, yukarıdaki ayetler hangi çeşide örnektir?',
+    options: [
+      'Kendisiyle kesinlikle husûs kastedilen âmm (el-âmmü\'llezî yurâdü bihi\'l-husûs kat\'an)',
+      'Kendisiyle kesinlikle umûm kastedilen âmm (el-âmmü\'llezî yurâdü bihi\'l-umûm kat\'an)',
+      'Karîneden hâlî mutlak âmm (el-âmmü\'l-mahsûs / gayr-i mahsûs)',
+      'Sadece ahd-i hâricî bildiren hâss lafız'
+    ],
+    answer: 1,
+    explanation: 'Bu ayetlerde tahsis ihtimalini kesin olarak ortadan kaldıran değişmez sünnetullah (ilâhî kanun) karînesi vardır. Yeryüzünde rızkı Allah\'a ait olmayan tek bir canlı bile düşünülemez. Dolayısıyla bunlar "kendisiyle kesinlikle umûm kastedilen âmm" çeşididir.'
+  },
+  {
+    id: 18,
+    topic: 't3',
+    type: 'mc',
+    quote: '"Ellezîne kâle lehümü\'n-nâsü inne\'n-nâse kad ceme\'û leküm" (İnsanlar onlara: "İnsanlar size karşı ordu topladılar" dediler - Âl-i İmrân, 173)',
+    text: 'Bu ayette iki kez geçen "en-nâs" (insanlar) kelimesi, Âmm lafzın çeşitlerinden hangisine en meşhur örnektir?',
+    options: [
+      'Kendisiyle kesinlikle umûm kastedilen âmm',
+      'Kendisiyle kesinlikle husûs kastedilen âmm',
+      'Henüz tahsis edilmemiş mutlak âmm',
+      'İcmâ ile neshedilmiş âmm'
+    ],
+    answer: 1,
+    explanation: 'Ayetteki "en-nâs" lafzı şeklen umûmîdir; ancak akıl ve tarihî karîne gereği bütün insanlık kastedilmemiştir. Birinci "en-nâs" ile haberi getiren Nuaym b. Mes\'ûd (veya bir kervan), ikinci "en-nâs" ile Ebû Süfyân komutasındaki Kureyş ordusu kastedilmiştir. Bu yüzden "kendisiyle kesinlikle husûs kastedilen âmm"dır.'
+  },
+  {
+    id: 19,
+    topic: 't3',
+    type: 'mc',
+    quote: '"Ve lillâhi ale\'n-nâsi hiccü\'l-beyti meni\'stetâa ileyhi sebîlâ" (Yoluna gücü yetenlerin Kâbe\'yi haccetmesi, Allah\'ın insanlar üzerindeki hakkıdır - Âl-i İmrân, 97)',
+    text: 'Ayetteki "en-nâs" lafzının akıl karînesiyle sadece teklife ehil (âkil-bâliğ) kimselere hasredilmesi, bu lafzı Âmm\'ın hangi çeşidine dâhil eder?',
+    options: [
+      'Kendisiyle kesinlikle husûs kastedilen âmm',
+      'Kendisiyle kesinlikle umûm kastedilen âmm',
+      'Nefiy siyâkında nekre',
+      'Hiçbir karîne taşımayan mutlak âmm'
+    ],
+    answer: 0,
+    explanation: 'Çocukların ve akıl hastalarının hacla mükellef olamayacağı aklen kesin olduğu için "en-nâs" lafzından baştan itibaren sadece mükellef olan insanlar kastedilmiştir; bu nedenle "kendisiyle kesinlikle husûs kastedilen âmm" örneğidir.'
+  },
+  {
+    id: 20,
+    topic: 't3',
+    type: 'mc',
+    text: 'Kendisiyle umûm veya husûs kastedildiğine dair bitişik bir karîne bulunmayan "Mutlak Âmm (el-âmmü\'l-bâkî alâ umûmihî / el-âmmü\'l-mahsûs)" ile ilgili aşağıdakilerden hangisi DOĞRUDUR?',
+    options: [
+      'Hiçbir zaman tahsis edilemez.',
+      'Tahsis edildiğine dair şer\'î bir delil gelmedikçe umûmu üzere amel edilir; tahsis delili geldiğinde ise ilgili fertler çıkarılır.',
+      'Yalnızca haber-i vâhidlerle sabit olur, Kur\'ân\'da bulunmaz.',
+      'Usûl âlimlerinin çoğunluğuna göre şer\'î hükümlerde en az rastlanan âmm türüdür.'
+    ],
+    answer: 1,
+    explanation: 'Şer\'î nassların (örneğin "Ve\'l-mütallakâtu yeterabbasne...", "Ve\'s-sâriku ve\'s-sârikatü...") pek çoğu bu üçüncü gruptadır. Tahsis delili gelmedikçe tüm fertlerini kapsar; bir tahsis delili bulunduğunda kapsamı daraltılır.'
+  },
+  {
+    id: 21,
+    topic: 't3',
+    type: 'classic',
+    text: 'Âmm lafzın kullanılış (karîne) bakımından ayrıldığı 3 çeşidi isimleriyle yazınız ve her biri için kitaptan birer ayet örneği vererek aralarındaki farkı açıklayınız.',
+    rubric: [
+      { label: '1. Kesinlikle umûm kastedilen âmm + örnek', keywords: ['kesinlikle umum', 'umum kastedilen', 'dabbe', 'rizik', 'su', 'canli', 'hud'] },
+      { label: '2. Kesinlikle husûs kastedilen âmm + örnek', keywords: ['kesinlikle husus', 'husus kastedilen', 'en-nas', 'nas', 'hac', 'nuaym', 'kureys', 'medine'] },
+      { label: '3. Karîneden hâlî / Mutlak âmm + örnek', keywords: ['mutlak amm', 'karine', 'mahsus', 'mutallakat', 'sarik', 'tahsis'] },
+      { label: 'Karîne ve tahsis edilebilirlik farkı', keywords: ['karine', 'tahsis', 'delil', 'amel'] }
+    ],
+    bookAnswer: 'Âmm lafız kullanılış bakımından üç çeşittir: 1) Kendisiyle kesinlikle umûm kastedilen âmm: Tahsis ihtimalini kaldıran bir karînenin eşlik ettiği âmm. Örnek: "Yeryüzünde hiçbir canlı yoktur ki rızkı Allah\'a ait olmasın" (Hûd, 6) veya "Her canlı şeyi sudan yarattık" (Enbiyâ, 30). 2) Kendisiyle kesinlikle husûs kastedilen âmm: Lafız umûmî olmakla birlikte akıl veya hâl karînesiyle sadece belirli fertlerin kastedildiği âmm. Örnek: "İnsanlar onlara: İnsanlar size karşı ordu topladılar dediler" (Âl-i İmrân, 173) veya hac ayetindeki "en-nâs" (Âl-i İmrân, 97). 3) Mutlak Âmm (Karîneden hâlî âmm): Ne tahsise kapalı olduğuna ne de husûs kastedildiğine dair karîne bulunan âmm. Tahsis delili gelmedikçe umûmu üzere amel edilir; tahsis delili gelirse tahsis edilir. Örnek: "Boşanmış kadınlar üç kur\' beklerler" (Bakara, 228), "Hırsızlık eden erkek ve kadının ellerini kesin" (Mâide, 38).'
+  },
+  {
+    id: 22,
+    topic: 't3',
+    type: 'classic',
+    text: '"Medine halkına ve çevrelerindeki bedevîlere, Allah\'ın Resûlü\'nden geri kalmaları yakışmaz" (Tevbe, 120) ayetinde geçen "ehl-i Medîne" ifadesi, Âmm\'ın hangi çeşidine girer ve neden? Açıklayınız.',
+    rubric: [
+      { label: 'Kesinlikle husûs kastedilen âmm', keywords: ['husus kastedilen', 'husus', 'kesinlikle'] },
+      { label: 'Akıl/şer\'î karîne ile sınırlandırma', keywords: ['karine', 'akil', 'mazeret', 'guc', 'mukellef'] },
+      { label: 'Kapsam dışı kalanlar (hasta, çocuk, kadın, aciz)', keywords: ['hasta', 'cocuk', 'kadin', 'yasli', 'kor', 'aciz', 'gucu yetmeyen'] }
+    ],
+    bookAnswer: 'Bu ayetteki "ehl-i Medîne" (Medine halkı) ve "etrafındaki bedevîler" ifadeleri lafzen umûmî olmakla birlikte "kendisiyle kesinlikle husûs kastedilen âmm" çeşidine girer. Çünkü akıl ve şer\'î karîne gereği savaşa katılma yükümlülüğü çocukları, kadınları, körleri, hastaları ve gücü yetmeyen âcizleri kapsamaz; hitap baştan itibaren sadece cihada güç yetirebilen mükellef erkeklere yöneliktir.'
+  },
+
+  // ================= BÖLÜM 4: ÂMM'IN HÜKMÜ VE İHTİLAFLAR (6 MC + 2 KLASİK = 8) =================
+  {
+    id: 23,
+    topic: 't4',
+    type: 'mc',
+    text: 'Tahsis edilmemiş (henüz tahsise uğramamış) bir Âmm lafzın bütün fertlerine delâleti konusunda Hanefîler ile Cumhur (Şâfiî, Mâlikî, Hanbelî) arasındaki temel görüş ayrılığı nedir?',
+    options: [
+      'Hanefîlere göre delâleti zannî, Cumhur\'a göre kat\'îdir.',
+      'Hanefîlere göre tahsis edilmemiş âmm\'ın delâleti kat\'îdir; Cumhur\'a göre ise âmm lafzın delâleti her hâlükârda zannîdir.',
+      'Her iki tarafa göre de âmm lafzın delâleti daima kat\'îdir.',
+      'Hanefîlere göre âmm lafız sadece tahsis edildikten sonra kat\'îleşir.'
+    ],
+    answer: 1,
+    explanation: 'Hanefîler, delile dayanmayan bir ihtimalin kat\'iyyeti gidermeyeceği gerekçesiyle tahsis edilmemiş âmm\'ın delâletini kat\'î sayar (tahsisten sonra zannîleşir). Cumhur ise tahsis edilmemiş âmm\'ın neredeyse yok denecek kadar az olduğunu ("mâ min âmmin illâ ve kad hussısa") belirterek delâletini zannî kabul eder.'
+  },
+  {
+    id: 24,
+    topic: 't4',
+    type: 'mc',
+    text: 'Hanefîlere göre Kur\'ân\'da veya mütevâtir sünnette geçen ve henüz tahsis edilmemiş bir Âmm lafzın, haber-i vâhid veya kıyasla ilk defa tahsis edilmesinin hükmü nedir?',
+    options: [
+      'Doğrudan caizdir ve sıklıkla uygulanır.',
+      'Caiz değildir; çünkü tahsis edilmemiş âmm kat\'î, haber-i vâhid ve kıyas ise zannîdir; zannî olan kat\'î olanı tahsis edemez.',
+      'Sadece kıyasla tahsis edilebilir, haber-i vâhidle edilemez.',
+      'Yalnızca ibadet konularında caizdir.'
+    ],
+    answer: 1,
+    explanation: 'Hanefî usûlünde tahsis edilmemiş âmm kat\'î delâletli olduğundan, başlangıçta ancak kendisi gibi kat\'î (veya meşhur sünnet gibi kuvvette) bir delille tahsis edilebilir. Bir kez kat\'î delille tahsis edilip zannîleştikten sonra ise haber-i vâhid veya kıyasla da tahsis edilebilir.'
+  },
+  {
+    id: 25,
+    topic: 't4',
+    type: 'mc',
+    quote: '"Üzerine Allah\'ın adı anılmadan kesilenlerden yemeyiniz." (En\'âm, 121) — Âmm ayet.',
+    text: 'Müslümanın kasten besmele çekmeden kestiği hayvanın eti konusunda Hanefîler ile Şâfiîlerin farklı hükümlere varmasının temel usûl sebebi nedir?',
+    options: [
+      'Ayetin neshedilmiş olup olmaması',
+      'Hanefîlerin ayetteki âmm lafzı kat\'î sayıp haber-i vâhidle ("Müslümanın kestiği Allah\'ın adını anmasa da helâldir") tahsis etmemesi; Şâfiîlerin ise âmm\'ı zannî sayıp bu haberle tahsis etmesi',
+      'Ayetteki "mâ" kelimesinin şart ismi olup olmaması',
+      'Kesim işleminin örfe bağlı olması'
+    ],
+    answer: 1,
+    explanation: 'En\'âm 121\'deki "mâ" ism-i mevsûlü âmm olup besmelesiz kesilen her hayvanı yasaklar. Hanefîler bu âmm\'ın delâletini kat\'î gördüklerinden kasten besmelesiz kesilenin etini haram sayarlar (unutanı ise mazeret deliliyle ayrı tutarlar). Şâfiîler ise âmm\'ın delâletini zannî kabul edip ilgili haber-i vâhidle tahsis ettikleri için Müslümanın besmelesiz kestiğini de helâl görürler.'
+  },
+  {
+    id: 26,
+    topic: 't4',
+    type: 'mc',
+    quote: '"Yağmur ve akarsuların suladığı ürünlerde öşür (onda bir) vardır" (Âmm hadis) ile "Beş veskten az olan ürünlerde zekât yoktur" (Hâss/haber-i vâhid).',
+    text: 'Ebû Hanîfe\'nin toprak ürünlerinde nisâb (beş vesk) şartı aramayıp az-çok her üründen öşür gerektiğini savunması hangi usûl kuralının sonucudur?',
+    options: [
+      'Hâss lafzın zannî delâleti',
+      'Tahsis edilmemiş âmm lafzın kat\'î delâleti sebebiyle haber-i vâhidle tahsis edilememesi',
+      'İstihsân delilinin kıyasa takdimi',
+      'Örfün nassı tahsis etmesi'
+    ],
+    answer: 1,
+    explanation: 'Ebû Hanîfe, "Yağmurun suladığı ürünlerde öşür vardır" âmm nassının (ve Bakara, 267\'deki "yerden çıkardıklarımızdan infak edin" ayetinin) delâletini kat\'î saydığı için beş vesk hadisiyle tahsis yapmamış ve az-çok her üründen öşür gerekir demiştir. Cumhur ve İmâmeyn ise beş vesk hadisiyle tahsis yaparak nisâb şartı aramıştır.'
+  },
+  {
+    id: 27,
+    topic: 't4',
+    type: 'mc',
+    text: 'Hanefîlere göre aynı derecedeki bir Âmm lafız ile bir Hâss lafız arasında çatışma (taâruz) ortaya çıkar ve tarihleri farklı olursa nasıl bir yol izlenir?',
+    options: [
+      'Tarihe bakılmaksızın hâss her zaman âmm\'ı tahsis eder.',
+      'İkisi de terk edilip kıyasa başvurulur.',
+      'Sonra gelen nass, önce geleni nesheder: Hâss sonra gelmişse âmm\'ın ilgili kısmını nesheder; âmm sonra gelmişse hâss\'ı nesheder.',
+      'Âmm her zaman hâss\'ı tahsis eder.'
+    ],
+    answer: 2,
+    explanation: 'Hanefîlerde hem hâss hem de tahsis edilmemiş âmm kat\'î delâletli (eşit kuvvette) olduğundan aralarında taâruz çıkınca tarihe bakılır: Tarihleri aynı (mukârin) ise hâss âmm\'ı tahsis eder; tarihleri farklı ise sonra gelen, öncekinin hükmünü nesheder. Cumhur ise âmm zannî, hâss kat\'î olduğu için tarihe bakmaksızın hâss ile âmm\'ı tahsis eder.'
+  },
+  {
+    id: 28,
+    topic: 't4',
+    type: 'mc',
+    quote: '"Hükümde itibar, sebebin husûsîliğine değil lafzın umûmîliğinedir (el-İbretü bi-umûmi\'l-lafz lâ bi-husûsi\'s-sebeb)."',
+    text: 'Kitapta bu meşhur usûl kaidesini açıklamak için verilen aşağıdaki örnek eşleştirmelerinden hangisi DOĞRUDUR?',
+    options: [
+      'Liân ayetinin Hilâl b. Ümeyye olayı üzerine, Zıhâr ayetinin Evs b. Sâmit ve Havle bint Sa\'lebe olayı üzerine, Hırsızlık ayetinin özel bir hırsızlık vakası üzerine inmesine rağmen hükümlerinin tüm Müslümanları kapsaması',
+      'Özel bir olay üzerine inen ayetlerin sadece o olaya karışan sahâbîye mahsus kalması',
+      'Sebeb-i nüzûlün daima ayetin umûmunu daraltması',
+      'Yalnızca hadislerde sebebin husûsîliğine itibar edilmesi'
+    ],
+    answer: 0,
+    explanation: 'Liân (Nûr, 6-9), Zıhâr (Mücâdele, 1-4) ve Hırsızlık (Mâide, 38) ayetleri belirli şahısların yaşadığı somut olaylar üzerine nâzil olmuştur; ancak lafızları umûmî olduğundan hükümleri kıyamete kadar aynı durumla karşılaşan herkesi kapsar.'
+  },
+  {
+    id: 29,
+    topic: 't4',
+    type: 'classic',
+    text: 'Âmm lafzın fertlerine delâletinin kat\'î mi zannî mi olduğu konusundaki Hanefîler ile Cumhur ihtilafını özetleyiniz ve bu ihtilafın fürû-i fıkha yansıyan iki somut örneğini (besmelesiz kesim ve öşür nisâbı) açıklayınız.',
+    rubric: [
+      { label: 'Hanefîler: Tahsis edilmemiş âmm kat\'î, sonrası zannî', keywords: ['hanefi', 'kati', 'kat\'i', 'tahsis edilmemis', 'sonra zanni'] },
+      { label: 'Cumhur: Âmm her hâlükârda zannî', keywords: ['cumhur', 'safii', 'zanni', 'tahsis ihtimali'] },
+      { label: 'Besmelesiz kesim (En\'âm, 121) örneği', keywords: ['besmele', 'enam', 'kesim', 'hayvan', 'kasten', 'haram', 'helal'] },
+      { label: 'Öşür nisâbı (beş vesk) örneği', keywords: ['osur', 'öşür', 'bes vesk', 'beş vesk', 'yagmur', 'nisab', 'ebu hanife'] }
+    ],
+    bookAnswer: 'Hanefîlere göre henüz tahsise uğramamış âmm lafzın bütün fertlerine delâleti kat\'îdir; bir kez kat\'î delille tahsis edildikten sonra kalan fertlerine delâleti zannî olur. Bu sebeple Hanefîler, tahsis edilmemiş âmm\'ı haber-i vâhid veya kıyasla ilk defa tahsis etmezler. Cumhur\'a (Şâfiî, Mâlikî, Hanbelî) göre ise âmm lafzın delâleti daima zannîdir; bu yüzden haber-i vâhid ve kıyasla doğrudan tahsis edilebilir. Fürû örnekleri: 1) Besmelesiz kesim: En\'âm 121\'deki âmm yasak sebebiyle Hanefîler kasten besmelesiz kesilenin etini haram sayarken, Şâfiîler haber-i vâhidle tahsis yaparak helâl görürler. 2) Öşür nisâbı: "Yağmurun suladığı ürünlerde öşür vardır" âmm hadisine dayanan Ebû Hanîfe beş vesk haber-i vâhidiyle tahsis yapmayıp az-çok her üründen öşür gerekir der; Cumhur ve İmâmeyn ise beş vesk hadisiyle tahsis yaparak nisâb şartı arar.'
+  },
+  {
+    id: 30,
+    topic: 't4',
+    type: 'classic',
+    text: '"el-İbretü bi-umûmi\'l-lafz lâ bi-husûsi\'s-sebeb" (İtibar sebebin husûsîliğine değil, lafzın umûmîliğinedir) kaidesi ne anlama gelir? Kitaptan en az iki sebeb-i nüzûl örneğiyle açıklayınız.',
+    rubric: [
+      { label: 'Kaidenin anlamı: Özel olay üzerine inse de hüküm geneldir', keywords: ['ozel olay', 'sebeb-i nuzul', 'genel', 'tum musluman', 'herkes', 'lafzin umumu'] },
+      { label: '1. Örnek (Liân / Zıhâr / Hırsızlık)', keywords: ['lian', 'hilal', 'zihar', 'havle', 'evs', 'hirsizlik', 'safvan'] },
+      { label: '2. Örnek (diğer bir vaka)', keywords: ['zihar', 'lian', 'hirsizlik', 'tame', 'uveymir', 'ridasi'] },
+      { label: 'Sadece o şahsa has kılan karîne yoksa kural işler', keywords: ['karine', 'mahsus', 'kapsar', 'hukum'] }
+    ],
+    bookAnswer: 'Bu kaide, bir ayet veya hadisin özel bir soru ya da somut bir olay üzerine vârid olmasının, lafzı umûmî olduğu sürece hükmün sadece o kişi veya olayla sınırlı kalmasını gerektirmediğini; bilakis aynı vasıftaki herkesi kapsadığını ifade eder. Örnekler: 1) Liân ayeti (Nûr, 6-9) Hilâl b. Ümeyye (veya Uveymir el-Aclânî) hakkında inmiş, fakat hükmü eşine zina isnat eden tüm kocalar için genel olmuştur. 2) Zıhâr ayeti (Mücâdele, 1-4) Evs b. Sâmit ve eşi Havle bint Sa\'lebe olayı üzerine inmiş, ancak hükmü zıhâr yapan bütün Müslümanları kapsamıştır. 3) Hırsızlık ayeti (Mâide, 38) Safvân b. Ümeyye\'nin ridâsının çalınması gibi özel bir hadise üzerine inse de hırsızlık yapan herkese şâmildir.'
+  },
+
+  // ================= BÖLÜM 5: TAHSÎS, NESH FARKI VE MUHASSISLAR (8 MC + 2 KLASİK = 10) =================
+  {
+    id: 31,
+    topic: 't5',
+    type: 'mc',
+    text: 'Hanefîler ile Cumhur\'un "Tahsîs" tanımı arasındaki en temel fark aşağıdakilerden hangisidir?',
+    options: [
+      'Cumhur, ister bitişik ister ayrı, ister aynı anda ister sonradan gelen her türlü daraltıcı delile tahsîs derken; Hanefîler tahsîsi yalnızca "âmm\'a müstakil (ayrı) ve onunla aynı anda (mukârin) gelen denk kuvvetteki delil" ile sınırlar.',
+      'Hanefîler istisnâ ve şartı tahsîs sayar, Cumhur ise kasr sayar.',
+      'Cumhur tahsîsi sadece akıl ile sınırlar.',
+      'Hanefîler Kur\'ân\'da tahsîsin hiç bulunmadığını savunur.'
+    ],
+    answer: 0,
+    explanation: 'Hanefîler muttasıl (bitişik) daraltıcılara (istisnâ, şart, sıfat, gâye) "kasr", âmm\'dan sonra gelen müstakil delile ise "cüz\'î nesih" derler. Tahsîs terimini sadece âmm\'dan ayrı (müstakil), fakat onunla aynı anda (mukârin) gelen denk delil için kullanırlar. Cumhur ise bunların hepsini tahsîs kabul eder.'
+  },
+  {
+    id: 32,
+    topic: 't5',
+    type: 'mc',
+    text: 'Tahsîs ile Nesh arasındaki farklarla ilgili aşağıdaki ifadelerden hangisi YANLIŞTIR?',
+    options: [
+      'Tahsîs yalnızca âmm lafızlarda olur; Nesh ise hem âmm hem hâss lafızlarda olabilir.',
+      'Tahsîs, ilgili fertlerin baştan itibaren hükme dâhil olmadığını beyan eder; Nesh ise sabit olan bir hükmü sonradan kaldırır.',
+      'Tahsîs (Cumhur\'a göre) akıl, örf ve kıyasla yapılabilir; Nesh ise yalnızca şer\'î nass (Kitap ve Sünnet) ile olur.',
+      'Tahsîs, âmm lafzın bütün fertlerini tamamen ortadan kaldırabilir; Nesh ise sadece bir kısmını kaldırır.'
+    ],
+    answer: 3,
+    explanation: 'Tam tersidir: Tahsîsten sonra âmm lafzın kapsamında mutlaka en az bir veya birkaç fert kalmalıdır (tüm fertler çıkarılamaz). Nesh ise hükmün tamamını yürürlükten kaldırabilir.'
+  },
+  {
+    id: 33,
+    topic: 't5',
+    type: 'mc',
+    quote: '"Namuslu kadınlara zina isnat edip dört şahit getiremeyenlere seksen değnek vurun ve onların şahitliğini ebediyen kabul etmeyin; işte onlar fâsıkların ta kendileridir. Ancak bundan sonra tövbe edip ıslah olanlar müstesna." (Nûr, 4-5)',
+    text: 'Bu ayette geçen "Ancak tövbe edenler müstesna" (illellezîne tâbû) muttasıl istisnâsının hangi cümlelere döneceği hususunda Hanefîler ile Cumhur\'un görüşü nedir?',
+    options: [
+      'Hanefîlere göre istisnâ sadece kendisine en yakın son cümleye ("fâsıkların ta kendileridir") döner, dolayısıyla kazif haddi uygulananın şahitliği tövbe etse de kabul edilmez; Cumhur\'a göre ise şahitliğin reddine de döner ve tövbe edince şahitliği kabul edilir.',
+      'Hanefîlere göre istisnâ seksen değnek cezasına da döner ve tövbe eden ceza almaz.',
+      'Cumhur\'a göre istisnâ hiçbir cümleye dönmez.',
+      'Her iki taraf da tövbe edenin şahitliğinin ebediyen reddedileceğinde ittifak etmiştir.'
+    ],
+    answer: 0,
+    explanation: 'Bu, "birbirine atfedilmiş cümlelerden sonra gelen istisnânın hükmü" konusundaki en meşhur fürû örneğidir. Hanefîler istisnâyı sadece son cümleye (fısk vasfının kalkmasına) bağlar; Cumhur (Şâfiî, Mâlikî, Hanbelî) ise bütün uygun cümlelere bağlayarak tövbe edenin şahitliğinin de kabul edileceğini söyler.'
+  },
+  {
+    id: 34,
+    topic: 't5',
+    type: 'mc',
+    quote: '"Ve leküm nısfu mâ terake ezvâcüküm in lem yekün lehünne veled" (Çocukları yoksa eşlerinizin bıraktığının yarısı sizindir - Nisâ, 12)',
+    text: 'Bu ayette kocaların miras hakkını "çocukları olmaması" kaydına bağlayan "in lem yekün lehünne veled" ifadesi, gayr-i müstakil (muttasıl) muhassıslardan hangisine örnektir?',
+    options: [
+      'İstisnâ',
+      'Şart',
+      'Sıfat',
+      'Gâye'
+    ],
+    answer: 1,
+    explanation: '"İn" (eğer/şayet) şart edatıyla kurulan bu kayıt, muttasıl muhassıslardan "Şart"a örnektir. Aynı şekilde Nûr, 33\'teki "in alimtüm fîhim hayran" (kendilerinde hayır görürseniz) ifadesi de şartla tahsise örnektir.'
+  },
+  {
+    id: 35,
+    topic: 't5',
+    type: 'mc',
+    quote: '"Kendileriyle zifafa girdiğiniz eşlerinizden olup himayenizde bulunan üvey kızlarınız (size haram kılındı)" (Nisâ, 23) ve "Temizleninceye kadar onlara yaklaşmayın" (Bakara, 222).',
+    text: 'Bu iki ayetteki daraltıcı kayıtlar sırasıyla hangi muttasıl muhassıs türlerine örnektir?',
+    options: [
+      'İstisnâ — Şart',
+      'Sıfat — Gâye',
+      'Gâye — Bedel',
+      'Şart — İstisnâ'
+    ],
+    answer: 1,
+    explanation: 'Nisâ 23\'teki "kendileriyle zifafa girdiğiniz eşlerinizden olan" kaydı **Sıfat** ile tahsise; Bakara 222\'deki "hattâ yethurne" (temizleninceye kadar) kaydı ise (ve Bakara 187\'deki "ile\'l-leyl", Mâide 6\'daki "ile\'l-merâfik" gibi) **Gâye** (bitiş sınırı) ile tahsise örnektir.'
+  },
+  {
+    id: 36,
+    topic: 't5',
+    type: 'mc',
+    quote: '"Allah her şeyin yaratıcısıdır" (Zümer, 62) ayetinden Allah\'ın zâtının hariç tutulması ve "Emziren anneler çocuklarını tam iki yıl emzirirler" (Bakara, 233) ayetinden Mâlikîlerin asil/zengin kadınları sütanne geleneği sebebiyle hariç tutması.',
+    text: 'Yukarıdaki iki örnek sırasıyla hangi müstakil (munfasıl) muhassıslara aittir?',
+    options: [
+      'Akıl — Örf ve Âdet',
+      'İcmâ — Kıyas',
+      'Sünnet — Kitap',
+      'İstisnâ — Gâye'
+    ],
+    answer: 0,
+    explanation: 'Bir varlığın kendi kendini yaratması aklen imkânsız olduğundan Zümer 62\'den Allah\'ın zâtı **akıl** ile hariç tutulur. Bakara 233\'te ise Mâlikî mezhebi, zengin/soylu kadınların çocuklarını sütanneye verme geleneğini esas alarak ayetin umûmunu **örf** ile tahsis etmiştir.'
+  },
+  {
+    id: 37,
+    topic: 't5',
+    type: 'mc',
+    quote: '"Boşanmış kadınlar kendi kendilerine üç kur\' beklerler" (Bakara, 228) ayetinin, hamileler için Talâk 4 ("Hamilelerin iddeti doğum yapmalarıdır") ve zifaf öncesi boşananlar için Ahzâb 49 ("Onlar üzerinde sayacağınız bir iddet yoktur") ayetleriyle daraltılması.',
+    text: 'Bu örnek, müstakil muhassıslardan hangisine aittir?',
+    options: [
+      'Kitab\'ın Sünnet\'le tahsisi',
+      'Kitab\'ın Kitap\'la tahsisi',
+      'Kitab\'ın Kıyas\'la tahsisi',
+      'Sünnet\'in İcmâ ile tahsisi'
+    ],
+    answer: 1,
+    explanation: 'Burada Kur\'ân\'daki bir âmm hüküm (Bakara, 228), yine Kur\'ân\'daki başka hâss ayetlerle (Talâk, 4 ve Ahzâb, 49) tahsis edildiği için "Kitab\'ın Kitap\'la tahsisi"ne örnektir.'
+  },
+  {
+    id: 38,
+    topic: 't5',
+    type: 'mc',
+    quote: '"Allah size çocuklarınız hakkında (mirası) şöyle tavsiye eder..." (Nisâ, 11) ayetinden, "Katil mirasçı olamaz (Lâ yerisü\'l-kâtil)" ve "Farklı din mensupları birbirine mirasçı olamaz" hadisleriyle katil ve gayrimüslim çocuğun çıkarılması.',
+    text: 'Bu örnek hangi tahsis çeşidine girer ve Hanefîler buradaki tahsisi neden kabul etmektedir?',
+    options: [
+      'Kitab\'ın Sünnet\'le tahsisi — Hanefîler bu hadisleri "meşhur sünnet" (kat\'îye yakın) kabul ettikleri için tahsisi onaylarlar.',
+      'Kitab\'ın Kıyas\'la tahsisi — Hanefîler kıyası Kur\'ân\'a üstün tutar.',
+      'Sünnet\'in Kitap\'la tahsisi — Ayet hadisi tahsis etmiştir.',
+      'Kitab\'ın Örf\'le tahsisi — Arap örfü esas alınmıştır.'
+    ],
+    answer: 0,
+    explanation: 'Bu, "Kitab\'ın Sünnet\'le tahsisi"nin en meşhur örneğidir. Ayrıca Nisâ 24\'teki "Bunların dışındakiler size helâl kılındı" ayetinin "Kadın, halası ve teyzesi üzerine nikâhlanamaz" hadisiyle tahsisi de aynı gruptandır. Hanefîler, mütevâtir ve meşhur sünnetle Kur\'ân âmm\'ının tahsisini kabul ederler.'
+  },
+  {
+    id: 39,
+    topic: 't5',
+    type: 'classic',
+    text: 'Tahsîs ile Nesh arasındaki temel farkları en az 4 madde hâlinde sistemli olarak karşılaştırınız.',
+    rubric: [
+      { label: '1. Baştan beyan (tahsîs) vs. sonradan kaldırma (nesh)', keywords: ['bastan', 'baştan', 'beyan', 'sonradan', 'kaldirma', 'kaldırma'] },
+      { label: '2. Sadece âmm (tahsîs) vs. âmm ve hâss (nesh)', keywords: ['sadece amm', 'yalnizca amm', 'hem amm hem hass', 'hass'] },
+      { label: '3. Kalan fert şartı vs. hükmün tamamını kaldırma', keywords: ['kalan', 'tamamini', 'tamamını', 'butun', 'bir kismi'] },
+      { label: '4. Akıl/örf/kıyasla olabilir vs. sadece şer\'î nassla olur', keywords: ['akil', 'akıl', 'orf', 'örf', 'kiyas', 'kıyas', 'sadece nass', 'kitap', 'sunnet'] }
+    ],
+    bookAnswer: 'Tahsîs ile Nesh arasındaki temel farklar: 1) Mâhiyet: Tahsîs, kapsam dışı bırakılan fertlerin baştan itibaren murâd edilmediğini beyan eder; Nesh ise yürürlükte olan sabit bir hükmü sonradan kaldırır. 2) Alan: Tahsîs yalnızca âmm lafızlarda olur; Nesh hem âmm hem hâss lafızlarda gerçekleşebilir. 3) Kapsam: Tahsîsten sonra âmm lafzın altında mutlaka bir kısım fert kalmalıdır; Nesh ise bir hükmü bütünüyle ortadan kaldırabilir. 4) Zaman: Tahsîs (Hanefîlere göre) âmm ile aynı anda (mukârin) gelmelidir; Nesh ise mutlaka sonradan (müterâhî) gelir. 5) Delil: Tahsîs (Cumhur\'a göre) akıl, örf ve kıyas gibi delillerle de yapılabilir; Nesh ise yalnızca şer\'î nass (Kitap ve Sünnet) ile ve sadece Peygamberimiz hayattayken olabilir.'
+  },
+  {
+    id: 40,
+    topic: 't5',
+    type: 'classic',
+    text: 'Müstakil (munfasıl) ve gayr-i müstakil (muttasıl) muhassısları sınıflandırınız; ayrıca "Kitab\'ın Kıyas ile tahsisi" konusuna Nûr Sûresi 2. ayet ve Nisâ Sûresi 25. ayet üzerinden kitapta verilen örneği açıklayınız.',
+    rubric: [
+      { label: 'Muttasıl (gayr-i müstakil): İstisnâ, şart, sıfat, gâye, bedel', keywords: ['istisna', 'sart', 'şart', 'sifat', 'sıfat', 'gaye', 'bedel', 'muttasil'] },
+      { label: 'Munfasıl (müstakil): Akıl, örf, Kitap, Sünnet, icmâ, kıyas', keywords: ['akil', 'akıl', 'orf', 'örf', 'kitap', 'sunnet', 'icma', 'kiyas', 'munfasil'] },
+      { label: 'Nûr 2 (yüz değnek - âmm) ve Nisâ 25 (câriye yarı ceza)', keywords: ['yuz degnek', 'yüz değnek', 'nur', 'cariye', 'câriye', 'yari', 'yarı', 'nisa'] },
+      { label: 'Erkek kölenin câriyeye kıyas edilerek tahsis edilmesi', keywords: ['erkek kole', 'erkek köle', 'kole', 'köle', 'kiyas', 'kıyas', 'elli'] }
+    ],
+    bookAnswer: 'Muhassıslar ikiye ayrılır: A) Gayr-i Müstakil (Muttasıl) Muhassıslar: İstisnâ, Şart, Sıfat, Gâye ve Bedelü\'l-ba\'d mine\'l-küll (Hanefîler bunlara kasr der). B) Müstakil (Munfasıl) Muhassıslar: Akıl, Örf/Âdet, Kitap, Sünnet, İcmâ ve Kıyas. Kitab\'ın Kıyas ile tahsisi örneği: Nûr Sûresi 2. ayetteki "ez-Zâniyetü ve\'z-zânî feclidû külle vâhidin minhümâ miete celdetin" (Zina eden kadın ve erkeğe yüzer değnek vurun) hükmü hür ve köle herkesi kapsayan bir âmm lafızdır. Nisâ Sûresi 25. ayet, evli câriyelerin cezasının hür kadınların cezasının yarısı (50 değnek) olduğunu nassla tahsis etmiştir. Cumhur usûlcüler, aralarındaki ortak kölelik vasfı sebebiyle erkek köleyi de câriyeye kıyas ederek Nûr 2\'nin umûmunu kıyas yoluyla tahsis etmiş ve zina eden erkek kölenin cezasının da 50 değnek olduğuna hükmetmiştir.'
+  }
+];
+
+const STORAGE_KEY = 'amm_lafiz_sinav_state_v1';
+
+let state = {
+  topicFilter: 'all',
+  typeFilter: 'all',
+  theme: 'light',
+  mcAnswers: {},      // { qId: chosenOptionIndex }
+  classicText: {},    // { qId: string }
+  classicGrade: {}    // { qId: { score: 0..100, mode: 'auto'|'manual'|'ungraded', hits: [], misses: [] } }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state = Object.assign(state, parsed);
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const box = document.getElementById('toastBox');
+  box.textContent = msg;
+  box.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => box.classList.remove('show'), 2600);
+}
+
+function normalizeTr(str) {
+  return (str || '')
+    .toLowerCase()
+    .replace(/[âàá]/g, 'a')
+    .replace(/[îìí]/g, 'i')
+    .replace(/[ûùú]/g, 'u')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ı/g, 'i')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/['’`´\-.,;:!?()"«»]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function evaluateClassicAnswer(q, rawText) {
+  const norm = normalizeTr(rawText);
+  const words = norm ? norm.split(' ').filter(Boolean) : [];
+  const hits = [];
+  const misses = [];
+
+  q.rubric.forEach(item => {
+    const matched = item.keywords.some(kw => norm.includes(normalizeTr(kw)));
+    if (matched) hits.push(item.label);
+    else misses.push(item.label);
+  });
+
+  if (words.length < 3 || hits.length === 0) {
+    return { score: null, mode: 'ungraded', hits, misses };
+  }
+  const pct = Math.round((hits.length / q.rubric.length) * 100);
+  return { score: pct, mode: 'auto', hits, misses };
+}
+
+function getTopicById(id) {
+  return TOPICS.find(t => t.id === id) || TOPICS[0];
+}
+
+function computeStats() {
+  let answered = 0;
+  let mcCorrect = 0;
+  let totalScoreSum = 0;
+  let scoredCount = 0;
+
+  QUESTIONS.forEach(q => {
+    if (q.type === 'mc') {
+      if (state.mcAnswers[q.id] !== undefined) {
+        answered++;
+        scoredCount++;
+        if (state.mcAnswers[q.id] === q.answer) {
+          mcCorrect++;
+          totalScoreSum += 100;
+        }
+      }
+    } else {
+      const g = state.classicGrade[q.id];
+      if (g) {
+        answered++;
+        if (typeof g.score === 'number') {
+          scoredCount++;
+          totalScoreSum += g.score;
+        }
+      }
+    }
+  });
+
+  const overallPct = scoredCount > 0 ? Math.round(totalScoreSum / scoredCount) : 0;
+  const progressPct = Math.round((answered / QUESTIONS.length) * 100);
+
+  return {
+    total: QUESTIONS.length,
+    answered,
+    mcTotal: QUESTIONS.filter(q => q.type === 'mc').length,
+    mcCorrect,
+    overallPct,
+    progressPct
+  };
+}
+
+function computeTopicBreakdown() {
+  return TOPICS.map(topic => {
+    const qs = QUESTIONS.filter(q => q.topic === topic.id);
+    let answered = 0;
+    let sum = 0;
+    let scored = 0;
+    const weakQuestions = [];
+
+    qs.forEach(q => {
+      if (q.type === 'mc') {
+        if (state.mcAnswers[q.id] !== undefined) {
+          answered++;
+          scored++;
+          if (state.mcAnswers[q.id] === q.answer) {
+            sum += 100;
+          } else {
+            weakQuestions.push('Soru ' + q.id);
+          }
+        }
+      } else {
+        const g = state.classicGrade[q.id];
+        if (g) {
+          answered++;
+          if (typeof g.score === 'number') {
+            scored++;
+            sum += g.score;
+            if (g.score < 70) weakQuestions.push('Soru ' + q.id + ' (Klasik)');
+          } else {
+            weakQuestions.push('Soru ' + q.id + ' (Puanlanmadı)');
+          }
+        }
+      }
+    });
+
+    const pct = scored > 0 ? Math.round(sum / scored) : null;
+    return {
+      topic,
+      total: qs.length,
+      answered,
+      pct,
+      weakQuestions
+    };
+  });
+}
+
+function renderStats() {
+  const s = computeStats();
+  document.getElementById('statTotal').textContent = s.total;
+  document.getElementById('statAnswered').textContent = s.answered + ' / ' + s.total;
+  document.getElementById('statMcCorrect').textContent = s.mcCorrect + ' / ' + s.mcTotal;
+  document.getElementById('statOverall').textContent = '%' + s.overallPct;
+  document.getElementById('progressLabel').textContent = 'İlerleme: ' + s.answered + ' / ' + s.total + ' soru tamamlandı';
+  document.getElementById('progressPct').textContent = '%' + s.progressPct;
+  document.getElementById('progressFill').style.width = s.progressPct + '%';
+}
+
+function renderTopicFilters() {
+  const row = document.getElementById('topicFilterRow');
+  row.innerHTML = '';
+
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = 'pill' + (state.topicFilter === 'all' ? ' active' : '');
+  allBtn.textContent = 'Tümü (' + QUESTIONS.length + ' Soru)';
+  allBtn.addEventListener('click', () => {
+    state.topicFilter = 'all';
+    saveState();
+    renderTopicFilters();
+    renderQuestions();
+  });
+  row.appendChild(allBtn);
+
+  TOPICS.forEach(t => {
+    const count = QUESTIONS.filter(q => q.topic === t.id).length;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill' + (state.topicFilter === t.id ? ' active' : '');
+    btn.textContent = t.short + ' (' + count + ')';
+    btn.addEventListener('click', () => {
+      state.topicFilter = t.id;
+      saveState();
+      renderTopicFilters();
+      renderQuestions();
+    });
+    row.appendChild(btn);
+  });
+}
+
+function renderQuestions() {
+  const list = document.getElementById('questionList');
+  list.innerHTML = '';
+
+  const filtered = QUESTIONS.filter(q => {
+    const topicOk = state.topicFilter === 'all' || q.topic === state.topicFilter;
+    const typeOk = state.typeFilter === 'all' || q.type === state.typeFilter;
+    return topicOk && typeOk;
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="q-card"><p>Seçilen filtreye uygun soru bulunamadı.</p></div>';
+    return;
+  }
+
+  const letters = ['A', 'B', 'C', 'D'];
+
+  filtered.forEach(q => {
+    const card = document.createElement('article');
+    card.className = 'q-card';
+
+    if (q.type === 'mc' && state.mcAnswers[q.id] !== undefined) {
+      card.classList.add(state.mcAnswers[q.id] === q.answer ? 'answered-correct' : 'answered-wrong');
+    } else if (q.type === 'classic' && state.classicGrade[q.id]) {
+      const sc = state.classicGrade[q.id].score;
+      if (sc === null) card.classList.add('answered-partial');
+      else if (sc >= 70) card.classList.add('answered-correct');
+      else if (sc >= 40) card.classList.add('answered-partial');
+      else card.classList.add('answered-wrong');
+    }
+
+    const topicObj = getTopicById(q.topic);
+
+    const meta = document.createElement('div');
+    meta.className = 'q-meta';
+    meta.innerHTML =
+      '<div class="q-badges">' +
+        '<span class="badge badge-topic">' + topicObj.short + '</span>' +
+        '<span class="badge ' + (q.type === 'mc' ? 'badge-mc' : 'badge-classic') + '">' +
+          (q.type === 'mc' ? 'Çoktan Seçmeli Test' : 'Klasik Açık Uçlu') +
+        '</span>' +
+      '</div>' +
+      '<span class="q-num">Soru ' + q.id + ' / ' + QUESTIONS.length + '</span>';
+    card.appendChild(meta);
+
+    if (q.quote) {
+      const qBox = document.createElement('div');
+      qBox.className = 'q-quote';
+      qBox.textContent = q.quote;
+      card.appendChild(qBox);
+    }
+
+    const qText = document.createElement('div');
+    qText.className = 'q-text';
+    qText.textContent = q.text;
+    card.appendChild(qText);
+
+    if (q.type === 'mc') {
+      const chosen = state.mcAnswers[q.id];
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'options-list';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        if (chosen !== undefined) {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add('correct');
+          else if (idx === chosen && chosen !== q.answer) btn.classList.add('wrong');
+        }
+        btn.innerHTML = '<span class="opt-letter">' + letters[idx] + ')</span><span>' + optText + '</span>';
+        btn.addEventListener('click', () => {
+          state.mcAnswers[q.id] = idx;
+          saveState();
+          renderStats();
+          renderQuestions();
+        });
+        optsWrap.appendChild(btn);
+      });
+
+      card.appendChild(optsWrap);
+
+      if (chosen !== undefined) {
+        const isCorrect = chosen === q.answer;
+        const fb = document.createElement('div');
+        fb.className = 'feedback-box ' + (isCorrect ? 'ok' : 'err');
+        fb.innerHTML =
+          '<span class="feedback-title">' +
+            (isCorrect ? 'Doğru Cevap!' : 'Yanlış Cevap — Doğru Seçenek: ' + letters[q.answer]) +
+          '</span>' +
+          '<div>' + q.explanation + '</div>';
+        card.appendChild(fb);
+      }
+    } else {
+      const ta = document.createElement('textarea');
+      ta.className = 'classic-area';
+      ta.placeholder = 'Cevabınızı akademik usûl kavramlarıyla buraya yazınız...';
+      ta.value = state.classicText[q.id] || '';
+      ta.addEventListener('input', () => {
+        state.classicText[q.id] = ta.value;
+        saveState();
+      });
+      card.appendChild(ta);
+
+      const actRow = document.createElement('div');
+      actRow.className = 'classic-actions';
+
+      const evalBtn = document.createElement('button');
+      evalBtn.type = 'button';
+      evalBtn.className = 'btn btn-primary btn-sm';
+      evalBtn.textContent = 'Cevabımı Puanla / Doğru Cevabı Göster';
+      evalBtn.addEventListener('click', () => {
+        const res = evaluateClassicAnswer(q, ta.value);
+        state.classicGrade[q.id] = res;
+        saveState();
+        renderStats();
+        renderQuestions();
+      });
+      actRow.appendChild(evalBtn);
+
+      if (state.classicGrade[q.id]) {
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'btn btn-outline btn-sm';
+        clearBtn.textContent = 'Yeniden Düzenle';
+        clearBtn.addEventListener('click', () => {
+          delete state.classicGrade[q.id];
+          saveState();
+          renderStats();
+          renderQuestions();
+        });
+        actRow.appendChild(clearBtn);
+      }
+
+      card.appendChild(actRow);
+
+      const grade = state.classicGrade[q.id];
+      if (grade) {
+        const fb = document.createElement('div');
+        if (grade.mode === 'ungraded') {
+          fb.className = 'feedback-box info';
+          fb.innerHTML =
+            '<span class="feedback-title">Otomatik Puanlama Yapılamadı — Kitaptan Tam Cevap Gösteriliyor</span>' +
+            '<p style="margin-bottom:8px;">Cevabınız çok kısa olduğu veya anahtar usûl kavramlarıyla doğrudan eşleşmediği için sistem otomatik puan veremedi. Aşağıdaki kitap cevabıyla karşılaştırıp kendi puanınızı verebilirsiniz:</p>';
+        } else {
+          const cls = grade.score >= 70 ? 'ok' : (grade.score >= 40 ? 'info' : 'err');
+          fb.className = 'feedback-box ' + cls;
+          const modeLabel = grade.mode === 'manual' ? 'Öz Değerlendirme Puanınız' : 'Otomatik Değerlendirme Puanı';
+          fb.innerHTML =
+            '<span class="feedback-title">' + modeLabel + ': %' + grade.score + '</span>';
+        }
+
+        if (grade.hits && grade.misses && (grade.hits.length + grade.misses.length > 0)) {
+          const tagsDiv = document.createElement('div');
+          tagsDiv.className = 'concept-tags';
+          grade.hits.forEach(h => {
+            const sp = document.createElement('span');
+            sp.className = 'concept-tag hit';
+            sp.textContent = '✓ ' + h;
+            tagsDiv.appendChild(sp);
+          });
+          grade.misses.forEach(m => {
+            const sp = document.createElement('span');
+            sp.className = 'concept-tag miss';
+            sp.textContent = '✗ ' + m;
+            tagsDiv.appendChild(sp);
+          });
+          fb.appendChild(tagsDiv);
+        }
+
+        const bookDiv = document.createElement('div');
+        bookDiv.innerHTML = '<strong>Kitaptan Tam Cevap:</strong> ' + q.bookAnswer;
+        fb.appendChild(bookDiv);
+
+        const selfRow = document.createElement('div');
+        selfRow.className = 'self-grade-row';
+        selfRow.innerHTML = '<span>Manuel Öz Değerlendirme:</span>';
+
+        [
+          { label: 'Tam Doğru (%100)', val: 100 },
+          { label: 'Kısmen Doğru (%50)', val: 50 },
+          { label: 'Eksik / Yanlış (%0)', val: 0 }
+        ].forEach(opt => {
+          const sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = 'btn btn-outline btn-sm' + (grade.mode === 'manual' && grade.score === opt.val ? ' selected' : '');
+          sb.textContent = opt.label;
+          sb.addEventListener('click', () => {
+            state.classicGrade[q.id] = Object.assign({}, grade, { score: opt.val, mode: 'manual' });
+            saveState();
+            renderStats();
+            renderQuestions();
+          });
+          selfRow.appendChild(sb);
+        });
+
+        fb.appendChild(selfRow);
+        card.appendChild(fb);
+      }
+    }
+
+    list.appendChild(card);
+  });
+}
+
+function openReportModal() {
+  const s = computeStats();
+  const rows = computeTopicBreakdown();
+  const body = document.getElementById('reportBody');
+
+  const weakTopics = rows.filter(r => r.pct !== null && r.pct < 70);
+  const unansweredTopics = rows.filter(r => r.answered === 0);
+
+  let html =
+    '<p style="margin-bottom:12px;">' +
+      '<strong>Genel Başarı:</strong> %' + s.overallPct +
+      ' &nbsp;|&nbsp; <strong>Tamamlanan:</strong> ' + s.answered + ' / ' + s.total +
+      ' &nbsp;|&nbsp; <strong>Test Doğru:</strong> ' + s.mcCorrect + ' / ' + s.mcTotal +
+    '</p>';
+
+  html +=
+    '<table class="report-table">' +
+      '<thead><tr><th>Konu Başlığı</th><th>Çözülen</th><th>Başarı</th><th>Durum</th></tr></thead>' +
+      '<tbody>';
+
+  rows.forEach(r => {
+    let chip = '<span class="status-chip empty">Çözülmedi</span>';
+    if (r.pct !== null) {
+      chip = r.pct >= 70
+        ? '<span class="status-chip good">Yeterli</span>'
+        : '<span class="status-chip weak">Tekrar Gerekli</span>';
+    }
+    html +=
+      '<tr>' +
+        '<td>' + r.topic.title + '</td>' +
+        '<td>' + r.answered + ' / ' + r.total + '</td>' +
+        '<td>' + (r.pct !== null ? '%' + r.pct : '—') + '</td>' +
+        '<td>' + chip + '</td>' +
+      '</tr>';
+  });
+
+  html += '</tbody></table>';
+
+  if (weakTopics.length > 0) {
+    html += '<div class="feedback-box err"><span class="feedback-title">Eksik Olduğunuz Konular (%70 Altı):</span><ul style="padding-left:18px; margin-top:6px;">';
+    weakTopics.forEach(r => {
+      html += '<li><strong>' + r.topic.title + '</strong> (%' + r.pct + ')' +
+        (r.weakQuestions.length ? ' — Tekrar edilecekler: ' + r.weakQuestions.join(', ') : '') +
+      '</li>';
+    });
+    html += '</ul></div>';
+  } else if (s.answered > 0 && unansweredTopics.length === 0) {
+    html += '<div class="feedback-box ok"><span class="feedback-title">Tebrikler!</span>Tüm konu başlıklarında %70 ve üzeri başarı sağladınız.</div>';
+  } else {
+    html += '<div class="feedback-box info"><span class="feedback-title">Not:</span>Bazı konular henüz çözülmedi. Tam analiz için kalan soruları da cevaplayabilirsiniz.</div>';
+  }
+
+  body.innerHTML = html;
+  document.getElementById('reportModal').classList.add('open');
+}
+
+function downloadPdfReport() {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    showToast('PDF kütüphanesi yüklenemedi, Yazdır seçeneğini kullanabilirsiniz.');
+    return;
+  }
+
+  const s = computeStats();
+  const rows = computeTopicBreakdown();
+  const canvas = document.createElement('canvas');
+  canvas.width = 1240;
+  canvas.height = 1754;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Header band
+  ctx.fillStyle = '#1e3a5f';
+  ctx.fillRect(0, 0, canvas.width, 190);
+  ctx.fillStyle = '#d97706';
+  ctx.fillRect(0, 190, canvas.width, 10);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 38px Inter, Arial, sans-serif';
+  ctx.fillText('Usûl-i Fıkıh Sınav Analiz Raporu', 64, 82);
+  ctx.font = '24px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillText('Âmm Lafız, Çeşitleri, Tahsîs ve Muhassıslar (Zekiyyüddin Şa\'bân)', 64, 128);
+  ctx.font = '20px Inter, Arial, sans-serif';
+  ctx.fillText('Tarih: ' + new Date().toLocaleDateString('tr-TR'), 64, 165);
+
+  // Summary boxes
+  const boxY = 240;
+  const summaryItems = [
+    { label: 'TOPLAM SORU', val: String(s.total) },
+    { label: 'CEVAPLANAN', val: s.answered + ' / ' + s.total },
+    { label: 'TEST DOĞRU', val: s.mcCorrect + ' / ' + s.mcTotal },
+    { label: 'GENEL BAŞARI', val: '%' + s.overallPct }
+  ];
+  summaryItems.forEach((item, i) => {
+    const x = 64 + i * 284;
+    ctx.fillStyle = '#f8fafc';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 2;
+    ctx.fillRect(x, boxY, 260, 115);
+    ctx.strokeRect(x, boxY, 260, 115);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 18px Inter, Arial, sans-serif';
+    ctx.fillText(item.label, x + 22, boxY + 42);
+
+    ctx.fillStyle = '#1e3a5f';
+    ctx.font = 'bold 36px Inter, Arial, sans-serif';
+    ctx.fillText(item.val, x + 22, boxY + 90);
+  });
+
+  // Table header
+  let y = 415;
+  ctx.fillStyle = '#1e293b';
+  ctx.font = 'bold 28px Inter, Arial, sans-serif';
+  ctx.fillText('Alt Başlıklara Göre Başarı Dağılımı', 64, y);
+  y += 30;
+
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(64, y, 1112, 52);
+  ctx.fillStyle = '#334155';
+  ctx.font = 'bold 20px Inter, Arial, sans-serif';
+  ctx.fillText('Konu Başlığı', 84, y + 33);
+  ctx.fillText('Çözülen', 780, y + 33);
+  ctx.fillText('Başarı', 910, y + 33);
+  ctx.fillText('Durum', 1020, y + 33);
+  y += 52;
+
+  rows.forEach((r, idx) => {
+    ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+    ctx.fillRect(64, y, 1112, 62);
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.moveTo(64, y + 62);
+    ctx.lineTo(1176, y + 62);
+    ctx.stroke();
+
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '20px Inter, Arial, sans-serif';
+    ctx.fillText(r.topic.title.slice(0, 56), 84, y + 38);
+    ctx.fillText(r.answered + ' / ' + r.total, 780, y + 38);
+    ctx.fillText(r.pct !== null ? '%' + r.pct : '—', 910, y + 38);
+
+    if (r.pct === null) {
+      ctx.fillStyle = '#64748b';
+      ctx.fillText('Çözülmedi', 1020, y + 38);
+    } else if (r.pct >= 70) {
+      ctx.fillStyle = '#15803d';
+      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillText('Yeterli', 1020, y + 38);
+    } else {
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillText('Tekrar Gerekli', 1020, y + 38);
+    }
+    y += 62;
+  });
+
+  // Deficit section
+  y += 55;
+  ctx.fillStyle = '#1e293b';
+  ctx.font = 'bold 28px Inter, Arial, sans-serif';
+  ctx.fillText('Tekrar Edilmesi Gereken Konular ve Sorular', 64, y);
+  y += 42;
+
+  const weakTopics = rows.filter(r => r.pct !== null && r.pct < 70);
+  if (weakTopics.length === 0) {
+    ctx.fillStyle = '#15803d';
+    ctx.font = '22px Inter, Arial, sans-serif';
+    ctx.fillText('Çözülen konularda %70 altı eksik başlık tespit edilmemiştir.', 64, y);
+  } else {
+    weakTopics.forEach(r => {
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = 'bold 22px Inter, Arial, sans-serif';
+      ctx.fillText('• ' + r.topic.title + ' (Başarı: %' + r.pct + ')', 64, y);
+      y += 32;
+      if (r.weakQuestions.length > 0) {
+        ctx.fillStyle = '#475569';
+        ctx.font = '20px Inter, Arial, sans-serif';
+        ctx.fillText('   İncelenecek sorular: ' + r.weakQuestions.join(', '), 64, y);
+        y += 38;
+      }
+    });
+  }
+
+  // Footer
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '18px Inter, Arial, sans-serif';
+  ctx.fillText('Kaynak: Prof. Dr. Zekiyyüddin Şa\'bân — İslâm Hukuk İlminin Esasları (Usûlü\'l-Fıkh)', 64, 1695);
+
+  const imgData = canvas.toDataURL('image/png');
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
+  pdf.save('Amm_Lafiz_ve_Tahsis_Sinav_Raporu.pdf');
+  showToast('PDF rapor indirildi.');
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('btnToggleTheme').textContent = state.theme === 'dark' ? 'Açık Tema' : 'Koyu Tema';
+}
+
+function init() {
+  loadState();
+  applyTheme();
+
+  document.querySelectorAll('#typeFilterRow .type-pill').forEach(btn => {
+    if (btn.dataset.type === state.typeFilter) {
+      document.querySelectorAll('#typeFilterRow .type-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    btn.addEventListener('click', () => {
+      state.typeFilter = btn.dataset.type;
+      saveState();
+      document.querySelectorAll('#typeFilterRow .type-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderQuestions();
+    });
+  });
+
+  document.getElementById('btnToggleTheme').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+    applyTheme();
+  });
+
+  document.getElementById('btnFinishExam').addEventListener('click', openReportModal);
+  document.getElementById('btnCloseModal').addEventListener('click', () => {
+    document.getElementById('reportModal').classList.remove('open');
+  });
+  document.getElementById('reportModal').addEventListener('click', (e) => {
+    if (e.target.id === 'reportModal') {
+      document.getElementById('reportModal').classList.remove('open');
+    }
+  });
+  document.getElementById('btnDownloadPdf').addEventListener('click', downloadPdfReport);
+  document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
+
+  document.getElementById('btnResetExam').addEventListener('click', () => {
+    state.mcAnswers = {};
+    state.classicText = {};
+    state.classicGrade = {};
+    saveState();
+    renderStats();
+    renderQuestions();
+    showToast('Tüm cevaplar sıfırlandı.');
+  });
+
+  renderTopicFilters();
+  renderStats();
+  renderQuestions();
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
