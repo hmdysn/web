@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eeefeb">
+<meta name="description" content="Bağımsız Android uygulamaları, yardımcı araçlar ve deneysel projeler.">
+<title>AndroiddApp Store</title>
+<style>
+:root{color-scheme:light;--bg:#eeefeb;--card:#f7f8f4;--surface:#f4f5f0;--ink:#25382e;--body:#405048;--muted:#64736b;--line:#dfe4dc;--accent:#315f4b;--accent-ink:#fff;--soft:#dce8de;--shadow:8px 9px 22px #bec6bb45,-7px -7px 18px #ffffffa3;--inner:inset 2px 2px 5px #c5cdc356,inset -2px -2px 4px #ffffffa3;--r:24px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#191f1d;--card:#242d29;--surface:#202925;--ink:#e9efe9;--body:#d0d9d1;--muted:#bdc8c0;--line:#38463d;--accent:#a4d3b8;--accent-ink:#173628;--soft:#304a3a;--shadow:7px 8px 18px #0d120f66,-4px -4px 13px #2f3a3333;--inner:inset 2px 2px 5px #0a100c66,inset -2px -2px 4px #37433a44}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px;min-height:100vh}button,input,select,a{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{cursor:not-allowed}button,a,input,select{-webkit-tap-highlight-color:transparent}.wrap{max-width:1200px;margin:auto;padding:0 30px}.top{border-bottom:1px solid var(--line);position:relative}.nav{height:78px;display:flex;align-items:center;gap:20px;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#7baa8d,#315f4b);box-shadow:inset 2px 2px 4px #ffffff60,inset -2px -2px 4px #25443190,3px 4px 8px #405b4840;color:#fff;font-size:23px;line-height:1;font-weight:700}.wordmark{font-size:20px;letter-spacing:-.8px;font-weight:800;white-space:nowrap}.wordmark span{font-weight:400;color:var(--muted)}.navright{display:flex;align-items:center;gap:10px}.navlink{border:0;background:none;text-decoration:none;font-size:14px;color:var(--muted);font-weight:650;white-space:nowrap;padding:8px}.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);color:var(--ink);font-size:19px;transition:transform .15s}.icon-btn:active{transform:translateY(1px);box-shadow:var(--inner)}
+.hero{margin:32px 0 34px;border:1px solid var(--line);border-radius:30px;background:var(--card);box-shadow:var(--shadow);display:grid;grid-template-columns:1.12fr .88fr;gap:30px;padding:38px;overflow:hidden;position:relative}.hero::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle, #8aaa8b26,transparent 72%);right:-70px;top:-100px;pointer-events:none}.eyebrow{color:var(--accent);font-weight:750;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 13px}.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.061em;margin:0 0 16px;font-weight:750;max-width:500px}.hero p{font-size:16px;max-width:530px;color:var(--body);margin:0 0 22px}.facts{display:flex;gap:18px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px}.facts strong{font-size:17px;color:var(--ink);font-weight:720;letter-spacing:-.03em}.facts .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.feature{display:flex;flex-direction:column;justify-content:center;gap:10px;align-self:stretch;border:1px solid var(--line);border-radius:23px;padding:23px 24px;background:var(--surface);box-shadow:var(--inner);position:relative;min-width:0}.feature-top{display:flex;align-items:center;gap:16px}.feature .app-icon{width:78px;height:78px;font-size:42px;border-radius:23px}.feature small{color:var(--muted);font-size:12px;font-weight:650}.feature h2{font-size:26px;line-height:1.16;letter-spacing:-.055em;margin:3px 0 5px}.feature-desc{margin:0!important;font-size:14px!important}.feature-button{margin-top:6px;align-self:flex-start;border:0;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:11px 17px;font-size:13px;font-weight:720;box-shadow:0 3px 6px #172e2325}.feature-button:hover{filter:brightness(1.08)}
+.sectionbar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 19px}.sectionbar h2{font-size:28px;letter-spacing:-.055em;margin:0;font-weight:750}.sectionbar .count{font-size:13px;color:var(--muted);margin:2px 0 0}.tools{display:flex;align-items:center;gap:12px}.search{display:flex;align-items:center;gap:10px;min-width:225px;border:1px solid var(--line);box-shadow:var(--inner);border-radius:15px;padding:10px 13px;background:var(--surface);color:var(--muted)}.search input{border:0;outline:none!important;color:var(--ink);background:transparent;min-width:0;width:100%;font-size:14px}.search input::placeholder{color:var(--muted)}.search .magnify{width:14px;height:14px;border:1.7px solid currentColor;border-radius:50%;position:relative;flex-shrink:0;transform:translateY(-1px)}.magnify:after{content:"";width:6px;height:1.7px;background:currentColor;position:absolute;right:-5px;bottom:-3px;transform:rotate(45deg);border-radius:4px}.sort{border:1px solid var(--line);border-radius:15px;background:var(--card);box-shadow:var(--shadow);color:var(--body);padding:10px 11px;font-size:13px;font-weight:650;max-width:170px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px;padding:3px 0}.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);border-radius:100px;font-size:13px;font-weight:650;color:var(--body);background:var(--card);box-shadow:2px 3px 6px #111a1010;white-space:nowrap;transition:background .15s,color .15s,transform .15s}.chip span{font-size:11px;opacity:.8;font-weight:600;font-variant-numeric:tabular-nums}.chip:hover{transform:translateY(-1px)}.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:inset 1px 2px 4px #0002}.chip[aria-pressed=true] span{opacity:.86}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.app-card{border:1px solid var(--line);text-align:left;padding:20px;border-radius:21px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);transition:transform .17s,box-shadow .17s,border-color .17s;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:208px;position:relative}.app-card:hover{transform:translateY(-3px);border-color:var(--accent)}.app-card:active{transform:translateY(0);box-shadow:var(--inner)}.app-head{display:flex;gap:13px;align-items:center;min-width:0}.app-title{min-width:0;flex:1}.app-title h3{font-size:19px;font-weight:750;letter-spacing:-.045em;line-height:1.15;margin:0 0 5px;overflow-wrap:anywhere}.app-title .category-label{color:var(--muted);font-size:12px;font-weight:600}.app-icon{width:58px;height:58px;border-radius:18px;flex:none;display:grid;place-items:center;font-size:30px;font-weight:650;letter-spacing:-.05em;box-shadow:inset 2px 2px 3px #ffffff90,inset -3px -4px 7px #00000012,3px 4px 8px #17251b20;text-shadow:0 1px 1px #fff8;color:#234739}.app-icon.lilac{background:linear-gradient(145deg,#eee9fa,#d4c4ed);color:#654a90}.app-icon.blue{background:linear-gradient(145deg,#e1eef8,#bed9ec);color:#2e6384}.app-icon.sage{background:linear-gradient(145deg,#e1eddb,#bcd2b5);color:#3d6342}.app-icon.sand{background:linear-gradient(145deg,#f7ead5,#e7cc9d);color:#805c25}.app-icon.rose{background:linear-gradient(145deg,#f5e3e6,#e9bac6);color:#854658}.app-icon.slate{background:linear-gradient(145deg,#e5e7ee,#bac5da);color:#485b7e}.app-icon.teal{background:linear-gradient(145deg,#d9f1e9,#aed7c9);color:#2a6957}.app-icon.amber{background:linear-gradient(145deg,#f7eada,#e6c7a2);color:#855a2d}.app-icon.mint{background:linear-gradient(145deg,#e8f4d4,#c9dfae);color:#547333}.app-description{font-size:13.5px;color:var(--body);margin:15px 0 16px;line-height:1.52;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.04em}.app-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:11px;margin-top:auto;color:var(--muted);font-size:12px}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.meta span{white-space:nowrap}.sep{height:4px;width:4px;background:var(--muted);border-radius:50%;opacity:.6}.arrow{display:grid;place-items:center;border-radius:10px;width:29px;height:29px;border:1px solid var(--line);box-shadow:1px 2px 4px #192a1915;background:var(--surface);color:var(--accent);font-size:18px;flex:none}.ready{color:var(--accent);font-weight:750}.empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:22px;padding:55px 20px;color:var(--muted)}
+.support{margin:42px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.info{border:1px solid var(--line);padding:22px 24px;border-radius:22px;background:var(--surface);box-shadow:var(--inner)}.info h2{font-size:18px;letter-spacing:-.04em;margin:0 0 10px}.info p,.info li{font-size:13.5px;color:var(--body)}.info ol{padding-left:18px;margin:0}.info li+li{margin-top:5px}.info p{margin:0 0 8px}.info p:last-child{margin:0}.footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.footer strong{color:var(--ink);font-weight:650}
+dialog{border:1px solid var(--line);border-radius:28px;box-shadow:0 28px 90px #111d1955;max-height:min(90dvh,770px);max-width:560px;width:calc(100% - 30px);padding:0;color:var(--ink);background:var(--card);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}dialog::backdrop{background:#17251d70;backdrop-filter:blur(6px)}.modal-wrap{padding:29px}.modal-top{display:flex;gap:14px;align-items:center;padding-right:42px;position:relative}.modal-top .app-icon{height:72px;width:72px;border-radius:22px;font-size:39px}.modal-top h2{font-size:29px;line-height:1.1;margin:3px 0 5px;letter-spacing:-.055em}.modal-top p{margin:0;color:var(--muted);font-size:13px}.close{position:sticky;top:0;float:right;z-index:3;margin:0 0 0 10px}.modal-desc{font-size:15px;line-height:1.65;color:var(--body);margin:25px 0 20px}.technical{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-radius:17px;background:var(--surface);box-shadow:var(--inner);padding:13px;margin:0 0 12px}.technical div{min-width:0}.technical dt{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:3px}.technical dd{margin:0;font-size:14px;font-weight:750;overflow-wrap:anywhere}.note{font-size:12px;color:var(--muted);margin:0 0 20px}.modal-wrap h3{font-size:15px;letter-spacing:-.02em;margin:20px 0 8px}.build-list{display:grid;gap:8px}.build{display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 12px}.build-main{min-width:0;flex:1}.build-main strong{font-size:12px;font-weight:750;color:var(--ink);display:block;overflow-wrap:anywhere}.build-main small{font-size:11px;color:var(--muted);display:block;margin-top:3px}.build-link{border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;padding:8px 10px;font-size:12px;font-weight:750;white-space:nowrap}.build-link:disabled{opacity:1;background:var(--bg);color:var(--muted);border:1px solid var(--line);white-space:normal;text-align:center;max-width:115px}.warning{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:18px;font-size:13px;color:var(--body)}.warning h3{margin:0 0 6px;font-size:14px;color:var(--ink)}.warning p{margin:0}.warning p+p{margin-top:9px}
+@media(max-width:940px){.hero{padding:28px;gap:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.wrap{padding:0 16px}.nav{height:68px}.wordmark{font-size:17px}.logo{width:37px;height:37px;border-radius:12px}.navlink{display:none}.hero{grid-template-columns:1fr;gap:20px;margin:19px 0 27px;padding:24px;border-radius:24px}.hero h1{font-size:39px}.hero p{font-size:14px;margin-bottom:18px}.feature{padding:17px;border-radius:19px}.feature h2{font-size:23px}.feature .app-icon{width:64px;height:64px;font-size:35px;border-radius:19px}.feature-desc{font-size:13px!important}.sectionbar{display:block;margin-bottom:13px}.sectionbar h2{font-size:26px}.tools{margin-top:12px;gap:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,125px)}.search{min-width:0}.sort{max-width:none;width:100%;padding:10px 7px}.categories{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none;margin-bottom:19px}.categories::-webkit-scrollbar{display:none}.grid{grid-template-columns:1fr;gap:13px}.app-card{padding:17px;min-height:0}.app-description{min-height:0;margin:13px 0}.support{grid-template-columns:1fr;margin:30px 0 25px}.footer{flex-wrap:wrap}.modal-wrap{padding:21px}.modal-top h2{font-size:24px}.modal-top .app-icon{width:60px;height:60px;font-size:33px}.technical{grid-template-columns:1fr 1fr 1fr;padding:11px;gap:6px}.technical dd{font-size:12px}.build{padding:10px;gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="AndroiddApp Store ana sayfa"><span class="logo" aria-hidden="true">a.</span><span class="wordmark">AndroiddApp <span>Store</span></span></a>
+    <nav class="navright" aria-label="Sayfa menüsü"><a class="navlink" href="#catalog">Uygulamalar</a><a class="navlink" href="#installation">Kurulum ve güvenlik</a><button id="theme" class="icon-btn" type="button" aria-label="Koyu temaya geç" title="Temayı değiştir">☾</button></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">Bağımsız uygulama koleksiyonu</p>
+      <h1 id="hero-title">Android için,<br> özenle geliştirildi.</h1>
+      <p>Günlük yaşamdan akademik çalışmalara, üretkenlikten medya deneyimine uzanan kişisel Android uygulamalarını keşfedin.</p>
+      <div class="facts" aria-label="Koleksiyon bilgileri"><span><strong id="appTotal">22</strong> uygulama</span><span class="dot"></span><span><strong id="buildTotal">22</strong> APK dosyası</span><span class="dot"></span><span><strong id="catTotal">7</strong> kategori</span></div>
+    </div>
+    <article class="feature" aria-labelledby="featured-title">
+      <div class="feature-top"><div class="app-icon lilac" aria-hidden="true">≋</div><div><small>Son eklenen</small><h2 id="featured-title">Dize</h2><small>1.0.1 · Android 8.0+</small></div></div>
+      <p class="feature-desc">Ses kayıtlarınızı çevrimdışı metne dönüştürün, düzenleyin ve çevirin.</p>
+      <button type="button" class="feature-button" id="featureButton">Uygulamayı incele　›</button>
+    </article>
+  </section>
+  <section id="catalog" aria-labelledby="catalog-title">
+    <div class="sectionbar">
+      <div><h2 id="catalog-title">Uygulamaları keşfet</h2><p class="count" id="count" role="status" aria-live="polite"></p></div>
+      <div class="tools"><label class="search"><span class="magnify" aria-hidden="true"></span><input id="search" type="search" placeholder="Uygulama ara…" autocomplete="off" aria-label="Uygulama ara"></label><select id="sort" class="sort" aria-label="Uygulamaları sırala"><option value="recent">En yeni</option><option value="az">A – Z</option><option value="android">Android sürümü</option><option value="ready">İndirmeye hazır</option></select></div>
+    </div>
+    <div class="categories" id="categories" role="group" aria-label="Uygulama kategorileri"></div>
+    <div class="grid" id="grid"></div>
+    <noscript><p class="info">Uygulama listesini görüntülemek için tarayıcınızda JavaScript’i etkinleştirin.</p></noscript>
+  </section>
+  <section id="installation" class="support" aria-label="Kurulum ve sorumluluk reddi">
+    <article class="info"><h2>APK nasıl kurulur?</h2><ol><li>Bir uygulamayı açın ve uyumlu sürümünü seçin.</li><li>Drive bağlantısı eklendiyse APK’yı indirin.</li><li>Android izin verirse, yalnızca bu yükleme için ilgili kaynaktan uygulama yüklemeye izin verin.</li><li>Android ve Play Protect uyarılarını dikkate alın; kurulumdan sonra kaynak iznini kapatın.</li></ol></article>
+    <article class="info"><h2>Sorumluluk reddi</h2><p>Uygulamalar bağımsız, kişisel ve deneysel çalışmalardır; olduğu gibi sunulur. Tüm cihazlarda çalışma, güncellik, güvenlik ve veri bütünlüğü garantisi verilmez. Kurulumdan önce izinleri, dosya kaynağını ve cihaz uyumluluğunu kontrol edin; önemli verilerinizi yedekleyin.</p><p>Üçüncü taraf hizmetleri kendi koşullarına tabidir. Yasal haklarınız saklı kalmak üzere, kullanım kaynaklı sonuçlardan kullanıcı sorumludur.</p></article>
+  </section>
+    <footer class="footer"><span>© 2026 AndroiddApp Store</span><span><strong>hmdysn</strong> × <strong>ChatGPT</strong> · ortak yapım</span></footer>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="modal-wrap"><button class="icon-btn close" id="close" type="button" aria-label="Pencereyi kapat" title="Kapat">×</button><div id="detailContent"></div></div></dialog>
+
+<script>
+"use strict";
+/* ================================================================
+   DRIVE BAĞLANTILARI — Düzenlemeniz gereken TEK yer burasıdır.
+   APK'yı Drive'a yükleyin > Paylaş > Bağlantıya sahip herkes > Görüntüleyici.
+   Paylaşım bağlantısını ilgili dosya adının karşısındaki boş tırnağa yapıştırın.
+   Örnek: "Dize-v1.0.1.apk": "https://drive.google.com/file/d/DOSYA_ID/view?usp=sharing"
+   Boş bırakılan bağlantılar ziyaretçiye "Bağlantı bekleniyor" olarak gösterilir.
+   ================================================================ */
+const DOWNLOAD_LINKS = {
+  "Dize-v1.0.1.apk": "",
+  "EdgeClassic-v1.1.0.apk": "",
+  "Frekans-v1.0.0.apk": "",
+  "Firebase-Studio-v1.0.0.apk": "",
+  "Colab-Studio-v1.0.0.apk": "",
+  "GAS-Studio-v1.0.0.apk": "",
+  "Siper-v1.0.1.apk": "",
+  "ScreenOn-v1.0.0.apk": "",
+  "Mira-v1.0.0.apk": "",
+  "AppOff-v1.0.0.apk": "",
+  "Atlas-TV-v1.0.0.apk": "",
+  "NewPipeTV-v2.0.2.apk": "",
+  "TVMouse-v1.0.0.apk": "",
+  "Yalin-TV-v1.0.0.apk": "",
+  "Mektebe-v1.0.0.apk": "",
+  "eWallet-v1.0.0.apk": "",
+  "Kopru-Android-v1.0.apk": "",
+  "P1102-Yazdir-v1.1.apk": "",
+  "Shredder-1.0.apk": "",
+  "Edavat.apk": "",
+  "SesKopru-v1.0.0.apk": "",
+  "ScreenAura_Pro_v1.0.0.apk": ""
+};
+
+/* UYGULAMA KATALOĞU: proje eklemek veya metni değiştirmek için bu listeyi düzenleyin.
+   min ve target değerleri APK manifestindeki API seviyesidir. */
+const APPS = [
+  {
+    "id": "tr.dize.app",
+    "name": "Dize",
+    "cat": "Üretkenlik ve AI",
+    "glyph": "≋",
+    "color": "lilac",
+    "desc": "Türkçe ses kayıtlarını ve WhatsApp sesli mesajlarını çevrimdışı metne dönüştürür. Metni düzenleme, paylaşma, İngilizce ve Arapça çeviri araçları sunar.",
+    "caution": "Ses tanıma ve çeviri hatalı olabilir; özellikle akademik, hukuki veya resmî metinleri aslıyla karşılaştırın. Model boyutu ve cihaz performansı önemlidir.",
+    "version": "1.0.1",
+    "min": 26,
+    "target": 34,
+    "date": "2026-12-19",
+    "files": [
+      {
+        "file": "Dize-v1.0.1.apk",
+        "size": 146634881,
+        "current": true,
+        "date": "2026-12-19"
+      }
+    ],
+    "device": "Android",
+    "featured": true
+  },
+  {
+    "id": "tr.edgeclassic",
+    "name": "Edge Classic",
+    "cat": "Sistem araçları",
+    "glyph": "◔",
+    "color": "sage",
+    "desc": "Ekranın kenarından hareketle açılan, favori ve alfabetik uygulamaları kompakt bir ızgarada sunan hızlı başlatıcıdır. Ayarlanabilir satır ve sütun düzeni sunar.",
+    "caution": "Üstte gösterme izni gerekir; üreticiye özgü pil yönetimi ve hareket sistemi işlevi etkileyebilir.",
+    "version": "1.1.0",
+    "min": 26,
+    "target": 34,
+    "date": "2026-12-03",
+    "files": [
+      {
+        "file": "EdgeClassic-v1.1.0.apk",
+        "size": 33343,
+        "current": true,
+        "date": "2026-12-03"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "com.frekans.live",
+    "name": "Frekans",
+    "cat": "Medya ve TV",
+    "glyph": "◉",
+    "color": "blue",
+    "desc": "Ülkelere göre herkese açık TV ve radyo yayınlarını keşfetmeye, oynatmaya ve favorilerde toplamaya yardımcı olur.",
+    "caution": "Yayın bağlantıları üçüncü taraflara aittir; erişilebilirlik, yayın hakları ve bölgesel kısıtlar değişebilir.",
+    "version": "1.0.0",
+    "min": 26,
+    "target": 35,
+    "date": "2026-12-15",
+    "files": [
+      {
+        "file": "Frekans-v1.0.0.apk",
+        "size": 25134114,
+        "current": true,
+        "date": "2026-12-15"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "com.hmdysn.firebasestudio",
+    "name": "Firebase Studio",
+    "cat": "Geliştirici araçları",
+    "glyph": "ƒ",
+    "color": "slate",
+    "desc": "Firebase projelerini mobil cihazdan yönetmek; Hosting, Firestore, Realtime Database, Storage ve desteklenen bulut işlemlerine erişmek için geliştirilmiştir.",
+    "caution": "Google API/OAuth yetkilendirmesi gerekir. Canlı verileri veya yayınları değiştiren işlemlerden önce yedek alın; bulut maliyeti ve erişim izinlerini kontrol edin.",
+    "version": "1.0.0",
+    "min": 29,
+    "target": 34,
+    "date": "2026-12-11",
+    "files": [
+      {
+        "file": "Firebase-Studio-v1.0.0.apk",
+        "size": 74222,
+        "current": true,
+        "date": "2026-12-11"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "com.hmdysn.colabstudio",
+    "name": "Colab Studio",
+    "cat": "Geliştirici araçları",
+    "glyph": "⌘",
+    "color": "slate",
+    "desc": "Google Drive defterlerine ulaşma, Python hücrelerini düzenleme ve desteklenen Colab çalışma ortamıyla dosya/çıktı işlemlerini yönetme aracı.",
+    "caution": "Yetkilendirme ve uygun Colab bağlantısı gerekir; Google kotaları, çalışma ortamı ve hizmet koşulları geçerlidir.",
+    "version": "1.0.0",
+    "min": 29,
+    "target": 34,
+    "date": "2026-12-10",
+    "files": [
+      {
+        "file": "Colab-Studio-v1.0.0.apk",
+        "size": 49646,
+        "current": true,
+        "date": "2026-12-10"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "com.hmdysn.gasstudio",
+    "name": "GAS Studio",
+    "cat": "Geliştirici araçları",
+    "glyph": "λ",
+    "color": "slate",
+    "desc": "Google Apps Script projelerinin kodlarını telefondan incelemeyi, düzenlemeyi ve uygun yetkilerle web uygulaması yayınlarını yönetmeyi amaçlar.",
+    "caution": "Google API/OAuth yapılandırması gerekir. Yayın ve erişim ayarlarını değiştirmeden önce etkilerini kontrol edin.",
+    "version": "1.0.0",
+    "min": 23,
+    "target": 34,
+    "date": "2026-12-10",
+    "files": [
+      {
+        "file": "GAS-Studio-v1.0.0.apk",
+        "size": 45550,
+        "current": true,
+        "date": "2026-12-10"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.ahmet.siper",
+    "name": "Siper",
+    "cat": "Güvenlik ve gizlilik",
+    "glyph": "◇",
+    "color": "sand",
+    "desc": "Yerel Android VPN arayüzü üzerinden DNS filtreleri, kategori profilleri, izin/engel listeleri ve sorgu günlüğü sunar.",
+    "caution": "Kapsamlı güvenlik veya anonimlik garantisi vermez. Özel DNS ve başka VPN uygulamalarıyla çakışabilir; yanlış filtreler bağlantıyı engelleyebilir.",
+    "version": "1.0.1",
+    "min": 26,
+    "target": 35,
+    "date": "2026-11-23",
+    "files": [
+      {
+        "file": "Siper-v1.0.1.apk",
+        "size": 2983605,
+        "current": true,
+        "date": "2026-11-23"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.screenon",
+    "name": "ScreenOn",
+    "cat": "Sistem araçları",
+    "glyph": "▯",
+    "color": "sage",
+    "desc": "Ekranı açık tutma, karartma, dokunma koruması ve belirli koşullarda ekran davranışlarını otomatikleştirme aracıdır.",
+    "caution": "Uzun süre açık ekran pil tüketimi ve ekran aşınması yapabilir; sistem izinleri ve üretici kısıtları işlevleri etkiler.",
+    "version": "1.0.0",
+    "min": 26,
+    "target": 35,
+    "date": "2026-10-30",
+    "files": [
+      {
+        "file": "ScreenOn-v1.0.0.apk",
+        "size": 45666,
+        "current": true,
+        "date": "2026-10-30"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.mira",
+    "name": "Mira",
+    "cat": "Medya ve TV",
+    "glyph": "◎",
+    "color": "blue",
+    "desc": "Instagram, TikTok ve X’teki herkese açık medya bağlantılarını uygun haricî web hizmetlerinde açmayı ve izinli içerikleri kaydetmeyi kolaylaştırır.",
+    "caution": "Üçüncü taraf siteler değişebilir veya kişisel veri toplayabilir. Yalnızca erişim ve indirme hakkınız olan içerikleri kullanın.",
+    "version": "1.0.0",
+    "min": 26,
+    "target": 35,
+    "date": "2026-10-29",
+    "files": [
+      {
+        "file": "Mira-v1.0.0.apk",
+        "size": 37329,
+        "current": true,
+        "date": "2026-10-29"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "com.appoff.app",
+    "name": "AppOff",
+    "cat": "Sistem araçları",
+    "glyph": "◷",
+    "color": "sage",
+    "desc": "Belirlenen sürede seçili uygulamalardaki desteklenen medya oynatımını durduran uyku zamanlayıcısıdır. Zorla durdurma yalnız mevcut root erişimiyle mümkündür.",
+    "caution": "Normal Android’de diğer uygulamaların zorla kapatılması garanti edilmez. Root modu kaydedilmemiş verileri kesebilir ve güvenlik riski taşıyabilir.",
+    "version": "1.0.0",
+    "min": 26,
+    "target": 35,
+    "date": "2026-10-27",
+    "files": [
+      {
+        "file": "AppOff-v1.0.0.apk",
+        "size": 37405,
+        "current": true,
+        "date": "2026-10-27"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.ahmet.atlastv",
+    "name": "Atlas TV",
+    "cat": "Dosya ve aktarım",
+    "glyph": "▣",
+    "color": "amber",
+    "desc": "Android TV kumandasıyla kullanılabilen dosya yöneticisidir. USB, arşivler, büyük/kopya dosyalar, depolama ve seçili bakım işlemlerini yönetir.",
+    "caution": "TV’nin dosya sistemi izinleri değişebilir. Dosyaları silmeden veya arşivden çıkarmadan önce kontrol edin; izinli depolama alanlarıyla sınırlıdır.",
+    "version": "1.0.0",
+    "min": 26,
+    "target": 35,
+    "date": "2026-10-19",
+    "files": [
+      {
+        "file": "Atlas-TV-v1.0.0.apk",
+        "size": 61980,
+        "current": true,
+        "date": "2026-10-19"
+      }
+    ],
+    "device": "Android TV",
+    "featured": false
+  },
+  {
+    "id": "tr.ahmet.newpipetv",
+    "name": "NewPipeTV",
+    "cat": "Medya ve TV",
+    "glyph": "▶",
+    "color": "blue",
+    "desc": "Android TV için düşük kaynak tüketimi hedefleyen video keşif, oynatma ve abonelik arayüzü sunan bağımsız NewPipe uyarlamasıdır.",
+    "caution": "Resmî YouTube/NewPipe uygulaması değildir. Kaynak hizmet ve çıkarım motoru değişebilir; dağıtım öncesi açık kaynak lisans yükümlülüklerini karşılayın.",
+    "version": "2.0.2",
+    "min": 26,
+    "target": 35,
+    "date": "2026-10-18",
+    "files": [
+      {
+        "file": "NewPipeTV-v2.0.2.apk",
+        "size": 1901066,
+        "current": true,
+        "date": "2026-10-18"
+      }
+    ],
+    "device": "Android TV",
+    "featured": false
+  },
+  {
+    "id": "tr.ahmet.tvmouse",
+    "name": "TVMouse",
+    "cat": "Medya ve TV",
+    "glyph": "⌖",
+    "color": "blue",
+    "desc": "Uyumlu TV’yi yerel ağ üzerinden telefondaki dokunmatik yüzey ve metin girişiyle kontrol etmeyi amaçlar.",
+    "caution": "MagiConnect destekli TV, aynı ağ ve TV onayı gerekir; her Android TV veya TCL modeliyle çalışma garantisi yoktur.",
+    "version": "1.0.0",
+    "min": 24,
+    "target": 35,
+    "date": "2026-10-18",
+    "files": [
+      {
+        "file": "TVMouse-v1.0.0.apk",
+        "size": 45528,
+        "current": true,
+        "date": "2026-10-18"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.ahmet.yalintv",
+    "name": "Yalın TV",
+    "cat": "Medya ve TV",
+    "glyph": "▫",
+    "color": "blue",
+    "desc": "Android TV için hafif bir web tarayıcısı, uzaktan kumanda ile gezinme ve desteklenen video akışlarını Media3 oynatıcıyla izleme aracı.",
+    "caution": "DRM korumalı yayınlar ve bazı web siteleri desteklenmez. Yalnızca izleme hakkınız olan medya kullanılmalıdır.",
+    "version": "1.0.0",
+    "min": 23,
+    "target": 35,
+    "date": "2026-10-18",
+    "files": [
+      {
+        "file": "Yalin-TV-v1.0.0.apk",
+        "size": 904301,
+        "current": true,
+        "date": "2026-10-18"
+      }
+    ],
+    "device": "Android TV",
+    "featured": false
+  },
+  {
+    "id": "org.mektebe.reader",
+    "name": "Mektebe",
+    "cat": "Eğitim ve akademi",
+    "glyph": "ب",
+    "color": "teal",
+    "desc": "Klasik İslâmî kaynakları okumak, metin ve kaynak bağlantılarını incelemek, alıntıları, açıklamaları ve çalışma notlarını düzenlemek için tasarlanmıştır.",
+    "caution": "Kaynak erişimi ve doğru sayfa/künye tespiti önemlidir. Akademik atıfları basılı veya güvenilir dijital nüshayla karşılaştırın.",
+    "version": "1.0.0",
+    "min": 26,
+    "target": 35,
+    "date": "2026-10-16",
+    "files": [
+      {
+        "file": "Mektebe-v1.0.0.apk",
+        "size": 152217,
+        "current": true,
+        "date": "2026-10-16"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.ewallet.offline",
+    "name": "eWallet",
+    "cat": "Güvenlik ve gizlilik",
+    "glyph": "▰",
+    "color": "sand",
+    "desc": "Çevrimdışı parola kasası, parola üretimi, otomatik doldurma, favoriler ve şifreli yedek seçenekleri sunar.",
+    "caution": "Bağımsız kriptografi denetimi yapılmamıştır. Ana kilidi kaybetmek veri kaybına yol açabilir; güvenli yedek ve güçlü parola kullanın.",
+    "version": "1.0.0",
+    "min": 28,
+    "target": 35,
+    "date": "2026-10-15",
+    "files": [
+      {
+        "file": "eWallet-v1.0.0.apk",
+        "size": 66325,
+        "current": true,
+        "date": "2026-10-15"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.kopru.app",
+    "name": "Köprü",
+    "cat": "Dosya ve aktarım",
+    "glyph": "⇄",
+    "color": "amber",
+    "desc": "Telefon ile uyumlu Windows istemcisi arasında yerel ağ veya desteklenen bağlantıyla dosya aktarımı, eşleştirme ve aktarım kuyruğu sunar.",
+    "caution": "Windows tarafında uyumlu Köprü istemcisi gerekir. Tanımadığınız cihazlarla eşleşmeyin, alıcı kimliğini ve dosya bütünlüğünü doğrulayın.",
+    "version": "1.0",
+    "min": 26,
+    "target": 35,
+    "date": "2026-10-14",
+    "files": [
+      {
+        "file": "Kopru-Android-v1.0.apk",
+        "size": 919424,
+        "current": true,
+        "date": "2026-10-14"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.ahmet.p1102",
+    "name": "P1102 Yazdır",
+    "cat": "Dosya ve aktarım",
+    "glyph": "▥",
+    "color": "amber",
+    "desc": "HP LaserJet P1102 yazıcıya USB OTG üzerinden desteklenen A4 belgeleri göndermek ve Android yazdırma hizmetini kullanmak için geliştirilmiştir.",
+    "caution": "P1102, uygun USB OTG donanımı ve izin gerekir. Donanım/sürücü farklılıkları baskıyı etkileyebilir; önce test sayfasıyla deneyin.",
+    "version": "1.1",
+    "min": 23,
+    "target": 32,
+    "date": "2026-10-13",
+    "files": [
+      {
+        "file": "P1102-Yazdir-v1.1.apk",
+        "size": 1254410,
+        "current": true,
+        "date": "2026-10-13"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.shredder.app",
+    "name": "Shredder",
+    "cat": "Güvenlik ve gizlilik",
+    "glyph": "▨",
+    "color": "sand",
+    "desc": "Android’in erişime açtığı çöp kutusu ve artık dosya adaylarını inceleme, seçerek silme ve uygun artıkların üzerine yazma imkânı sunar.",
+    "caution": "Silme geri alınamaz. Flash bellek, bulut veya özel depolamadaki kalıntıların fiziksel olarak imha edildiğini garanti etmez; yedek alın.",
+    "version": "1.0",
+    "min": 30,
+    "target": 34,
+    "date": "2026-10-13",
+    "files": [
+      {
+        "file": "Shredder-1.0.apk",
+        "size": 45614,
+        "current": true,
+        "date": "2026-10-13"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "com.ahmet.isvicrecakisi",
+    "name": "Edavat",
+    "cat": "Sistem araçları",
+    "glyph": "✣",
+    "color": "sage",
+    "desc": "Çok amaçlı bir araç kutusudur; not, hatırlatma, QR, kod notu, bağlantı ve Wi‑Fi aktarımı gibi araçları bir araya getirir.",
+    "caution": "Bazı araçlar üçüncü taraf hizmetlerine ve sistem izinlerine bağlıdır. Dosya aktarımını güvenilir ağda yapın; içerik haklarını gözetin.",
+    "version": "1.1.0",
+    "min": 24,
+    "target": 35,
+    "date": "2026-09-08",
+    "files": [
+      {
+        "file": "Edavat.apk",
+        "size": 100609870,
+        "current": true,
+        "date": "2026-09-08"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "tr.ahmet.seskopru",
+    "name": "SesKöprü",
+    "cat": "Medya ve TV",
+    "glyph": "♫",
+    "color": "blue",
+    "desc": "Yerel müzik arşivini oynatır; sıra, favori ve desteklenen Android ses çıkışları, DLNA/UPnP veya SesKöprü alıcısı ile TV aktarımı sağlar.",
+    "caution": "TV’nin ağ ve ses biçimi desteği gerekir; yalnızca erişim hakkınız bulunan medya dosyalarını aktarın.",
+    "version": "1.0.0",
+    "min": 23,
+    "target": 34,
+    "date": "2026-08-12",
+    "files": [
+      {
+        "file": "SesKopru-v1.0.0.apk",
+        "size": 78741,
+        "current": true,
+        "date": "2026-08-12"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  },
+  {
+    "id": "com.ahmet.screenaurapro",
+    "name": "ScreenAura Pro",
+    "cat": "Medya ve TV",
+    "glyph": "◍",
+    "color": "blue",
+    "desc": "Ekran videosu, mikrofon veya desteklenen cihaz sesini kaydetmeye; kalite ve hızlı kayıt ayarlarını yönetmeye yarayan araçtır.",
+    "caution": "Ekran veya ses kaydı için izin ve gerektiğinde ilgili kişilerin rızası gerekir. Android ses yakalama kısıtları ve donanım performansı geçerlidir.",
+    "version": "1.0.0",
+    "min": 26,
+    "target": 34,
+    "date": "2026-08-11",
+    "files": [
+      {
+        "file": "ScreenAura_Pro_v1.0.0.apk",
+        "size": 234974,
+        "current": true,
+        "date": "2026-08-11"
+      }
+    ],
+    "device": "Android",
+    "featured": false
+  }
+];
+
+const CAT_ORDER=["Üretkenlik ve AI", "Medya ve TV", "Sistem araçları", "Güvenlik ve gizlilik", "Geliştirici araçları", "Eğitim ve akademi", "Dosya ve aktarım"];
+const SDK={23:"6.0",24:"7.0",25:"7.1",26:"8.0",27:"8.1",28:"9",29:"10",30:"11",31:"12",32:"12L / 12.1",33:"13",34:"14",35:"15",36:"16"};
+const GENERAL="Bağımsız ve deneysel uygulama, olduğu gibi sunulur. Tüm Android cihazlarında uyumluluk veya güvenlik garantisi verilmez. Kaynağı, izinleri ve yedeklerinizi kontrol edin. Yasal haklarınız saklıdır.";
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;};
+const minLabel=a=>"Android "+(SDK[a.min]||("API "+a.min))+"+";
+const targetLabel=a=>"Android "+(SDK[a.target]||("API "+a.target));
+const clean=s=>String(s).toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+const dateLabel=iso=>new Date(iso+"T12:00:00").toLocaleDateString("tr-TR",{year:"numeric",month:"short",day:"numeric"});
+const sizeLabel=n=>n>=1048576?(n/1048576).toLocaleString("tr-TR",{maximumFractionDigits:1})+" MB":Math.round(n/1024)+" KB";
+const urlFor=file=>{try{const u=new URL(DOWNLOAD_LINKS[file]);return u.protocol==="https:"?u.href:null;}catch{return null;}};
+const hasLink=a=>a.files.some(f=>urlFor(f.file));
+const icon=a=>{const i=el("div","app-icon "+a.color,a.glyph);i.setAttribute("aria-hidden","true");return i;};
+let active="Tümü";
+let lastFocus=null;
+function makeCategories(){
+ const root=$("categories");root.replaceChildren();
+ for(const cat of ["Tümü",...CAT_ORDER]){
+  const n=cat==="Tümü"?APPS.length:APPS.filter(a=>a.cat===cat).length;
+  const b=el("button","chip",cat);b.type="button";b.setAttribute("aria-pressed",String(cat===active));b.append(el("span","",n));b.addEventListener("click",()=>{active=cat;for(const c of root.querySelectorAll("button"))c.setAttribute("aria-pressed",String(c===b));render();});root.append(b);
+ }
+}
+function makeCard(a){
+ const card=el("button","app-card");card.type="button";card.setAttribute("aria-label",a.name+" – ayrıntıları aç");
+ const head=el("div","app-head");head.append(icon(a));const title=el("div","app-title");title.append(el("h3","",a.name),el("div","category-label",a.cat+(a.device==="Android TV"?" · TV":"")));head.append(title);
+ const desc=el("p","app-description",a.desc);
+ const bottom=el("div","app-bottom"),meta=el("div","meta");meta.append(el("span","","v"+a.version),el("span","sep"),el("span","",minLabel(a)));if(hasLink(a))meta.append(el("span","ready","• İndirilebilir"));const arrow=el("span","arrow","›");arrow.setAttribute("aria-hidden","true");
+ bottom.append(meta,arrow);card.append(head,desc,bottom);card.addEventListener("click",()=>showDetail(a,card));return card;
+}
+function render(){
+ const query=clean($("search").value.trim());
+ let matches=APPS.filter(a=>(active==="Tümü"||a.cat===active)&&(!query||clean([a.name,a.cat,a.desc,a.device,a.version,minLabel(a),...a.files.map(f=>f.file)].join(" ")).includes(query)));
+ const order=$("sort").value;matches.sort((a,b)=>order==="az"?a.name.localeCompare(b.name,"tr"):order==="android"?(a.min-b.min||a.name.localeCompare(b.name,"tr")):order==="ready"?(Number(hasLink(b))-Number(hasLink(a))||b.date.localeCompare(a.date)):b.date.localeCompare(a.date));
+ $("count").textContent=matches.length+" uygulama"+(query?" bulundu":"");
+ const root=$("grid");root.replaceChildren();if(!matches.length){root.append(el("div","empty","Eşleşen uygulama bulunamadı. Başka bir arama veya kategori deneyin."));return;}
+ const frag=document.createDocumentFragment();for(const a of matches)frag.append(makeCard(a));root.append(frag);
+}
+function showDetail(a,trigger){
+ lastFocus=trigger||document.activeElement;const root=$("detailContent");root.replaceChildren();
+ const h=el("div","modal-top");h.append(icon(a));const ht=el("div");const title=el("h2","",a.name);title.id="detailTitle";ht.append(title,el("p","",a.cat+" · "+a.device));h.append(ht);root.append(h,el("p","modal-desc",a.desc));
+ const tech=el("dl","technical");
+ for(const [key,val] of [["Sürüm","v"+a.version],["Minimum Android",minLabel(a)],["Hedef SDK",targetLabel(a)+" · API "+a.target]]){const box=el("div");box.append(el("dt","",key),el("dd","",val));tech.append(box);}
+ root.append(tech,el("p","note","Listelenen APK’nın manifesti: minSdk "+a.min+", targetSdk "+a.target+". Minimum sürüm, kurulum için alt sınırdır; yeni sürümlerde, cihazlarda veya TV’lerde tüm işlevlerin çalışacağını garanti etmez."));
+ root.append(el("h3","","APK dosyası"));
+ const list=el("div","build-list");
+ for (const f of a.files){
+  const row=el("div","build"),details=el("div","build-main");details.append(el("strong","",f.file),el("small","","Listelenen sürüm"+" · "+sizeLabel(f.size)+" · "+dateLabel(f.date)));row.append(details);
+  const url=urlFor(f.file);if(url){const link=el("a","build-link","Drive’da aç ↗");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.referrerPolicy="no-referrer";row.append(link);}else{const unavailable=el("button","build-link","Bağlantı bekleniyor");unavailable.type="button";unavailable.disabled=true;row.append(unavailable);}list.append(row);
+ }
+ root.append(list);
+ const warn=el("div","warning");warn.append(el("h3","","Kullanım ve sorumluluk reddi"),el("p","",a.caution),el("p","",GENERAL));root.append(warn);
+ const dialog=$("detail");if(!dialog.open)dialog.showModal();dialog.scrollTop=0;document.body.style.overflow="hidden";$("close").focus();
+}
+function closeDetail(){if($("detail").open)$("detail").close();}
+$("close").addEventListener("click",closeDetail);
+$("detail").addEventListener("click",e=>{if(e.target===$("detail")){const r=$("detail").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail();}});
+$("detail").addEventListener("close",()=>{document.body.style.overflow="";if(lastFocus&&lastFocus.isConnected)lastFocus.focus();});
+$("search").addEventListener("input",render);$("sort").addEventListener("change",render);
+$("featureButton").addEventListener("click",()=>showDetail(APPS.find(a=>a.featured),$("featureButton")));
+$("appTotal").textContent=APPS.length;$("buildTotal").textContent=APPS.reduce((sum,a)=>sum+a.files.length,0);$("catTotal").textContent=CAT_ORDER.length;
+function setTheme(theme){document.documentElement.dataset.theme=theme;const dark=theme==="dark";$("theme").textContent=dark?"☀":"☾";$("theme").setAttribute("aria-label",dark?"Açık temaya geç":"Koyu temaya geç");document.querySelector("meta[name=theme-color]").content=dark?"#191f1d":"#eeefeb";try{localStorage.setItem("androiddapp-theme",theme);}catch{}}
+let initial;try{initial=localStorage.getItem("androiddapp-theme");}catch{}setTheme(initial==="dark"?"dark":"light");$("theme").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+makeCategories();render();
+</script>
+</body>
+</html>
